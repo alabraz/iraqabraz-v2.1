@@ -17,10 +17,11 @@ export const FloatingContactButtons: React.FC = () => {
     ar ? 'استفسار عبر موقع الأبرز' : 'Inquiry via ABRAZ Website'
   )}`;
 
+  const brand = data?.brandSettings;
   const logoSrc =
     theme === 'dark'
-      ? data?.company?.logoDarkUrl || '/assets/abraz-logo-white.png'
-      : data?.company?.logoLightUrl || '/assets/abraz-logo-black.png';
+      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
+      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   const whatsappTooltip = ar ? 'تواصل معنا عبر واتساب' : 'Chat on WhatsApp';
   const emailTooltip = ar ? 'راسلنا عبر البريد الإلكتروني' : 'Email Us';

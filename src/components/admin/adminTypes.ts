@@ -3,10 +3,15 @@ import type {
   AdminRole,
   AdminUserPublic,
   AnalyticsSummary,
+  BrandSettings,
   ClientAccountPublic,
   CompanyInfo,
   ConsentHistoryItem,
   ContactMessageRecord,
+  DocumentRecord,
+  DocumentRevisionRecord,
+  DocumentSettings,
+  DocumentTemplateRecord,
   CookieBannerConfig,
   CookieConsentPreferences,
   CourseEnrollmentRecord,
@@ -55,6 +60,8 @@ export type AdminTabId =
   | 'cms'
   | 'social_media'
   | 'forms_templates'
+  | 'documents'
+  | 'branding'
   | 'contact'
   | 'visitor_intelligence'
   | 'cookie_privacy'
@@ -116,6 +123,11 @@ export interface AdminOverviewPayload {
   socialPlatforms?: SocialPlatformDefinition[];
   dynamicForms?: Partial<Record<DynamicFormId, DynamicFormConfig>>;
   documentTemplate?: DocumentPrintTemplateConfig;
+  brandSettings?: BrandSettings;
+  documents?: DocumentRecord[];
+  documentTemplates?: DocumentTemplateRecord[];
+  documentRevisions?: DocumentRevisionRecord[];
+  documentSettings?: DocumentSettings;
   rbacRoles?: RbacRoleDefinition[];
   cookieBannerConfig?: CookieBannerConfig;
   contactMessages: ContactMessageRecord[];

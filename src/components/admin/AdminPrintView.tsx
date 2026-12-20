@@ -41,6 +41,8 @@ const TAB_LABELS: Record<AdminTabId, { ar: string; en: string }> = {
   cms: { ar: 'بيانات المؤسسة ومحتوى الموقع', en: 'Company & Website CMS Report' },
   social_media: { ar: 'سجل المنصات وروابط التواصل', en: 'Social Platforms & Links Report' },
   forms_templates: { ar: 'بناء النماذج وقوالب الطباعة', en: 'Dynamic Forms & Print Templates' },
+  documents: { ar: 'إدارة المستندات وتصدير PDF', en: 'Document Management & PDF Export' },
+  branding: { ar: 'الهوية البصرية وإدارة الشعار', en: 'Branding & Logo Management' },
   contact: { ar: 'سجل رسائل التواصل', en: 'Contact Messages Report' },
   visitor_intelligence: { ar: 'تقرير ذكاء الزوار والتحليلات', en: 'Visitor Intelligence Report' },
   cookie_privacy: { ar: 'حوكمة ملفات الارتباط وطلبات الخصوصية', en: 'Cookie Consent & Privacy Requests' },
@@ -760,7 +762,11 @@ export const AdminPrintView: React.FC<AdminPrintViewProps> = ({
       >
         <div className="flex items-center gap-3">
           {(tpl?.showLogo ?? true) && (
-            <img src="/assets/abraz-logo-black.png" alt="ABRAZ" className="w-12 h-12 object-contain" />
+            <img
+              src={overview.company?.logoLightUrl || '/assets/brand/abraz-mark-light-v2.png'}
+              alt="ABRAZ"
+              className="w-12 h-12 object-contain"
+            />
           )}
           <div>
             <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">

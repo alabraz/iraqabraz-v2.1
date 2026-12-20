@@ -27,10 +27,11 @@ export const AbrazBadge3D: React.FC = () => {
   const currentTiltRef = useRef({ rx: 0, ry: 0 });
   const [celebrations, setCelebrations] = useState(0);
 
+  const brand = data?.brandSettings;
   const logoSrc =
     theme === 'dark'
-      ? data?.company?.logoDarkUrl || '/assets/abraz-logo-white.png'
-      : data?.company?.logoLightUrl || '/assets/abraz-logo-white.png';
+      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
+      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png';
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

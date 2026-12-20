@@ -36,9 +36,10 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   const company = data?.company;
 
   const isDarkSurface = tone === 'dark' || (tone === 'auto' && theme === 'dark');
+  const brand = data?.brandSettings;
   const logoSrc = isDarkSurface
-    ? company?.logoDarkUrl || '/assets/abraz-logo-white.png'
-    : company?.logoLightUrl || '/assets/abraz-logo-black.png';
+    ? brand?.darkLogoUrl || company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
+    : brand?.lightLogoUrl || company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   const brandNameEn = (company?.nameEn || 'ABRAZ').replace(/\+/g, '').trim() || 'ABRAZ';
   const brandNameAr = (company?.nameAr || 'الأبرز').replace(/\+/g, '').trim() || 'الأبرز';

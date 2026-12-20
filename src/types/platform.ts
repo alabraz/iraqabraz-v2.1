@@ -1300,6 +1300,7 @@ export interface PlatformPublicBootstrap {
   socialPlatforms: SocialPlatformDefinition[]; // Expandable global social platform registry
   dynamicForms: Partial<Record<DynamicFormId, DynamicFormConfig>>;
   cookieBannerConfig?: CookieBannerConfig;
+  brandSettings?: BrandSettings;
   stats: {
     publishedProjectsCount: number;
     publishedLibraryCount: number;
@@ -1308,3 +1309,223 @@ export interface PlatformPublicBootstrap {
     publishedCoursesCount: number;
   };
 }
+
+// ---------------------------------------------------------------------------
+// BRANDING & IDENTITY MANAGEMENT
+// ---------------------------------------------------------------------------
+
+export type BrandLogoSlot = 'primary' | 'dark' | 'light' | 'favicon' | 'pwa';
+
+export interface BrandAssetVersion {
+  id: string;
+  slot: BrandLogoSlot;
+  url: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  width?: number;
+  height?: number;
+  aspectRatio?: number;
+  uploadedAt: string;
+  uploadedBy: string;
+  note?: string;
+}
+
+export interface BrandSettings {
+  version: number;
+  primaryLogoUrl: string;
+  darkLogoUrl: string;
+  lightLogoUrl: string;
+  faviconUrl: string;
+  pwaIconUrl: string;
+  ogImageUrl: string;
+  updatedAt: string;
+  updatedBy: string;
+  history: BrandAssetVersion[];
+}
+
+// ---------------------------------------------------------------------------
+// DOCUMENT MANAGEMENT & DOCUMENT BUILDER
+// ---------------------------------------------------------------------------
+
+export type DocumentTypeId =
+  | 'official_letter'
+  | 'quotation'
+  | 'invoice'
+  | 'receipt_voucher'
+  | 'payment_voucher'
+  | 'purchase_order'
+  | 'service_request'
+  | 'admin_report'
+  | 'financial_report'
+  | 'meeting_minutes'
+  | 'internal_memo'
+  | 'custom_blank';
+
+export type DocumentStatus = 'draft' | 'review' | 'approved' | 'issued' | 'archived';
+export type DocumentDirection = 'rtl' | 'ltr';
+export type DocumentOrientation = 'portrait' | 'landscape';
+export type DocumentCurrency = 'IQD' | 'USD' | 'EUR';
+
+export interface DocumentParagraph {
+  id: string;
+  heading?: string;
+  body: string;
+}
+
+export interface DocumentListBlock {
+  id: string;
+  title?: string;
+  style: 'bullet' | 'numbered';
+  items: string[];
+}
+
+export interface DocumentTableColumn {
+  id: string;
+  label: string;
+  type: 'text' | 'number' | 'currency';
+  align?: 'start' | 'center' | 'end';
+  widthPct?: number;
+}
+
+export interface DocumentTableRow {
+  id: string;
+  cells: Record<string, string | number>;
+}
+
+export interface DocumentCustomTable {
+  id: string;
+  title?: string;
+  columns: DocumentTableColumn[];
+  rows: DocumentTableRow[];
+}
+
+export interface DocumentFinancialConfig {
+  enabled: boolean;
+  currency: DocumentCurrency;
+  itemLabel: string;
+  detailLabel: string;
+  qtyLabel: string;
+  unitPriceLabel: string;
+  totalLabel: string;
+  extraColumns: Array<{ id: string; label: string }>;
+  rows: Array<{
+    id: string;
+    item: string;
+    details: string;
+    quantity: number;
+    unitPrice: number;
+    extras?: Record<string, string>;
+  }>;
+  discountType: 'none' | 'percent' | 'fixed';
+  discountValue: number;
+  taxEnabled: boolean;
+  taxRatePercent: number;
+  notes?: string;
+}
+
+export interface DocumentAttachmentMeta {
+  id: string;
+  fileName: string;
+  fileUrl: string;
+  mimeType: string;
+  sizeBytes: number;
+  includeInPdf: boolean;
+  uploadedAt: string;
+}
+
+export interface DocumentPageSettings {
+  pageSize: 'A4';
+  orientation: DocumentOrientation;
+  direction: DocumentDirection;
+  marginTopMm: number;
+  marginRightMm: number;
+  marginBottomMm: number;
+  marginLeftMm: number;
+  fontSizePt: number;
+  fontFamily: 'NotoSansArabic' | 'NotoSans';
+  accentColor: string;
+  showLogo: boolean;
+  showHeader: boolean;
+  showFooter: boolean;
+  showPageNumbers: boolean;
+  headerTitle: string;
+  headerSubtitle: string;
+  footerText: string;
+}
+
+export interface DocumentRecord {
+  id: string;
+  documentNumber: string;
+  documentType: DocumentTypeId;
+  templateId?: string;
+  status: DocumentStatus;
+  issueDate: string;
+  issuerName: string;
+  issuerDetails: string;
+  recipientName: string;
+  recipientDetails: string;
+  subject: string;
+  title: string;
+  introText: string;
+  paragraphs: DocumentParagraph[];
+  lists: DocumentListBlock[];
+  customTables: DocumentCustomTable[];
+  financial: DocumentFinancialConfig;
+  notesTerms: string;
+  signatoryName: string;
+  signatoryRole: string;
+  signatureImageUrl?: string;
+  attachments: DocumentAttachmentMeta[];
+  pageSettings: DocumentPageSettings;
+  createdBy: string;
+  createdAt: string;
+  updatedBy: string;
+  updatedAt: string;
+  approvedBy?: string;
+  approvedAt?: string;
+}
+
+export interface DocumentTemplateRecord {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  documentType: DocumentTypeId;
+  descriptionAr: string;
+  descriptionEn: string;
+  isDefault: boolean;
+  pageSettings: DocumentPageSettings;
+  issuerName: string;
+  issuerDetails: string;
+  defaultIntroText: string;
+  defaultNotesTerms: string;
+  defaultSignatoryName: string;
+  defaultSignatoryRole: string;
+  enableFinancialByDefault: boolean;
+  defaultCurrency: DocumentCurrency;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DocumentRevisionRecord {
+  id: string;
+  documentId: string;
+  documentNumber: string;
+  action: 'created' | 'updated' | 'approved' | 'approved_edit' | 'duplicated' | 'status_changed' | 'deleted' | 'pdf_exported';
+  summary: string;
+  previousStatus?: DocumentStatus;
+  newStatus?: DocumentStatus;
+  actor: string;
+  timestamp: string;
+}
+
+export interface DocumentSettings {
+  numberPrefix: string;
+  defaultCurrency: DocumentCurrency;
+  defaultIssuerName: string;
+  defaultIssuerDetails: string;
+  defaultFooterText: string;
+  defaultAccentColor: string;
+  defaultPageSettings: DocumentPageSettings;
+}
+

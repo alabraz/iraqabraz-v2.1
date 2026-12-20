@@ -63,6 +63,7 @@ import {
   updatePrimarySuperAdminInSupabase,
 } from './server/supabase.ts';
 import { runSupabaseMigration } from './server/migrateJsonToSupabase.ts';
+import { registerBrandingAndDocumentRoutes } from './server/brandingDocumentsRoutes.ts';
 import type {
   AdminRole,
   ClientAccountPublic,
@@ -2481,6 +2482,11 @@ async function startServer() {
       socialPlatforms: db.socialPlatforms || [],
       dynamicForms: db.dynamicForms || {},
       documentTemplate: db.documentTemplate,
+      brandSettings: db.brandSettings,
+      documents: db.documents || [],
+      documentTemplates: db.documentTemplates || [],
+      documentRevisions: (db.documentRevisions || []).slice(0, 200),
+      documentSettings: db.documentSettings,
       rbacRoles: db.rbacRoles || [],
       cookieBannerConfig: db.cookieBannerConfig,
       contactMessages: db.contactMessages,
@@ -2492,6 +2498,9 @@ async function startServer() {
       storageStats: getStorageStats(),
     });
   });
+
+  // Register Branding & Identity + Document Management / PDF Export routes
+  registerBrandingAndDocumentRoutes(app);
 
   // Protected private file download/view (with HTTP Range audio/video support)
   app.get('/api/files/private/:filename', requireAuth(), (req: AuthenticatedRequest, res) => {
@@ -3385,7 +3394,14 @@ async function startServer() {
         index: false,
         setHeaders(res, filePath) {
           const normalized = filePath.replace(/\\/g, '/');
-          if (/\/assets\/[^/]+-[a-zA-Z0-9_-]{6,}\.(js|css|woff2?)$/i.test(normalized)) {
+          if (/\/(sw\.js|registerSW\.js|manifest\.webmanifest|offline\.html|index\.html)$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+          } else if (
+            /\/assets\/[^/]+-[a-zA-Z0-9_-]{6,}\.(js|css|woff2?)$/i.test(normalized) ||
+            /-v\d+\.(png|webp|svg|jpg|jpeg)$/i.test(normalized)
+          ) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           } else if (/\.(jpg|jpeg|png|webp|svg|ico)$/i.test(normalized)) {
             res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');

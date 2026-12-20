@@ -456,6 +456,43 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     refreshPublicData();
   }, [refreshPublicData]);
 
+  // Dynamic Branding sync: update browser favicon, apple-touch-icon, and manifest link live
+  useEffect(() => {
+    const brand = data?.brandSettings;
+    if (!brand) return;
+    const ver = encodeURIComponent(String(brand.version || 2));
+    const faviconHref = brand.faviconUrl
+      ? `${brand.faviconUrl}${brand.faviconUrl.includes('?') ? '&' : '?'}v=${ver}`
+      : `/favicon-v2.png?v=${ver}`;
+    const touchHref = brand.pwaIconUrl
+      ? `${brand.pwaIconUrl}${brand.pwaIconUrl.includes('?') ? '&' : '?'}v=${ver}`
+      : `/apple-touch-icon-v2.png?v=${ver}`;
+
+    let iconEl = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!iconEl) {
+      iconEl = document.createElement('link');
+      iconEl.rel = 'icon';
+      document.head.appendChild(iconEl);
+    }
+    iconEl.href = faviconHref;
+
+    let appleEl = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (!appleEl) {
+      appleEl = document.createElement('link');
+      appleEl.rel = 'apple-touch-icon';
+      document.head.appendChild(appleEl);
+    }
+    appleEl.href = touchHref;
+
+    // Point manifest to dynamic server endpoint when branding has been customized
+    if (brand.version > 2) {
+      const mEl = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+      if (mEl) {
+        mEl.href = `/api/manifest.webmanifest?v=${ver}`;
+      }
+    }
+  }, [data?.brandSettings]);
+
   // Dynamic SEO title & meta updates per route + language
   useEffect(() => {
     if (!data?.company) return;

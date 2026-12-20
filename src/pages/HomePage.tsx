@@ -150,7 +150,7 @@ export const HomePage: React.FC = () => {
               <CrosshairZone className="relative w-full min-h-[280px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#0B1120] shadow-sm dark:shadow-[0_20px_50px_-15px_rgba(6,182,212,0.22)]">
                 <ParallaxMediaFrame immediate parallaxDistance={20} className="w-full h-full">
                   <MediaImage
-                    src={homepage.heroImageUrl || '/assets/aistudio/img-u7533726663467722118-1-edited_dc4f9c61.jpg'}
+                    src={homepage.heroImageUrl || '/assets/hero-abraz.jpg'}
                     alt={lang === 'ar' ? 'مقر الأبرز للاستشارات والحلول الرقمية' : 'ABRAZ Corporate Architecture'}
                     className="w-full h-full object-cover"
                     fallbackTitle="ABRAZ Digital Architecture"

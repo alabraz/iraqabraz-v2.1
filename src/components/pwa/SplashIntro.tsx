@@ -5,7 +5,7 @@ import { usePlatform } from '../../context/PlatformContext';
 const SESSION_KEY = 'abraz_pwa_splash_seen_v1';
 
 export const SplashIntro: React.FC = () => {
-  const { theme, lang } = usePlatform();
+  const { theme, lang, data } = usePlatform();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,13 @@ export const SplashIntro: React.FC = () => {
   }, []);
 
   const logoSrc =
-    theme === 'dark' ? '/assets/abraz-logo-white.png' : '/assets/abraz-logo-black.png';
+    theme === 'dark'
+      ? data?.brandSettings?.darkLogoUrl ||
+        data?.company?.logoDarkUrl ||
+        '/assets/brand/abraz-mark-dark-v2.png'
+      : data?.brandSettings?.lightLogoUrl ||
+        data?.company?.logoLightUrl ||
+        '/assets/brand/abraz-mark-light-v2.png';
 
   return (
     <AnimatePresence>

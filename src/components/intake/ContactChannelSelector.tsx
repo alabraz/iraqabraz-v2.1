@@ -41,10 +41,11 @@ export const ContactChannelSelector: React.FC<ContactChannelSelectorProps> = ({
   const targetEmail = emailAddress || data?.company?.email || ABRAZ_EMAIL;
   const mailtoUrl = buildMailtoUrl(request, targetEmail);
 
+  const brand = data?.brandSettings;
   const logoSrc =
     theme === 'dark'
-      ? data?.company?.logoDarkUrl || '/assets/abraz-logo-white.png'
-      : data?.company?.logoLightUrl || '/assets/abraz-logo-black.png';
+      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
+      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   return (
     <div

@@ -209,7 +209,7 @@ export const HowWeWorkShowcase: React.FC = () => {
             {reducedMotion ? (
               <div className="w-full h-72 flex items-center justify-center bg-gradient-to-b from-[#0B1221] to-[#070B14]">
                 <img
-                  src="/assets/abraz-logo-white.png"
+                  src="/assets/brand/abraz-mark-dark-v2.png"
                   alt="ABRAZ"
                   className="w-28 h-28 object-contain"
                 />

@@ -15,8 +15,10 @@ import {
   Eye,
   EyeOff,
   FileSpreadsheet,
+  FileText,
   Globe,
   GraduationCap,
+  Image as ImageIcon,
   Inbox,
   KeyRound,
   Layers,
@@ -71,6 +73,8 @@ import { FormAndTemplateAdminPanel } from '../components/admin/FormAndTemplateAd
 import { RbacAdminPanel } from '../components/admin/RbacAdminPanel';
 import { VisitorIntelligenceAdminPanel } from '../components/admin/VisitorIntelligenceAdminPanel';
 import { CookiePrivacyAdminPanel } from '../components/admin/CookiePrivacyAdminPanel';
+import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
+import { DocumentBuilderPanel } from '../components/admin/DocumentBuilderPanel';
 import { BranchedMenu, type BranchedMenuGroup } from '../components/fx/ReactBitsEquivalents';
 import { BrandMark } from '../components/BrandMark';
 
@@ -814,9 +818,19 @@ export const AdminPage: React.FC = () => {
     { id: 'library', group: 'offerings', scope: 'library', ar: 'المكتبة الرقمية', en: 'Digital Library', icon: BookOpen },
     { id: 'pricing', group: 'offerings', scope: 'pricing', ar: 'التسعير والعملات', en: 'Pricing', icon: CreditCard },
     { id: 'cms', group: 'offerings', scope: 'content', ar: 'محتوى الموقع وSEO', en: 'Website & SEO', icon: Globe },
+    { id: 'branding', group: 'offerings', scope: 'brand:manage', ar: 'الهوية البصرية والشعار', en: 'Branding & Identity', icon: ImageIcon },
     { id: 'social_media', group: 'offerings', scope: 'content', ar: 'منصات التواصل الاجتماعي', en: 'Social Media Registry', icon: Share2 },
     { id: 'team', group: 'operations', scope: 'team', ar: 'فريق العمل وأعماله', en: 'Team & Works', icon: Users },
     { id: 'forms_templates', group: 'operations', scope: 'content', ar: 'النماذج الديناميكية والطباعة A4', en: 'Forms & Print Templates', icon: SlidersHorizontal },
+    {
+      id: 'documents',
+      group: 'operations',
+      scope: 'documents:read',
+      ar: 'إدارة المستندات PDF',
+      en: 'Document Management',
+      icon: FileText,
+      badge: (overview.documents || []).length,
+    },
     { id: 'contact', group: 'operations', scope: 'contact', ar: 'رسائل التواصل', en: 'Contact Messages', icon: Mail },
     { id: 'visitor_intelligence', group: 'governance', scope: 'analytics', ar: 'تحليل الزوار والعملاء', en: 'Visitor Intelligence', icon: Radar },
     {
@@ -1423,6 +1437,45 @@ export const AdminPage: React.FC = () => {
                   fetchOverview();
                   refreshPublicData();
                 }}
+                showToast={showToast}
+              />
+            )}
+
+            {activeTab === 'branding' && (
+              <BrandingAdminPanel
+                lang={lang}
+                token={authToken}
+                initialBrand={overview.brandSettings}
+                onUpdated={(brandSettings) => {
+                  setOverview((p) =>
+                    p
+                      ? {
+                          ...p,
+                          brandSettings,
+                          company: {
+                            ...p.company,
+                            logoLightUrl: brandSettings.lightLogoUrl || p.company.logoLightUrl,
+                            logoDarkUrl: brandSettings.darkLogoUrl || p.company.logoDarkUrl,
+                          },
+                        }
+                      : p
+                  );
+                  refreshPublicData();
+                }}
+                showToast={showToast}
+              />
+            )}
+
+            {activeTab === 'documents' && (
+              <DocumentBuilderPanel
+                lang={lang}
+                token={authToken}
+                initialDocuments={overview.documents || []}
+                initialTemplates={overview.documentTemplates || []}
+                initialRevisions={overview.documentRevisions || []}
+                initialSettings={overview.documentSettings}
+                brandSettings={overview.brandSettings}
+                onRefresh={fetchOverview}
                 showToast={showToast}
               />
             )}

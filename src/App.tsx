@@ -56,12 +56,12 @@ const AppRouter: React.FC = () => {
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#FAFBFC] dark:bg-[#070A11] text-slate-600 dark:text-slate-300 text-sm">
         <span className="inline-flex items-center justify-center p-3 rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#141C2F] shadow-xs">
           <img
-            src="/assets/abraz-logo-black.png"
+            src="/assets/brand/abraz-mark-light-v2.png"
             alt="ABRAZ"
             className="h-12 w-12 object-contain dark:hidden"
           />
           <img
-            src="/assets/abraz-logo-white.png"
+            src="/assets/brand/abraz-mark-dark-v2.png"
             alt="ABRAZ"
             className="h-12 w-12 object-contain hidden dark:block"
           />

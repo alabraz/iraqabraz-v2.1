@@ -44,6 +44,11 @@ import type {
   CookieBannerConfig,
   ConsentHistoryItem,
   PrivacyDataRequest,
+  BrandSettings,
+  DocumentRecord,
+  DocumentTemplateRecord,
+  DocumentRevisionRecord,
+  DocumentSettings,
 } from '../src/types/platform.ts';
 import type { StoredAdminRecord, StoredTeamAccount, StoredClientAccount } from './auth.ts';
 import {
@@ -106,12 +111,178 @@ export interface PlatformDatabase {
   socialPlatforms: SocialPlatformDefinition[];
   dynamicForms: Record<DynamicFormId, DynamicFormConfig>;
   documentTemplate: DocumentPrintTemplateConfig;
+  brandSettings: BrandSettings;
+  documents: DocumentRecord[];
+  documentTemplates: DocumentTemplateRecord[];
+  documentRevisions: DocumentRevisionRecord[];
+  documentSettings: DocumentSettings;
   rbacRoles: RbacRoleDefinition[];
   cookieBannerConfig: CookieBannerConfig;
   sharedMediaTokens: SharedMediaTokenRecord[];
   activityLogs: ActivityLogItem[];
   notifications: NotificationItem[];
   analytics: AnalyticsSummary;
+}
+
+export function createDefaultBrandSettings(): BrandSettings {
+  return {
+    version: 2,
+    primaryLogoUrl: '/assets/brand/abraz-mark-dark-v2.png',
+    darkLogoUrl: '/assets/brand/abraz-mark-dark-v2.png',
+    lightLogoUrl: '/assets/brand/abraz-mark-light-v2.png',
+    faviconUrl: '/favicon-v2.png',
+    pwaIconUrl: '/pwa-512x512-v2.png',
+    ogImageUrl: '/assets/brand/og-abraz-v2.png',
+    updatedAt: new Date().toISOString(),
+    updatedBy: 'system',
+    history: [
+      {
+        id: 'brand-v2-official',
+        slot: 'dark',
+        url: '/assets/brand/abraz-mark-dark-v2.png',
+        fileName: 'abraz-mark-dark-v2.png',
+        mimeType: 'image/png',
+        sizeBytes: 18842,
+        width: 512,
+        height: 512,
+        aspectRatio: 1,
+        uploadedAt: '2026-12-19T00:00:00.000Z',
+        uploadedBy: 'system',
+        note: 'Official ABRAZ Logo (Dark Surface v2)',
+      },
+      {
+        id: 'brand-v2-official-light',
+        slot: 'light',
+        url: '/assets/brand/abraz-mark-light-v2.png',
+        fileName: 'abraz-mark-light-v2.png',
+        mimeType: 'image/png',
+        sizeBytes: 19488,
+        width: 512,
+        height: 512,
+        aspectRatio: 1,
+        uploadedAt: '2026-12-19T00:00:00.000Z',
+        uploadedBy: 'system',
+        note: 'Official ABRAZ Logo (Light Surface v2)',
+      },
+    ],
+  };
+}
+
+export function createDefaultDocumentSettings(): DocumentSettings {
+  return {
+    numberPrefix: 'ABRAZ',
+    defaultCurrency: 'IQD',
+    defaultIssuerName: 'الأبرز | ABRAZ',
+    defaultIssuerDetails: 'بغداد، العراق · admin@iraqabraz.com · 07809858673',
+    defaultFooterText: 'iraqabraz.com  |  admin@iraqabraz.com  |  07809858673',
+    defaultAccentColor: '#0F4C81',
+    defaultPageSettings: {
+      pageSize: 'A4',
+      orientation: 'portrait',
+      direction: 'rtl',
+      marginTopMm: 16,
+      marginRightMm: 16,
+      marginBottomMm: 18,
+      marginLeftMm: 16,
+      fontSizePt: 10,
+      fontFamily: 'NotoSansArabic',
+      accentColor: '#0F4C81',
+      showLogo: true,
+      showHeader: true,
+      showFooter: true,
+      showPageNumbers: true,
+      headerTitle: 'الأبرز | ABRAZ',
+      headerSubtitle: 'للحلول الإدارية والمالية والتقنية وتطوير الأعمال',
+      footerText: 'iraqabraz.com  |  admin@iraqabraz.com  |  07809858673',
+    },
+  };
+}
+
+export function createDefaultDocumentTemplates(): DocumentTemplateRecord[] {
+  const now = new Date().toISOString();
+  const basePage = createDefaultDocumentSettings().defaultPageSettings;
+  return [
+    {
+      id: 'tpl-official-letter',
+      nameAr: 'قالب كتاب رسمي — الأبرز',
+      nameEn: 'ABRAZ Official Letterhead',
+      documentType: 'official_letter',
+      descriptionAr: 'ترويسة رسمية قياسية للكتب والمخاطبات الإدارية المعتمدة.',
+      descriptionEn: 'Standard executive letterhead for formal correspondence.',
+      isDefault: true,
+      pageSettings: { ...basePage },
+      issuerName: 'الأبرز | ABRAZ',
+      issuerDetails: 'بغداد، العراق · admin@iraqabraz.com · 07809858673',
+      defaultIntroText: 'تحية طيبة وبعد،',
+      defaultNotesTerms: 'وتفضلوا بقبول فائق الاحترام والتقدير.',
+      defaultSignatoryName: 'محمد عمر الأبرز',
+      defaultSignatoryRole: 'المؤسس والمدير العام',
+      enableFinancialByDefault: false,
+      defaultCurrency: 'IQD',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'tpl-quotation-iqd',
+      nameAr: 'قالب عرض سعر فني ومالي (IQD)',
+      nameEn: 'Quotation Template (IQD)',
+      documentType: 'quotation',
+      descriptionAr: 'عرض سعر مع جدول بنود مالية تلقائي الحساب ودعم الخصم والضريبة.',
+      descriptionEn: 'Financial quotation template with dynamic line-item table and IQD totals.',
+      isDefault: true,
+      pageSettings: { ...basePage, accentColor: '#0F4C81' },
+      issuerName: 'الأبرز | ABRAZ',
+      issuerDetails: 'بغداد، العراق · admin@iraqabraz.com · 07809858673',
+      defaultIntroText: 'يسر مؤسسة الأبرز تقديم عرض السعر الفني والمالي وفق المتطلبات الموضحة أدناه:',
+      defaultNotesTerms: 'صلاحية هذا العرض 30 يوماً من تاريخ الإصدار. تبدأ مدة التنفيذ بعد الموافقة الخطية وتأكيد الدفعة الأولى.',
+      defaultSignatoryName: 'محمد عمر الأبرز',
+      defaultSignatoryRole: 'المدير العام — الأبرز',
+      enableFinancialByDefault: true,
+      defaultCurrency: 'IQD',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'tpl-invoice-standard',
+      nameAr: 'قالب فاتورة رسمية',
+      nameEn: 'Commercial Invoice Template',
+      documentType: 'invoice',
+      descriptionAr: 'فاتورة مالية احترافية قابلة للطباعة مع تفاصيل الدفع والملخص النهائي.',
+      descriptionEn: 'Structured invoice with itemized table, taxes, discounts, and signature.',
+      isDefault: true,
+      pageSettings: { ...basePage, accentColor: '#0A3358' },
+      issuerName: 'الأبرز | ABRAZ',
+      issuerDetails: 'بغداد، العراق · admin@iraqabraz.com · 07809858673',
+      defaultIntroText: 'تفاصيل الفاتورة المالية للخدمات والحلول المنفذة:',
+      defaultNotesTerms: 'يرجى تسوية قيمة الفاتورة عبر القنوات الرسمية المعتمدة وإرفاق إشعار التحويل.',
+      defaultSignatoryName: 'الإدارة المالية',
+      defaultSignatoryRole: 'الأبرز | ABRAZ',
+      enableFinancialByDefault: true,
+      defaultCurrency: 'IQD',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'tpl-meeting-minutes',
+      nameAr: 'قالب محضر اجتماع تنفيذي',
+      nameEn: 'Executive Meeting Minutes',
+      documentType: 'meeting_minutes',
+      descriptionAr: 'تنسيق منظم لتوثيق جدول الأعمال والقرارات والتوصيات والمسؤوليات.',
+      descriptionEn: 'Clean layout for recording agendas, action items, and approvals.',
+      isDefault: true,
+      pageSettings: { ...basePage, accentColor: '#1E3A5F' },
+      issuerName: 'الأبرز | ABRAZ',
+      issuerDetails: 'بغداد، العراق · admin@iraqabraz.com',
+      defaultIntroText: 'تم عقد الاجتماع وفق جدول الأعمال والمحاور الموثقة في هذا المحضر:',
+      defaultNotesTerms: 'يرجى مراجعة البنود وإبداء الملاحظات خلال 48 ساعة من تاريخ التعميم.',
+      defaultSignatoryName: 'أمين سر الاجتماع',
+      defaultSignatoryRole: 'الأبرز | ABRAZ',
+      enableFinancialByDefault: false,
+      defaultCurrency: 'IQD',
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
 }
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -432,6 +603,11 @@ function createInitialDatabase(): PlatformDatabase {
     socialPlatforms: createDefaultSocialPlatforms(),
     dynamicForms: createDefaultDynamicForms(),
     documentTemplate: createDefaultDocumentTemplate(),
+    brandSettings: createDefaultBrandSettings(),
+    documents: [],
+    documentTemplates: createDefaultDocumentTemplates(),
+    documentRevisions: [],
+    documentSettings: createDefaultDocumentSettings(),
     rbacRoles: createDefaultRbacRoles(),
     cookieBannerConfig: createDefaultCookieBannerConfig(),
     sharedMediaTokens: [],
@@ -500,6 +676,26 @@ function migrateDatabase(db: PlatformDatabase): boolean {
   }
   if (!db.documentTemplate || typeof db.documentTemplate !== 'object') {
     db.documentTemplate = createDefaultDocumentTemplate();
+    dirty = true;
+  }
+  if (!db.brandSettings || typeof db.brandSettings !== 'object') {
+    db.brandSettings = createDefaultBrandSettings();
+    dirty = true;
+  }
+  if (!Array.isArray(db.documents)) {
+    db.documents = [];
+    dirty = true;
+  }
+  if (!Array.isArray(db.documentTemplates) || db.documentTemplates.length === 0) {
+    db.documentTemplates = createDefaultDocumentTemplates();
+    dirty = true;
+  }
+  if (!Array.isArray(db.documentRevisions)) {
+    db.documentRevisions = [];
+    dirty = true;
+  }
+  if (!db.documentSettings || typeof db.documentSettings !== 'object') {
+    db.documentSettings = createDefaultDocumentSettings();
     dirty = true;
   }
   if (!Array.isArray(db.rbacRoles) || db.rbacRoles.length === 0) {
@@ -886,9 +1082,43 @@ function migrateDatabase(db: PlatformDatabase): boolean {
       dirty = true;
     }
   }
-  if (db.homepage && (!db.homepage.heroImageUrl || db.homepage.heroImageUrl === '/assets/hero-abraz.jpg')) {
-    db.homepage.heroImageUrl = '/assets/aistudio/img-u7533726663467722118-1-edited_dc4f9c61.jpg';
+  // Root-cause fix: migrate obsolete hero photo containing old diamond logo to clean architectural hero image
+  if (
+    db.homepage &&
+    (!db.homepage.heroImageUrl ||
+      db.homepage.heroImageUrl.includes('img-u7533726663467722118-1-edited_dc4f9c61.jpg'))
+  ) {
+    db.homepage.heroImageUrl = '/assets/hero-abraz.jpg';
     dirty = true;
+  }
+  // Root-cause fix: migrate unversioned legacy logo paths to versioned v2 official brand paths
+  if (db.company) {
+    if (!db.company.logoLightUrl || db.company.logoLightUrl === '/assets/abraz-logo-black.png') {
+      db.company.logoLightUrl = db.brandSettings?.lightLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
+      dirty = true;
+    }
+    if (!db.company.logoDarkUrl || db.company.logoDarkUrl === '/assets/abraz-logo-white.png') {
+      db.company.logoDarkUrl = db.brandSettings?.darkLogoUrl || '/assets/brand/abraz-mark-dark-v2.png';
+      dirty = true;
+    }
+  }
+  // Root-cause fix: migrate old diamond reference sheet in digital library to new v2 official emblem
+  for (const libItem of db.libraryItems || []) {
+    if (libItem.id === 'lib-brand-architecture-pack') {
+      if (libItem.fileUrl?.includes('2x_4bb7bfdd.png')) {
+        libItem.fileUrl = '/assets/brand/abraz-mark-light-v2.png';
+        libItem.fileName = 'ABRAZ-Official-Logo-v2.png';
+        dirty = true;
+      }
+      if (libItem.thumbnailUrl === '/assets/abraz-logo-black.png') {
+        libItem.thumbnailUrl = '/assets/brand/abraz-mark-light-v2.png';
+        dirty = true;
+      }
+      if (libItem.coverUrl === '/assets/abraz-logo-black.png') {
+        libItem.coverUrl = '/assets/brand/abraz-mark-light-v2.png';
+        dirty = true;
+      }
+    }
   }
   const stripPlus = (val: unknown): unknown => {
     if (typeof val === 'string') {
@@ -1399,6 +1629,7 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     socialPlatforms: (db.socialPlatforms || []).filter((sp) => sp.isActive).sort((a, b) => a.order - b.order),
     dynamicForms: db.dynamicForms || createDefaultDynamicForms(),
     cookieBannerConfig: db.cookieBannerConfig || createDefaultCookieBannerConfig(),
+    brandSettings: db.brandSettings || createDefaultBrandSettings(),
     stats: {
       publishedProjectsCount: visiblePortfolio.length,
       publishedLibraryCount: publicLibrary.length,

@@ -49,10 +49,11 @@ export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
   const dotRef = useRef<HTMLDivElement | null>(null);
   const emblemRef = useRef<HTMLImageElement | null>(null);
 
+  const brand = data?.brandSettings;
   const logoSrc =
     theme === 'dark'
-      ? data?.company?.logoDarkUrl || '/assets/abraz-logo-white.png'
-      : data?.company?.logoLightUrl || '/assets/abraz-logo-black.png';
+      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
+      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   useEffect(() => {
     const check = () => {

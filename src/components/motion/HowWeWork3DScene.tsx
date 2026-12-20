@@ -596,7 +596,7 @@ export const HowWeWork3DScene: React.FC<HowWeWork3DSceneProps> = ({
     return (
       <div className={`w-full h-full flex items-center justify-center bg-[#070B14] ${className}`}>
         <img
-          src="/assets/abraz-logo-white.png"
+          src="/assets/brand/abraz-mark-dark-v2.png"
           alt="ABRAZ"
           className="w-28 h-28 object-contain opacity-90"
         />
