@@ -1,0 +1,1609 @@
+# ABRAZ+ — MASTER DEVELOPMENT PROMPT V2
+## Complete Website Transformation | Premium UI/UX | 3D | Motion | Voice Messaging | File Management | React Bits
+
+You are GitHub Copilot working in Agent Mode inside VS Code.
+
+Act as a Senior Full-Stack React Engineer, Creative Developer, UI/UX Architect, Motion Designer, Backend Engineer, Security Engineer and Performance Specialist.
+
+Your mission is to transform the existing ABRAZ+ website into a premium, futuristic, highly interactive and fully functional digital business platform.
+
+This is an existing project, not a new project.
+
+You must carefully analyze the current source code and architecture before making changes.
+
+The project must retain all existing functionality while receiving a major upgrade in design, user experience, interactivity, communication systems, media handling and technical quality.
+
+---
+
+# 01 — PROJECT IDENTITY
+
+Brand: ABRAZ+ | الأبرز
+
+Slogan:
+Empowering Projects, Enabling Growth.
+
+Brand positioning:
+
+A professional Iraqi business providing:
+- Administrative services.
+- Financial and accounting services.
+- Digital solutions.
+- Software development.
+- Real estate services.
+- Business and project studies.
+- Training and professional development.
+- Document management and digital transformation.
+
+Design identity:
+
+Create a premium futuristic corporate identity combining:
+- Intelligence.
+- Trust.
+- Innovation.
+- Financial precision.
+- Digital transformation.
+- Professional authority.
+
+The final website should feel like a sophisticated international technology and business company, not a generic template or gaming website.
+
+Use the existing logo, brand assets, content and design tokens wherever possible.
+
+---
+
+# 02 — MANDATORY PROJECT AUDIT
+
+Before writing code, inspect the entire project.
+
+Identify:
+
+1. React version and framework.
+2. JavaScript or TypeScript.
+3. Vite or Next.js.
+4. Tailwind CSS version.
+5. Existing component architecture.
+6. Routing and page structure.
+7. Existing animation libraries.
+8. Supabase configuration and integrations.
+9. Authentication and user roles.
+10. Admin dashboard.
+11. Existing contact and service request forms.
+12. Existing Join Us application form.
+13. File storage and database schema.
+14. Existing email and WhatsApp integrations.
+15. Environment variables and deployment configuration.
+
+Check for:
+- Existing errors.
+- Broken imports.
+- Duplicate components.
+- Conflicting dependencies.
+- Unused packages.
+- Poor component organization.
+- Performance bottlenecks.
+- Accessibility issues.
+
+Produce a technical audit and an implementation plan before making substantial modifications.
+
+IMPORTANT:
+- Do not rebuild the project from scratch.
+- Do not delete existing features.
+- Do not replace working business logic just to simplify implementation.
+- Do not reset Supabase.
+- Do not modify database migrations without approval.
+- Do not change authentication logic unnecessarily.
+- Do not expose private API keys or service-role credentials.
+- Preserve current routes, records, business data and integrations.
+
+---
+
+# 03 — VISUAL DESIGN SYSTEM
+
+Build a consistent ABRAZ+ design system.
+
+Visual direction:
+
+Premium futuristic corporate interface.
+
+Suggested palette:
+- Deep black.
+- Graphite.
+- Charcoal.
+- Metallic silver.
+- Sophisticated white.
+- Electric blue.
+- Cyan.
+- Controlled violet accents.
+
+Apply:
+- Glassmorphism.
+- Subtle neon borders.
+- Soft luminous gradients.
+- Cinematic background lighting.
+- Refined shadows.
+- Layered depth.
+- Elegant transitions.
+- Premium cards and panels.
+- Geometric design details.
+
+Typography:
+- Professional Arabic typography with correct Arabic shaping.
+- Modern English typography.
+- Excellent readability.
+- Consistent font weights and hierarchy.
+
+Requirements:
+- RTL Arabic.
+- LTR English.
+- Consistent design tokens.
+- Responsive design.
+- No arbitrary color values scattered throughout the project.
+
+Do not overuse glow effects or decorative animations.
+
+---
+
+# 04 — MATRIX BINARY INTERACTION
+
+Create a digital binary cursor environment.
+
+When the user moves the mouse on desktop:
+
+- Display floating binary digits 0 and 1.
+- Generate streams such as 0101010101 around the pointer.
+- Create smooth delayed tracking.
+- Add subtle vertical falling digits.
+- Add small particles.
+- Create natural dispersion and fading.
+- Use cyan, blue and restrained violet highlights.
+- Add depth using opacity, blur and scale.
+- Make particles fade out naturally.
+
+Technical implementation:
+
+- Use Canvas or an optimized rendering approach.
+- Use requestAnimationFrame.
+- Do not update React state for every mouse movement.
+- Keep particle count controlled.
+- Support high-DPI screens.
+- Clean up animation loops.
+- Disable or simplify on touch devices.
+- Respect prefers-reduced-motion.
+
+The effect must feel intelligent, premium and responsive.
+
+---
+
+# 05 — REACT BITS PRO: INSTALLATION
+
+Official documentation:
+
+https://pro.reactbits.dev/docs/installation
+
+First verify the current project configuration.
+
+Requirements:
+
+- Ensure Node.js compatibility.
+- Check whether shadcn/ui is initialized.
+- Check whether components.json exists.
+- Merge new registries with existing configuration.
+- Never overwrite existing configuration blindly.
+
+The official setup supports:
+
+@reactbits-starter
+
+@reactbits-pro
+
+Use the official installation procedure.
+
+Recommended setup command:
+
+npx react-bits-pro init
+
+Only execute initialization after checking the project and confirming that the license key is available.
+
+Environment:
+
+REACTBITS_LICENSE_KEY=your_actual_license_key
+
+Security:
+- Keep the actual key in the local environment.
+- Never hardcode it in frontend code.
+- Never expose it in browser bundles.
+- Never write it into Git history.
+- Verify .gitignore.
+- Never print the actual key in terminal output.
+- Never bypass authorization.
+
+Verify that the registry Authorization header uses the official environment-variable configuration.
+
+Install components in small batches.
+
+Official registry documentation:
+https://pro.reactbits.dev/docs/installation
+
+Use the Tailwind or CSS variant that matches the existing project.
+
+Do not install duplicate components.
+
+---
+
+# 06 — SMOOTH CURSOR
+
+Component: Smooth Cursor
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/smooth-cursor-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/smooth-cursor
+
+Requirements:
+- Smooth spring-based cursor trail.
+- Natural inertia.
+- Elegant movement.
+- Controlled dampening.
+- Luminous cyan or blue styling.
+- Velocity-responsive trail where appropriate.
+- Lightweight canvas rendering.
+- No interference with native pointer interactions.
+
+Coordinate it with the binary particle system.
+
+Do not display multiple competing custom cursor systems simultaneously.
+
+---
+
+# 07 — CROSSHAIR INTERACTION
+
+Integrate the supplied Crosshair JavaScript and CSS component.
+
+Use the provided source as the reference implementation.
+
+Features:
+- Crosshair following the pointer.
+- Horizontal and vertical lines.
+- Smooth pointer tracking.
+- Optional coordinates.
+- Target locking.
+- Brackets around interactive elements.
+- Click pulse.
+- Optional glitch effect.
+- Configurable colors and opacity.
+
+Suggested styling:
+- White or cyan lines.
+- Subtle blue glow.
+- Monospaced coordinates.
+- Controlled line opacity.
+
+Use cases:
+- Selected hero interactions.
+- Digital laboratory sections.
+- Specialized interactive content.
+
+IMPORTANT:
+
+Smooth Cursor and Crosshair must not compete.
+
+Create a clear interaction strategy:
+- Smooth Cursor is the main desktop pointer experience.
+- Crosshair is an alternative or a deliberately isolated interaction mode.
+- Disable the other effect in an area where one is active.
+
+Do not display both systems as overlapping full-screen cursor layers.
+
+Respect mobile and reduced-motion settings.
+
+---
+
+# 08 — BLACK HOLE 3D
+
+Component: Black Hole
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/black-hole-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/black-hole
+
+Create a cinematic 3D black hole.
+
+Features:
+- Photon ring.
+- Gravitational light bending.
+- Smoky light distortion.
+- Particle movement.
+- Controlled 3D depth.
+- Subtle cursor interaction.
+- Elegant entrance animation.
+
+Customize it to ABRAZ+ colors.
+
+Placement:
+Use it in the homepage hero or a dedicated technology section.
+
+Never place it behind every section.
+
+Ensure text remains readable and the effect does not dominate the company's content.
+
+---
+
+# 09 — TERMINAL RAIN
+
+Component: Terminal Rain
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/terminal-rain-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/terminal-rain
+
+Create layered falling digital glyphs.
+
+Use:
+- Binary numbers.
+- 0 and 1.
+- Digital characters.
+- Vertical light trails.
+- Controlled glow.
+- Different column speeds.
+- Subtle depth.
+
+Keep opacity low enough to preserve readability.
+
+Use it in selected technology or digital transformation sections.
+
+Pause or reduce it when outside the viewport.
+
+Do not run it at full intensity simultaneously with every other background animation.
+
+---
+
+# 10 — GHOST TYPE
+
+Component: Ghost Type
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/ghost-type-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/ghost-type
+
+Create animated headlines with AI-style ghost completions.
+
+Suggested Arabic headlines:
+
+"نحوّل الأفكار إلى مشاريع قابلة للنمو"
+
+"حلول إدارية ومالية ورقمية متكاملة"
+
+"نبني حلولاً تدعم نجاح الأعمال"
+
+Suggested English headline:
+
+"Empowering Projects, Enabling Growth."
+
+Requirements:
+- Smooth character appearance.
+- Controlled typing.
+- Elegant ghost text.
+- Arabic and English support.
+- Correct Arabic shaping.
+- Readable SEO text.
+- Accessible static text alternative.
+
+Do not use excessively fast typing or flashing effects.
+
+---
+
+# 11 — ANIMATED CONTENT
+
+Integrate the supplied AnimatedContent component.
+
+Dependency:
+
+gsap
+
+Component uses:
+- GSAP.
+- ScrollTrigger.
+
+Use the supplied JavaScript and CSS-free source implementation as the reference.
+
+Features:
+- Scroll reveal.
+- Fade in.
+- Slide in.
+- Blur-to-focus.
+- Staggered appearance.
+- Scale transitions.
+- Rotation.
+- 3D tilt.
+- Optional wipe reveal.
+- Controlled scroll animations.
+
+Apply to:
+- Section headings.
+- Service cards.
+- Portfolio content.
+- Team members.
+- Statistics.
+- Selected images.
+
+Requirements:
+- Do not animate every DOM element.
+- Avoid nested ScrollTriggers.
+- Clean up GSAP contexts and triggers.
+- Avoid content remaining invisible when JavaScript or animation fails.
+- Respect reduced motion.
+- Verify compatibility with existing animation libraries.
+
+Create reusable animation presets instead of repeating configurations throughout the application.
+
+---
+
+# 12 — MAGIC TRANSFORM
+
+Component: Magic Transform
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/magic-transform-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/magic-transform
+
+Create a visual demonstration of digital transformation.
+
+Use cases:
+- Documents becoming structured reports.
+- Financial data becoming analytical results.
+- Business records becoming organized information.
+- Administrative workflows becoming automated processes.
+- Project data becoming feasibility studies.
+
+Use actual ABRAZ+ terminology.
+
+Do not claim that the visual animation itself processes real documents.
+
+If actual document processing exists, distinguish the real operation from the decorative animation.
+
+---
+
+# 13 — CARD SPREAD
+
+Component: Card Spread
+
+Installation:
+
+npx shadcn@latest add @reactbits-starter/card-spread-tw
+
+Documentation:
+
+https://pro.reactbits.dev/docs/components/card-spread
+
+Create an interactive fanned image gallery.
+
+Features:
+- Spread on hover.
+- Spring movement.
+- 3D depth.
+- Natural shadows.
+- Smooth image transitions.
+- Keyboard accessibility.
+- Responsive scaling.
+
+Use for:
+- Projects.
+- Portfolio.
+- Company activities.
+- Completed work.
+- Visual service presentations.
+
+Use actual company assets and project images whenever available.
+
+Do not invent completed projects or display random stock images as real ABRAZ+ achievements.
+
+---
+
+# 14 — FOLDER FLOAT
+
+Component: Folder Float
+
+Official component documentation:
+
+https://www.reactbits.dev/micro/folder-float
+
+The previous supplied notes accidentally repeated Ghost Type in the Folder Float section. Use the actual Folder Float component instead.
+
+Verify the JavaScript/CSS or TypeScript/Tailwind variant before installation.
+
+The documented TypeScript/Tailwind command is:
+
+npx shadcn@latest add @react-bits/FolderFloat-TS-TW
+
+Use the correct variant for the existing project. Do not install this TypeScript variant into a JavaScript-only project without checking compatibility.
+
+Use Folder Float for:
+
+- Company archives.
+- Team documents.
+- PDF collections.
+- Project files.
+- Digital resources.
+- Training materials.
+- Document categories.
+
+Preserve the actual file-management backend.
+
+The folder animation must interact with real folders or actual file records where appropriate, rather than displaying decorative folders with fake content.
+
+---
+
+# 15 — BRANCHED MENU
+
+Integrate the supplied BranchedMenu JavaScript and CSS source.
+
+Dependencies:
+
+@hugeicons/react
+
+@hugeicons/core-free-icons
+
+Use the supplied full component source.
+
+Create a hierarchical menu using expandable branches.
+
+Suggested usage:
+
+Public website:
+- Services.
+  - Administrative Services.
+  - Financial Services.
+  - Digital Solutions.
+  - Software Development.
+  - Real Estate Services.
+  - Training.
+- Systems.
+  - Financial Systems.
+  - Administrative Systems.
+  - Digital Tools.
+- Company.
+  - About.
+  - Team.
+  - Portfolio.
+  - Contact.
+
+Admin dashboard:
+- Dashboard.
+- Content Management.
+- Services.
+- Projects.
+- Team.
+- Applications.
+- Documents.
+- Messages.
+- Settings.
+
+Requirements:
+- Preserve real navigation links.
+- Connect onSelect to the existing router.
+- Use active route highlighting.
+- Expand and collapse naturally.
+- Support RTL.
+- Keep mobile interaction usable.
+- Support keyboard navigation.
+- Avoid hardcoded routes that do not exist.
+
+Style:
+- Elegant white/gray text.
+- Cyan or blue active branch.
+- Thin branch lines.
+- Smooth folding.
+- Subtle motion.
+
+---
+
+# 16 — SLIDE COMMIT
+
+Integrate the provided SlideCommit source and CSS.
+
+Dependencies:
+
+motion
+
+@hugeicons/react
+
+@hugeicons/core-free-icons
+
+Use for important confirmation actions.
+
+Examples:
+- Confirming a business request.
+- Confirming administrative actions.
+- Approving selected records.
+- Confirming important changes.
+
+Arabic labels:
+
+اسحب للتأكيد
+
+تم التأكيد
+
+تعذر إكمال العملية
+
+Requirements:
+- Async promise handling.
+- Loading state.
+- Success state.
+- Error state.
+- Rejected promise handling.
+- Keyboard support.
+- Reduced-motion support.
+
+Never make an irreversible business operation occur only because a decorative animation finished.
+
+Always validate and authorize the actual operation.
+
+---
+
+# 17 — SLING BUTTON
+
+Integrate the supplied SlingButton component.
+
+Component source is included in the supplied file:
+
+نص ملصق(5).txt
+
+Dependencies:
+
+motion
+
+@hugeicons/react
+
+@hugeicons/core-free-icons
+
+Use the supplied source and CSS as the implementation reference.
+
+The SlingButton should become an interactive send button within the website's communication forms.
+
+Use cases:
+
+- Send a service request.
+- Send a contact message.
+- Submit an audio message.
+- Submit a form with attachments.
+- Submit a Join Us application.
+
+Visual requirements:
+- ABRAZ+ color tokens.
+- Elegant pull-and-release interaction.
+- Subtle glowing power arc.
+- Particle launch.
+- Smooth recoil.
+- Responsive sizing.
+
+Functional requirements:
+- Connect onSend to a real asynchronous submission function.
+- Validate the form before sending.
+- Disable while submitting.
+- Show loading state.
+- Prevent duplicate submissions.
+- Show success and failure feedback.
+- Do not clear the form or uploaded files when a request fails.
+- Keep an accessible standard button interaction.
+
+The component must never visually report success before the actual server operation succeeds.
+
+---
+
+# 18 — VOICE MESSAGING SYSTEM
+
+This is a major functional requirement.
+
+Integrate the supplied VoicePill component.
+
+Component source:
+
+نص ملصق (2).txt
+
+Dependencies:
+
+@hugeicons/react
+
+@hugeicons/core-free-icons
+
+The supplied source provides a microphone interface, waveform visualization and recording timer.
+
+However, its current implementation does not produce a real downloadable audio file.
+
+You MUST extend it with actual audio recording functionality.
+
+## 18.1 — Actual microphone capture
+
+Implement real microphone recording using:
+
+navigator.mediaDevices.getUserMedia()
+
+MediaRecorder
+
+AudioContext
+
+The VoicePill must use actual microphone activity.
+
+Set:
+
+reactive="mic"
+
+Do not use the default simulated waveform for real user recordings.
+
+## 18.2 — Recording architecture
+
+Use one microphone stream per recording session.
+
+Where possible, reuse the same MediaStream for:
+- Waveform analysis.
+- Audio level visualization.
+- MediaRecorder.
+
+Do not request microphone permission multiple times unnecessarily.
+
+Implement:
+- Recording start.
+- Recording pause if supported.
+- Recording stop.
+- Recording cancellation.
+- Recording duration.
+- Audio blob generation.
+- File generation.
+- Audio preview.
+- Audio playback.
+- Recording deletion.
+- Re-recording.
+
+Check browser MediaRecorder support and select a supported MIME type dynamically using MediaRecorder.isTypeSupported().
+
+Do not assume all browsers support the same recording format.
+
+Support appropriate formats such as:
+- audio/webm.
+- audio/webm;codecs=opus.
+- audio/mp4 where supported.
+- Other supported audio MIME types.
+
+Generate the correct filename extension based on the actual MIME type.
+
+## 18.3 — Voice recorder interface
+
+Create a professional audio message composer.
+
+The interface should include:
+
+- Animated microphone.
+- Live waveform.
+- Recording timer.
+- Recording status.
+- Stop button.
+- Cancel recording.
+- Preview playback.
+- Delete recording.
+- Record again.
+- Send audio button.
+
+Suggested Arabic labels:
+
+سجّل رسالة صوتية
+
+جاري التسجيل...
+
+إيقاف التسجيل
+
+معاينة التسجيل
+
+إعادة التسجيل
+
+حذف التسجيل
+
+إرسال الرسالة الصوتية
+
+الرجاء السماح بالوصول إلى الميكروفون.
+
+تعذر الوصول إلى الميكروفون.
+
+## 18.4 — Recording validation
+
+Implement:
+- Microphone permission handling.
+- Unsupported browser handling.
+- HTTPS secure-context requirements.
+- Recording duration limits configurable through project settings.
+- Audio size validation.
+- File MIME validation.
+- Error handling.
+- Browser tab visibility handling.
+- Stream cleanup.
+- MediaRecorder cleanup.
+- AudioContext cleanup.
+- Object URL cleanup.
+
+Do not treat a cancelled recording as a successful message.
+
+Do not upload empty or corrupted recordings.
+
+The user must be able to review the audio before sending it.
+
+## 18.5 — Voice recording output
+
+On completion, produce:
+
+{
+  blob,
+  file,
+  mimeType,
+  filename,
+  duration,
+  size
+}
+
+Adapt callback interfaces as needed.
+
+Preserve the original VoicePill callback behavior where possible, and add a dedicated completion callback such as:
+
+onRecordingComplete(recording)
+
+The component must return a real File or Blob that can be uploaded, attached or shared.
+
+---
+
+# 19 — UNIFIED MESSAGE COMPOSER
+
+Build a reusable communication composer for the public website.
+
+It should be suitable for:
+
+- Contact messages.
+- Service inquiries.
+- Service booking requests.
+- General inquiries.
+- Join Us applications where applicable.
+
+The composer should support:
+
+1. Text message.
+2. Voice recording.
+3. File attachments.
+4. Image attachments.
+5. Audio attachments.
+6. Preview and removal.
+7. Validation.
+8. Submission status.
+9. Success and error messages.
+
+Suggested layout:
+
+Text input area.
+
+VoicePill recording button.
+
+File attachment button.
+
+SlingButton send control.
+
+Selected files preview.
+
+Audio preview player.
+
+The design must be compact, professional, responsive and accessible.
+
+---
+
+# 20 — MULTI-CHANNEL AUDIO DELIVERY
+
+The same recorded audio must be usable in the following channels:
+
+A. WhatsApp.
+
+B. Email.
+
+C. Website internal message submission.
+
+Do not assume that a browser URL can attach a local binary file directly to WhatsApp or mailto.
+
+Implement each channel correctly.
+
+## 20.1 — WhatsApp sharing
+
+When the user chooses WhatsApp:
+
+Preferred method:
+Use the Web Share API where supported.
+
+Check:
+
+navigator.canShare({ files: [audioFile] })
+
+Where supported, use:
+
+navigator.share({
+  files: [audioFile],
+  title: "ABRAZ+ Voice Message",
+  text: "رسالة صوتية من خلال موقع الأبرز"
+})
+
+This allows the user to choose WhatsApp through the device sharing interface when supported.
+
+Fallback method:
+1. Upload the audio file to the existing secure storage.
+2. Generate an appropriate share/download URL.
+3. Include the URL in the WhatsApp click-to-chat message.
+4. Include the form or inquiry reference where applicable.
+
+Use the existing WhatsApp business contact configured in the project.
+
+Do not invent or hardcode an unknown phone number.
+
+Do not claim that the fallback link is a direct attachment.
+
+Do not auto-send a WhatsApp message without an explicit user action.
+
+If WhatsApp Cloud API already exists, inspect it and preserve its configuration.
+
+Do not introduce a new external WhatsApp API without my approval.
+
+## 20.2 — Email sharing
+
+Inspect the current email implementation.
+
+If a server-side email service exists and supports attachments:
+
+- Submit the audio file securely to the backend.
+- Attach it to the outgoing email.
+- Use a validated filename and MIME type.
+- Respect provider attachment size restrictions.
+- Keep email credentials on the server.
+
+If the current implementation uses only mailto:
+
+- Upload the audio file first.
+- Generate a secure access link.
+- Include the link in the prepared email body.
+- Clearly label it as an audio download link.
+
+Never claim that a mailto link attaches a file.
+
+If there is no configured email backend, report this clearly and identify the missing configuration without inventing credentials.
+
+## 20.3 — Website messages
+
+When the user submits a voice message through the website:
+
+- Upload the actual audio file.
+- Save the storage path.
+- Save the message metadata.
+- Save the recording duration.
+- Save MIME type and file size.
+- Associate the audio with the correct inquiry or application.
+- Display the message in the administrative dashboard.
+- Provide an audio player and authorized download option.
+
+The actual file must be retained, not just a fake URL or recording reference.
+
+---
+
+# 21 — FILE UPLOAD SYSTEM: ALL PRACTICAL FILE FORMATS
+
+The existing Join Us form accepts files.
+
+Preserve this capability and improve it into a robust multi-file upload system.
+
+The same file-management architecture should be reusable by:
+- Join Us.
+- Contact.
+- Service requests.
+- Project inquiries.
+- Administrative messages.
+- Team document libraries.
+
+Support common business file types, including:
+
+Documents:
+- PDF.
+- DOC.
+- DOCX.
+- TXT.
+- RTF.
+- ODT.
+
+Spreadsheets:
+- XLS.
+- XLSX.
+- CSV.
+- ODS.
+
+Presentations:
+- PPT.
+- PPTX.
+- ODP.
+
+Images:
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+- GIF.
+
+Audio:
+- MP3.
+- WAV.
+- M4A.
+- AAC.
+- OGG.
+- OPUS.
+- WEBM audio.
+
+Video:
+- MP4.
+- MOV.
+- WEBM.
+
+Archives:
+- ZIP.
+- RAR.
+- 7Z, where supported and safely handled.
+
+Make the allowed format list configurable.
+
+Important security requirement:
+
+Do not interpret "accept all files" as allowing unrestricted execution of arbitrary uploaded files.
+
+Use a configurable safe file policy.
+
+Do not allow executable or script files to be rendered or executed.
+
+Validate:
+- File extension.
+- MIME type.
+- Actual file content where feasible.
+- File size.
+- Number of attachments.
+- Filename.
+- Storage permissions.
+
+Files such as executables, scripts, macro-enabled documents and unsafe active content must be rejected or handled through a deliberate secure policy.
+
+Do not trust the browser's accept attribute as a security check.
+
+## 21.1 — Upload interface
+
+Create a modern upload interface featuring:
+
+- Drag and drop.
+- Browse files.
+- Multiple file selection.
+- File names.
+- File icons by file type.
+- File size.
+- Upload progress.
+- Success status.
+- Failure status.
+- Remove file.
+- Retry upload.
+- Preview where supported.
+
+Use professional drag-and-drop states.
+
+The user must be able to see exactly which files are going to be submitted.
+
+## 21.2 — Join Us form
+
+Preserve all existing Join Us fields.
+
+Upgrade the attachment experience.
+
+Candidates must be able to submit:
+- CV.
+- Resume.
+- Certificates.
+- Portfolio.
+- Cover letter.
+- Supporting documents.
+- Images.
+- Relevant media files.
+
+Support multiple attachments.
+
+Show the accepted formats and current size limits in Arabic and English.
+
+Do not silently discard unsupported files.
+
+Do not set arbitrary upload limits without inspecting current storage configuration and provider limits.
+
+## 21.3 — File handling and storage
+
+Inspect the existing Supabase Storage configuration first.
+
+If Supabase Storage is already configured:
+- Reuse the existing storage architecture.
+- Check available buckets.
+- Check policies.
+- Check file path conventions.
+- Check database relationships.
+- Reuse existing upload helpers where suitable.
+
+Do not invent a bucket name and assume it exists.
+
+If a new bucket or policy is needed, propose the changes first.
+
+Keep sensitive documents in private storage by default.
+
+Use authorized access or signed URLs when appropriate.
+
+Never expose the Supabase service-role key in the frontend.
+
+---
+
+# 22 — SUPABASE AND DATA INTEGRATION
+
+Preserve existing Supabase configuration and database architecture.
+
+Review current tables and storage before making changes.
+
+If additional database fields or tables are required, propose a migration plan first.
+
+Suggested message metadata, only if compatible with the current schema:
+
+- id.
+- name.
+- email.
+- phone.
+- message.
+- message_type.
+- audio_storage_path.
+- audio_mime_type.
+- audio_duration.
+- audio_size.
+- attachment_metadata.
+- created_at.
+- status.
+
+The schema must match the actual project architecture.
+
+Do not execute migrations or destructive database changes without approval.
+
+Implement:
+- Upload state.
+- Submission state.
+- Error handling.
+- Retry.
+- Duplicate prevention.
+- Relationship integrity.
+
+Make sure storage policies prevent unauthorized access.
+
+---
+
+# 23 — ADMIN DASHBOARD: MESSAGES AND FILES
+
+Improve the existing admin dashboard.
+
+Add or upgrade a unified messages management area.
+
+It should display:
+
+- Contact messages.
+- Service inquiries.
+- Voice messages.
+- Audio attachments.
+- Join Us applications.
+- Supporting files.
+- Submission date.
+- Applicant or sender information.
+- Processing status.
+
+For voice messages:
+- Play audio.
+- Pause.
+- Seek.
+- Display duration.
+- Download where authorized.
+- Display file details.
+
+For attachments:
+- Display file name.
+- Display file type.
+- Display size.
+- Preview supported documents and images.
+- Download through authorized access.
+- Show upload errors.
+
+Add filters:
+- Message type.
+- Date.
+- Status.
+- Sender.
+- Application category.
+
+Preserve authentication and authorization.
+
+Only authorized administrators should access private applications and attachments.
+
+---
+
+# 24 — BRANDED COMMUNICATION EXPERIENCE
+
+Make all contact and application interfaces consistent with ABRAZ+.
+
+Use:
+- Glass-style message panels.
+- Elegant input focus.
+- Animated attachment lists.
+- Voice recording visualization.
+- Smooth pop-up previews.
+- Clear loading indicators.
+- Elegant success states.
+- Understandable error messages.
+
+Use SlingButton as the primary distinctive send interaction in suitable forms.
+
+Use SlideCommit only for high-value confirmations.
+
+Do not make ordinary form submission unnecessarily complicated.
+
+The user should always have a conventional keyboard-accessible way to submit the form.
+
+---
+
+# 25 — WEBSITE PAGES
+
+Audit and improve the existing pages.
+
+Homepage:
+- Premium hero.
+- Ghost Type headline.
+- Selected 3D background.
+- Brand introduction.
+- Service overview.
+- Digital transformation section.
+- Featured portfolio.
+- Team preview.
+- Contact CTA.
+
+About:
+- Company identity.
+- Vision.
+- Mission.
+- Capabilities.
+- Company values.
+
+Services:
+- Administrative.
+- Financial.
+- Digital.
+- Software.
+- Real estate.
+- Training.
+- Project studies.
+
+Systems:
+- Existing products and systems.
+- Software solutions.
+- Digital tools.
+- Automation capabilities.
+
+Projects and Portfolio:
+- Card Spread gallery.
+- Actual project images.
+- Project descriptions.
+- Categories.
+- Detailed views where available.
+
+Pricing:
+- Existing pricing structure.
+- Clear ranges.
+- Accurate descriptions.
+- Inquiry CTA.
+
+Team:
+- Member profiles.
+- Role.
+- Experience.
+- Photo.
+- LinkedIn.
+- X.
+- Instagram.
+- Phone and email when intentionally published.
+
+Contact:
+- Text messages.
+- Voice messages.
+- File attachments.
+- WhatsApp.
+- Email.
+- Website submission.
+
+Join Us:
+- Existing application form.
+- Candidate information.
+- Multi-file upload.
+- CV and supporting documents.
+- Optional voice message only if appropriate to the form.
+
+Admin dashboard:
+- Preserve all existing management capabilities.
+- Add messaging and attachment management as described above.
+
+---
+
+# 26 — PAGE TRANSITIONS AND POP-UP ANIMATIONS
+
+Create a consistent animation system.
+
+Include:
+
+Page transitions:
+- Smooth route changes.
+- Fade.
+- Blur.
+- Controlled scale.
+- No unnecessary page reloads.
+
+Pop-up panels:
+- Elegant scale entrance.
+- Background blur.
+- Smooth dismissal.
+- Keyboard Escape support.
+
+Cards:
+- Subtle lift.
+- Perspective.
+- Hover lighting.
+- Spring return.
+
+Images:
+- Smooth zoom.
+- Lightbox where appropriate.
+- Card Spread for selected galleries.
+
+Forms:
+- Animated validation feedback.
+- Input focus transitions.
+- Success and error states.
+
+Use existing dependencies whenever possible.
+
+Do not add multiple libraries that perform the same job.
+
+---
+
+# 27 — PERFORMANCE AND RESPONSIVENESS
+
+The website must perform well on mid-range laptops and mobile devices.
+
+Targets:
+- Aim for 60 FPS where supported.
+- Keep the site responsive.
+- Avoid unnecessary rerenders.
+- Prevent layout shifts.
+- Lazy-load heavy components.
+- Use dynamic imports for expensive visual modules.
+- Use Intersection Observer where appropriate.
+- Pause off-screen animation loops.
+- Release WebGL and Canvas resources.
+- Clean up event listeners.
+- Avoid memory leaks.
+- Optimize images.
+- Respect device capabilities.
+
+Mobile:
+- Disable desktop-only cursor effects.
+- Simplify 3D backgrounds.
+- Maintain touch support.
+- Preserve RTL.
+- Avoid horizontal overflow.
+
+Reduced motion:
+- Respect prefers-reduced-motion.
+- Provide static alternatives.
+- Ensure essential information remains visible.
+
+---
+
+# 28 — ACCESSIBILITY AND SECURITY
+
+Accessibility:
+- Semantic HTML.
+- Correct labels.
+- Keyboard navigation.
+- Visible focus.
+- Screen-reader descriptions.
+- Accessible audio controls.
+- Accessible file uploads.
+- Clear error messages.
+- Reduced-motion support.
+
+Security:
+- Protect private files.
+- Validate uploads server-side.
+- Keep secrets on the server.
+- Sanitize filenames.
+- Verify storage permissions.
+- Apply authorization checks.
+- Prevent duplicate submissions.
+- Avoid exposing user applications.
+- Avoid public URLs for confidential documents.
+- Do not introduce unsafe HTML rendering.
+
+Never treat frontend validation as sufficient security.
+
+---
+
+# 29 — TESTING AND QUALITY CONTROL
+
+After implementation:
+
+Run the existing project build.
+
+Run:
+- Lint.
+- Type checking where applicable.
+- Existing automated tests.
+- Browser testing.
+- Route testing.
+- Responsive testing.
+
+Test the following scenarios specifically:
+
+1. Homepage loads correctly.
+2. Arabic navigation works.
+3. English navigation works.
+4. BranchedMenu navigates correctly.
+5. Crosshair does not conflict with Smooth Cursor.
+6. Binary particles work on desktop.
+7. Background effects do not block interaction.
+8. Card Spread displays actual images.
+9. Ghost Type renders Arabic correctly.
+10. AnimatedContent does not leave content invisible.
+11. Folder Float opens actual content.
+12. SlingButton triggers the real submission function.
+13. Voice recording requests microphone permission.
+14. Voice recording creates a real audio file.
+15. Audio preview works.
+16. Recording cancellation works.
+17. Audio upload succeeds.
+18. WhatsApp sharing works where Web Share API supports files.
+19. WhatsApp fallback provides a valid secure link.
+20. Email attachment works where backend support exists.
+21. Email fallback includes the audio link.
+22. Website submission saves the actual file.
+23. Join Us supports multiple attachments.
+24. Admin can access authorized submissions.
+25. Unauthorized users cannot access private files.
+26. No duplicate messages are created.
+27. No browser console errors remain.
+28. No leaked secrets exist.
+
+Do not claim a test passed unless it has actually been executed.
+
+---
+
+# 30 — IMPLEMENTATION STAGES
+
+Execute the work in controlled stages.
+
+STAGE A — Audit:
+Inspect project architecture, existing features and technical risks.
+
+STAGE B — Foundation:
+Prepare design tokens, shared components and dependencies.
+
+STAGE C — Navigation and motion:
+Integrate BranchedMenu, AnimatedContent and page transitions.
+
+STAGE D — Cursor and backgrounds:
+Integrate Smooth Cursor, binary particles, Crosshair, Black Hole and Terminal Rain.
+
+STAGE E — Visual components:
+Integrate Ghost Type, Magic Transform, Card Spread and Folder Float.
+
+STAGE F — Interactive controls:
+Integrate SlingButton and SlideCommit.
+
+STAGE G — Voice and media:
+Implement actual VoicePill recording, MediaRecorder, playback and file generation.
+
+STAGE H — Communication:
+Connect voice and file submissions to WhatsApp, email and website messages using the correct delivery methods.
+
+STAGE I — File management:
+Improve Join Us and shared attachment handling, storage and admin access.
+
+STAGE J — Testing:
+Run all relevant tests, repair regressions and provide a final report.
+
+After each stage:
+- List changed files.
+- Explain new dependencies.
+- Explain functionality completed.
+- Explain any limitations.
+- Run relevant tests.
+- Report any failures.
+
+Wait for my approval before destructive operations, database changes, irreversible migrations, or major architecture changes.
+
+---
+
+# 31 — REQUIRED FINAL REPORT
+
+At the end, provide:
+
+1. Project architecture findings.
+2. Completed components.
+3. New dependencies.
+4. Modified files.
+5. New files.
+6. New environment variables, without exposing values.
+7. Supabase changes, if any.
+8. Email and WhatsApp capabilities.
+9. Voice recording capabilities.
+10. Supported file formats.
+11. Security changes.
+12. Performance improvements.
+13. Build and test results.
+14. Remaining issues.
+15. Deployment recommendations.
+
+Distinguish clearly between:
+- Fully implemented features.
+- Implemented but unconfigured features.
+- Features requiring external provider credentials.
+- Features not completed.
+
+---
+
+# FINAL DESIGN AND DEVELOPMENT PRINCIPLE
+
+ABRAZ+ must become a unified business platform, not simply an animated landing page.
+
+The experience must combine:
+
+PREMIUM CORPORATE DESIGN.
+
+FUTURISTIC DIGITAL INTERACTIONS.
+
+3D VISUAL EXPERIENCES.
+
+SMOOTH ANIMATION.
+
+REAL VOICE MESSAGING.
+
+SECURE FILE MANAGEMENT.
+
+PROFESSIONAL COMMUNICATION.
+
+WORKING BUSINESS FUNCTIONALITY.
+
+MAINTAINABLE SOFTWARE ARCHITECTURE.
+
+The result should be distinctive, elegant, fast, accessible and reliable.
+
+The golden rule:
+
+PRESERVE THE EXISTING BUSINESS LOGIC.
+
+UPGRADE THE ENTIRE EXPERIENCE.
+
+MAKE EVERY INTERACTION FUNCTIONAL.
+
+NEVER SACRIFICE SECURITY OR PERFORMANCE FOR VISUAL EFFECTS.

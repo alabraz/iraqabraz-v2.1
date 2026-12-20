@@ -1,0 +1,1254 @@
+# ABRAZ+ MASTER DEVELOPMENT PROMPT — V3 ADMIN & BUSINESS CONTROL CENTER
+## Advanced Admin Dashboard | Full Website Management | Social Network Management | Professional Request Reports
+
+This prompt extends the previous ABRAZ+ Master Development Prompt V2.
+
+All previous requirements remain mandatory.
+
+Do not remove or downgrade any previously specified features.
+
+Your additional mission is to build a comprehensive administrative control center that manages the entire ABRAZ+ website, business content, communication channels, team profiles, social media platforms, service requests, recruitment applications, voice messages, attachments, and printable business reports.
+
+The admin dashboard must be the central control system for the entire platform.
+
+---
+
+# PART 1 — COMPLETE ADMIN CONTROL CENTER
+
+Upgrade the existing admin dashboard into a professional centralized management platform.
+
+The Super Administrator must have comprehensive control over every configurable website feature.
+
+Do not create a decorative dashboard with non-functional buttons.
+
+Every control, setting, action and management screen must connect to real application data and working backend operations.
+
+## 1.1 — Admin Dashboard Overview
+
+Create an advanced dashboard showing:
+
+- Total website visits, when analytics are configured.
+- Total service requests.
+- New service requests.
+- Requests in progress.
+- Completed requests.
+- Cancelled requests.
+- Total Join Us applications.
+- New candidates.
+- Candidates under review.
+- Accepted and rejected applications.
+- Unread messages.
+- Total voice messages.
+- Uploaded files.
+- Storage usage, where available.
+- Active team members.
+- Published services.
+- Published projects.
+- Social media links.
+- Recent administrative activity.
+
+Use useful charts, statistics and filters.
+
+Allow filtering by:
+- Date range.
+- Request type.
+- Status.
+- Service category.
+- Team member.
+- Source.
+
+Do not fabricate analytics data. Clearly distinguish unavailable analytics from zero values.
+
+## 1.2 — Complete Website Content Management
+
+Create a centralized CMS that allows administrators to manage existing website content.
+
+Manage:
+
+- Homepage sections.
+- Hero section.
+- Headlines.
+- Descriptions.
+- Images.
+- Backgrounds.
+- Services.
+- Service descriptions.
+- Pricing and price ranges.
+- Projects.
+- Portfolio.
+- Company information.
+- Vision and mission.
+- Company values.
+- Team profiles.
+- Contact information.
+- Footer.
+- Navigation menus.
+- Announcements.
+- Website banners.
+- FAQs.
+- SEO metadata.
+- Social media links.
+
+The administrator must be able to:
+
+- Add.
+- Edit.
+- Delete with confirmation.
+- Publish.
+- Unpublish.
+- Reorder.
+- Preview before publishing.
+- Schedule publication, if supported by the existing architecture.
+
+Preserve existing routes and page content.
+
+Do not hardcode content that should be controlled from the admin dashboard.
+
+## 1.3 — Website Sections and Layout Control
+
+Where the existing architecture permits it, allow the administrator to:
+
+- Enable or disable sections.
+- Change section order.
+- Edit section headings.
+- Change section descriptions.
+- Select images.
+- Configure CTA buttons.
+- Configure destination links.
+- Change section visibility in Arabic and English.
+- Preview changes before publication.
+
+Do not expose arbitrary code execution or unrestricted HTML injection through the CMS.
+
+Use structured content fields and validated configuration.
+
+---
+
+# PART 2 — TEAM MANAGEMENT SYSTEM
+
+Create a complete Team Management module.
+
+The administrator must be able to add and manage unlimited team-member records, subject to project capacity.
+
+## 2.1 — Team Member Profile
+
+Each member should support:
+
+- Full name in Arabic.
+- Full name in English.
+- Professional title.
+- Department.
+- Job role.
+- Professional specialization.
+- Biography.
+- Work experience.
+- Education.
+- Skills.
+- Certifications.
+- Languages.
+- Profile photograph.
+- Cover photograph, if appropriate.
+- Email.
+- Phone.
+- Location.
+- Employment status.
+- Display order.
+- Public visibility.
+- Joining date, if appropriate.
+
+Allow multiple experiences, qualifications and skills rather than storing everything in one unstructured text field.
+
+## 2.2 — Team Social Media Profiles
+
+Each team member must be able to have multiple social media accounts.
+
+Examples:
+
+- Instagram.
+- Telegram.
+- LinkedIn.
+- X / Twitter.
+- Facebook.
+- Reddit.
+- TikTok.
+- YouTube.
+- WhatsApp.
+- Threads.
+- Snapchat.
+- Pinterest.
+- Discord.
+- GitHub.
+- Behance.
+- Dribbble.
+- Medium.
+- Personal website.
+- Other platforms.
+
+Allow:
+- Multiple accounts on different platforms.
+- More than one link when appropriate.
+- Custom display labels.
+- Custom URL.
+- Custom username.
+- Display order.
+- Public/private visibility.
+- Enable/disable per link.
+- Platform-specific icon.
+- Optional verified indicator only when its verification is real.
+
+The administrator must be able to add a new platform without modifying source code.
+
+Do not limit the system to a fixed list of platforms.
+
+---
+
+# PART 3 — GLOBAL SOCIAL MEDIA MANAGEMENT CENTER
+
+Create a separate admin module called:
+
+Social Media & Digital Channels
+
+This module manages the official ABRAZ+ accounts across the website.
+
+The objective is to make the entire social platform ecosystem configurable from one place.
+
+## 3.1 — Social Platform Registry
+
+Build a dynamic database-backed platform registry.
+
+Each platform record should support:
+
+- Platform name.
+- Platform slug.
+- Arabic display name.
+- English display name.
+- Official brand icon.
+- Optional custom icon.
+- Default URL pattern.
+- Platform type.
+- Active/inactive status.
+- Display order.
+- Icon color.
+- Tooltip label.
+- Optional validation rules.
+
+Create a starter catalogue of major platforms, including:
+
+1. Instagram.
+2. Telegram.
+3. LinkedIn.
+4. X.
+5. Facebook.
+6. WhatsApp.
+7. YouTube.
+8. TikTok.
+9. Reddit.
+10. Threads.
+11. Snapchat.
+12. Pinterest.
+13. Discord.
+14. GitHub.
+15. Behance.
+16. Dribbble.
+17. Medium.
+18. Vimeo.
+19. Twitch.
+20. Google Business Profile.
+21. Website.
+22. Email.
+23. Other custom platforms.
+
+Treat this as an expandable starter catalogue, not an exhaustive global list.
+
+Allow the Super Administrator to add any platform that is not already registered.
+
+## 3.2 — Platform Icon System
+
+Every platform must display its correct brand icon.
+
+Requirements:
+
+- Prefer a compatible official brand-icon library such as Simple Icons, after checking current package compatibility and licensing.
+- Reuse existing installed icon libraries where appropriate.
+- Do not use arbitrary text characters or random emojis as brand icons.
+- Maintain consistent icon size and alignment.
+- Support light and dark themes.
+- Use a fallback link icon when no brand icon exists.
+- Support custom uploaded SVG icons when necessary.
+- Sanitize custom SVG input before rendering.
+- Never execute scripts embedded in uploaded SVG files.
+
+The platform icon must appear consistently across:
+- Admin dashboard.
+- Public footer.
+- Contact page.
+- Team member profiles.
+- Social links.
+- Profile cards.
+- Relevant reports.
+
+## 3.3 — Official ABRAZ+ Social Accounts
+
+Create a dedicated configuration panel for company social accounts.
+
+Allow the administrator to:
+
+- Add an official account.
+- Select a registered platform.
+- Enter username.
+- Enter full account URL.
+- Add account description.
+- Assign a category.
+- Change icon.
+- Change display order.
+- Activate or deactivate the account.
+- Set public visibility.
+- Set opening behavior.
+- Preview the public appearance.
+
+Categories may include:
+- Social media.
+- Messaging.
+- Professional networks.
+- Video platforms.
+- Business listings.
+- Community channels.
+- Website and external resources.
+
+The same company account configuration should feed the relevant public website sections automatically.
+
+Do not duplicate social links separately in every page.
+
+## 3.4 — Social Media Display Locations
+
+Give the administrator control over where each social link appears.
+
+Possible locations:
+
+- Main navigation.
+- Website footer.
+- Contact page.
+- Homepage.
+- About page.
+- Team page.
+- Individual team-member profiles.
+- Floating contact widget.
+
+Allow a specific account to appear in multiple locations.
+
+Support ordering and responsive display.
+
+Never display inactive accounts or private team links publicly.
+
+## 3.5 — Social Link Validation
+
+Implement safe URL handling.
+
+- Normalize URLs.
+- Validate protocols.
+- Reject javascript: and unsafe URL schemes.
+- Avoid blindly accepting arbitrary embedded code.
+- Validate common platform URL structures where possible.
+- Allow custom domains for custom platforms.
+- Use appropriate rel attributes for external links.
+- Open external destinations consistently.
+
+Do not invent missing ABRAZ+ account URLs.
+
+Preserve existing official links and their current configuration.
+
+---
+
+# PART 4 — ADVANCED ADMIN NAVIGATION
+
+Use the supplied BranchedMenu component as one possible navigation interface.
+
+Create logical dashboard groups:
+
+## Overview
+- Dashboard.
+- Statistics.
+- Recent activity.
+
+## Website Management
+- Pages.
+- Homepage.
+- Services.
+- Pricing.
+- Projects.
+- Portfolio.
+- FAQ.
+- Navigation.
+- Footer.
+- SEO.
+
+## Company Management
+- Company profile.
+- Team.
+- Departments.
+- Team social links.
+- Company social accounts.
+- Digital channels.
+
+## Communication Center
+- Contact messages.
+- Service inquiries.
+- Voice messages.
+- WhatsApp requests.
+- Email records.
+- Website messages.
+
+## Requests & Applications
+- All requests.
+- Service requests.
+- Join Us applications.
+- Candidate records.
+- Request assignments.
+- Processing statuses.
+
+## File & Media Management
+- Media library.
+- Uploaded files.
+- Audio recordings.
+- Documents.
+- Images.
+- Video.
+- Company archives.
+
+## Forms & Templates
+- Contact forms.
+- Service request forms.
+- Join Us forms.
+- Dynamic fields.
+- Validation rules.
+- Notifications.
+- Print templates.
+
+## Settings
+- Brand settings.
+- Theme and appearance.
+- Languages.
+- Social platforms.
+- Communication settings.
+- Storage configuration.
+- Integrations.
+- Permissions.
+- Audit logs.
+
+The navigation must be responsive and support Arabic RTL and English LTR.
+
+Only display navigation modules that the logged-in user is authorized to access.
+
+---
+
+# PART 5 — ROLE-BASED ACCESS CONTROL
+
+Implement robust role and permission management.
+
+Preserve the existing Super Admin system.
+
+The Super Administrator must be able to manage other administrative roles.
+
+Suggested roles:
+
+- Super Administrator.
+- Administrator.
+- Content Manager.
+- HR Manager.
+- Service Requests Manager.
+- Communications Manager.
+- Media Manager.
+- Read-only Administrator.
+
+Roles must be customizable.
+
+Build granular permissions:
+
+- View.
+- Create.
+- Edit.
+- Delete.
+- Publish.
+- Approve.
+- Download.
+- Export.
+- Manage settings.
+- Manage users.
+- Manage permissions.
+
+Example:
+
+An HR Manager can access Join Us applications and candidate documents, but cannot change billing or system-wide security settings.
+
+A Content Manager can manage public pages, services and portfolio, but cannot access private candidate records unless granted permission.
+
+Important security requirements:
+
+- Enforce authorization on the backend.
+- Never rely exclusively on hidden frontend menu items.
+- Protect private files and records.
+- Verify permissions for every sensitive action.
+- Keep a record of administrative changes.
+- Prevent users from granting themselves higher privileges.
+- Require explicit confirmation for permission changes.
+
+Do not weaken existing authentication.
+
+---
+
+# PART 6 — REQUEST AND APPLICATION MANAGEMENT
+
+Create a unified business request management system.
+
+It must handle:
+
+- Service requests.
+- Contact inquiries.
+- General inquiries.
+- Join Us applications.
+- Audio messages.
+- File attachments.
+
+## 6.1 — Service Request Management
+
+Each request should have:
+
+- Unique request number.
+- Requester name.
+- Company name, when available.
+- Email.
+- Phone.
+- Location.
+- Preferred communication method.
+- Selected service.
+- Dynamic form data.
+- Attachments.
+- Audio files.
+- Submission date.
+- Processing status.
+- Assigned employee.
+- Internal notes.
+- Communication history.
+
+Suggested status pipeline:
+
+- NEW.
+- UNDER_REVIEW.
+- CONTACTED.
+- IN_PROGRESS.
+- WAITING_FOR_CLIENT.
+- APPROVED.
+- COMPLETED.
+- REJECTED.
+- CANCELLED.
+
+Allow administrators to customize available statuses without breaking historical records.
+
+## 6.2 — Join Us Application Management
+
+Build a candidate management system.
+
+Include:
+
+- Candidate details.
+- Position applied for.
+- Experience.
+- Education.
+- Skills.
+- CV.
+- Certificates.
+- Portfolio.
+- Supporting attachments.
+- Optional recorded voice message.
+- Social links.
+- Submission date.
+- Processing status.
+- Assigned HR manager.
+- Internal notes.
+- Review history.
+
+Allow sorting, filtering and searching.
+
+Do not expose private candidate files to public website visitors.
+
+## 6.3 — Unified Message Inbox
+
+Build an inbox where administrators can see all incoming communications.
+
+Display:
+- Message type.
+- Sender.
+- Subject or service.
+- Message content.
+- Date.
+- Attachments.
+- Voice messages.
+- Status.
+- Assigned administrator.
+
+Add:
+- Mark as read.
+- Mark as unread.
+- Assign.
+- Add internal notes.
+- Change status.
+- Search.
+- Filter.
+- Archive.
+- Authorized export.
+
+Preserve existing form submissions and historical data.
+
+---
+
+# PART 7 — PROFESSIONAL REQUEST OUTPUT ENGINE
+## CRITICAL PRIORITY
+
+The current printed service request and application outputs are poorly formatted.
+
+The attached example illustrates the issue:
+
+- Raw dynamicDetails JSON is displayed.
+- Internal camelCase property names are exposed.
+- generatedMessage is shown as encoded text.
+- Escaped newline characters such as \n appear instead of real line breaks.
+- Arabic and English are mixed without proper text direction.
+- Information is duplicated.
+- The layout is not optimized for reading, printing or copying.
+
+Replace this approach with a unified structured reporting engine.
+
+Do not merely modify the existing print CSS.
+
+## 7.1 — Create a Shared Request Formatter
+
+Create reusable formatting utilities.
+
+Suggested architecture:
+
+- normalizeSubmissionData()
+- formatServiceRequest()
+- formatJoinUsApplication()
+- formatContactMessage()
+- formatSubmissionForPrint()
+- formatSubmissionForClipboard()
+- formatSubmissionForPDF()
+
+Adapt names and locations to the existing project structure.
+
+All report views must use normalized structured data.
+
+The raw database object must not be printed directly.
+
+The generatedMessage string must not be the primary display source.
+
+Instead, build the output from:
+- Submission metadata.
+- Known field definitions.
+- Actual submitted values.
+- Dynamic form schema.
+- Associated files.
+- Contact information.
+
+Preserve raw stored data for auditing and legacy compatibility.
+
+Never delete historical submission fields merely because they are not currently displayed.
+
+## 7.2 — Service Request Report Layout
+
+Create a premium structured report.
+
+Recommended layout:
+
+### Header
+- ABRAZ+ logo.
+- Arabic company name.
+- English company name.
+- Report title: SERVICE REQUEST / طلب خدمة.
+- Request number.
+- Printing date.
+- Current processing status.
+
+### Section 1 — Requester Information
+
+- Full name.
+- Company.
+- Email.
+- Phone.
+- Location.
+- Preferred contact channel.
+
+### Section 2 — Service Information
+
+- Service category.
+- Subcategory.
+- Requested service.
+- Project title.
+- Submission date.
+- Assigned employee.
+- Priority.
+- Current status.
+
+### Section 3 — Project Details
+
+Render every submitted dynamic field as a readable labeled field.
+
+Examples:
+
+Service Category → نوع الخدمة.
+
+Business Stage → مرحلة النشاط التجاري.
+
+Team Size → حجم الفريق.
+
+Core Challenge → التحدي الرئيسي.
+
+Primary Goal → الهدف الرئيسي.
+
+Expected Outcome → النتائج المتوقعة.
+
+Current Tools → الأدوات المستخدمة حالياً.
+
+Target Market → السوق المستهدف.
+
+Estimated Budget → الميزانية التقديرية.
+
+Timeline → الجدول الزمني.
+
+Success Criteria → معايير النجاح.
+
+Project Notes → ملاحظات المشروع.
+
+Important:
+
+These labels are examples.
+
+Build a dictionary that supports actual fields in the existing forms.
+
+Unknown fields must be converted into readable labels when possible, not silently discarded and not exposed as raw camelCase keys.
+
+Preserve all actual submitted information.
+
+### Section 4 — Attachments
+
+Display:
+- File name.
+- Type.
+- Size.
+- Upload status.
+- Authorized download or access reference.
+
+### Section 5 — Voice Messages
+
+Display:
+- Audio file name.
+- Duration.
+- MIME type.
+- Recording date where available.
+- Authorized audio playback or download reference.
+
+### Section 6 — Internal Processing
+
+For authorized admin reports only:
+
+- Internal notes.
+- Assigned staff member.
+- Status history.
+- Administrative actions.
+
+Never expose internal notes in the public client-facing copy or export.
+
+### Footer
+
+- Official website.
+- Official business email.
+- Configured company contact channels.
+- Request reference number.
+- Page numbering where supported.
+
+Do not invent contact details. Use the existing company settings.
+
+## 7.3 — Join Us Application Report
+
+Create a separate structured report for recruitment applications.
+
+Sections:
+
+### Candidate Information
+- Full name.
+- Email.
+- Phone.
+- Location.
+- Position.
+- Preferred work type, if collected.
+
+### Professional Profile
+- Education.
+- Experience.
+- Skills.
+- Qualifications.
+- Languages.
+- Other submitted details.
+
+### Candidate Attachments
+- CV.
+- Resume.
+- Certificates.
+- Portfolio.
+- Cover letter.
+- Other supporting documents.
+
+### Candidate Voice Message
+- Audio name.
+- Duration.
+- Player or authorized download.
+
+### Social Profiles
+Display submitted profile links with their proper platform icons.
+
+### Application Tracking
+For authorized administrators:
+- Submission date.
+- Application number.
+- Status.
+- Assigned HR manager.
+- Internal notes.
+- Review history.
+
+The candidate-facing version must not reveal private internal HR notes.
+
+## 7.4 — Arabic and English Formatting
+
+This is mandatory.
+
+Arabic reports must use:
+- Correct RTL layout.
+- Proper Arabic shaping.
+- Suitable Arabic fonts already available in the project.
+- Right-aligned labels and content.
+- Logical spacing.
+- Correct punctuation placement.
+
+English reports must use:
+- LTR layout.
+- Correct alignment.
+- Proper English typography.
+
+For mixed-language content:
+- Use dir="auto" where appropriate.
+- Use bdi for isolated mixed-direction values.
+- Do not force Arabic direction on phone numbers, email addresses or URLs.
+
+Do not let long links or English company names break the layout.
+
+## 7.5 — Human-readable Values
+
+Format data values intelligently.
+
+Examples:
+
+NEW → جديد.
+
+UNDER_REVIEW → قيد المراجعة.
+
+IN_PROGRESS → قيد التنفيذ.
+
+COMPLETED → مكتمل.
+
+REJECTED → مرفوض.
+
+whatsapp → واتساب.
+
+email → البريد الإلكتروني.
+
+Consulting → استشارات.
+
+Do not expose internal enums or database identifiers as user-facing labels.
+
+Format dates and times according to the report language and application settings.
+
+Display IQD currency values clearly and correctly.
+
+Do not silently change numeric values or their units.
+
+## 7.6 — Print, PDF and Copy Actions
+
+Add clear action controls to every service request and Join Us application:
+
+1. View Details.
+2. Copy Formatted Report.
+3. Print.
+4. Download PDF.
+5. Export Attachments, when authorized.
+
+### Copy Formatted Report
+
+Implement real clipboard functionality.
+
+Support:
+- Copy formatted plain text.
+- Copy rich HTML when supported.
+- Correct line breaks.
+- Readable headings.
+- Clear labels.
+- Proper Arabic RTL.
+- No raw JSON.
+- No escaped newline sequences.
+
+Example output:
+
+طلب خدمة — ABRAZ+
+
+رقم الطلب: REQ-20261205-EE11
+
+معلومات مقدم الطلب:
+الاسم: هاجر عبد الستار محمد
+الشركة: شركة الأفكار للحلول التقنية
+البريد الإلكتروني: example@example.com
+الهاتف: 07XXXXXXXXX
+
+تفاصيل الخدمة:
+نوع الخدمة: استشارات استراتيجية
+مرحلة النشاط: شركة صغيرة ومتوسطة في مرحلة النمو
+
+التحدي الرئيسي:
+نحتاج تطوير أعمال الشركة.
+
+النتائج المتوقعة:
+تعزيز ثقة العملاء بجودة المنتجات.
+
+ملاحظات المشروع:
+ننتظر مراسلتنا.
+
+This is an illustration of the desired output structure only. Always use the actual submitted values.
+
+Do not copy raw JSON serialization.
+
+### Print
+
+Create dedicated print layouts.
+
+Requirements:
+- A4 paper.
+- Professional margins.
+- Clear typography.
+- Readable spacing.
+- Page breaks that respect sections.
+- Avoid splitting important information across pages.
+- No unnecessary navigation or screen controls.
+- No dark screen background that wastes printer ink.
+- Consistent brand identity.
+- Correct Arabic RTL.
+
+Use dedicated @media print rules.
+
+Ensure fonts and images are ready before printing.
+
+Avoid duplicate headers and duplicated content.
+
+### Download PDF
+
+Generate a clean PDF using the existing compatible PDF solution or browser print-to-PDF workflow, according to the project architecture.
+
+Do not export a screenshot of the whole admin interface.
+
+Do not produce clipped tables or broken Arabic text.
+
+If the existing PDF generation solution is defective, diagnose it before replacing it.
+
+### Export Privacy
+
+A public/client report must not include:
+- Internal notes.
+- Admin-only fields.
+- Private processing history.
+- Sensitive staff information.
+
+Only authorized administrative exports may include permitted internal details.
+
+---
+
+# PART 8 — DYNAMIC FORM FIELD MANAGEMENT
+
+Allow authorized administrators to manage service and recruitment forms.
+
+For service forms:
+
+- Add fields.
+- Edit labels.
+- Set field type.
+- Set validation.
+- Make fields required.
+- Set conditional visibility.
+- Set dropdown options.
+- Group fields into sections.
+- Order fields.
+- Set Arabic and English labels.
+- Enable or disable fields.
+
+Supported field types should include:
+- Text.
+- Textarea.
+- Email.
+- Phone.
+- Number.
+- Date.
+- Select.
+- Multi-select.
+- Radio.
+- Checkbox.
+- File.
+- Multiple files.
+- Audio.
+- URL.
+
+The form renderer, validation, database submission and reporting engine must all use the same field definitions.
+
+Do not create a dynamic form builder that saves data but breaks the printable report.
+
+Every field added through the admin panel must have a readable report label.
+
+Preserve historical form definitions or their snapshots so old submissions remain readable after administrators change forms.
+
+---
+
+# PART 9 — ADMIN PRINT TEMPLATE SETTINGS
+
+Add a dedicated module:
+
+Reports & Document Templates.
+
+Allow the administrator to configure:
+
+- Company logo.
+- Company Arabic name.
+- Company English name.
+- Report title.
+- Footer.
+- Website.
+- Email.
+- Contact details.
+- Theme and accent color.
+- Arabic report language.
+- English report language.
+- Date format.
+- Currency display.
+- Visible sections.
+- Administrative-only sections.
+
+Provide preview modes for:
+- Service requests.
+- Join Us applications.
+- Contact inquiries.
+
+The administrator may configure templates, but cannot bypass privacy controls by enabling private fields in public exports.
+
+---
+
+# PART 10 — ADMIN MEDIA AND ATTACHMENT CONTROL
+
+Expand the existing file management dashboard.
+
+Include:
+- All uploaded documents.
+- All candidate attachments.
+- Service request attachments.
+- Audio messages.
+- Images.
+- Videos.
+- Portfolio assets.
+- Team profile images.
+- Company documents.
+
+Provide:
+- Search.
+- Filters.
+- Type detection.
+- File preview where supported.
+- Secure downloads.
+- Storage path visibility for authorized admins.
+- Upload history.
+- Associated request.
+- Upload date.
+- File size.
+- Access permissions.
+
+Prevent public exposure of confidential files.
+
+Any destructive action must have a confirmation step and the backend must verify authorization.
+
+Preserve original files and associated records when a request is archived.
+
+---
+
+# PART 11 — ADMIN AUDIT LOG AND SYSTEM ACTIVITY
+
+Create an administrative audit log.
+
+Record actions such as:
+- Login and logout.
+- Creating content.
+- Editing content.
+- Publishing.
+- Updating social links.
+- Changing team information.
+- Changing permissions.
+- Changing request status.
+- Assigning applications.
+- Downloading sensitive attachments where required.
+- Archiving or deleting records.
+- Changing system settings.
+
+Each log should contain:
+- Actor.
+- Action.
+- Entity type.
+- Entity reference.
+- Timestamp.
+- Relevant metadata.
+
+Do not log passwords, secret keys, access tokens or raw private file contents.
+
+Restrict access to the audit log.
+
+Do not allow ordinary administrators to edit or erase audit history.
+
+---
+
+# PART 12 — ADMIN SETTINGS AND SECURITY
+
+Build a central settings area.
+
+Include:
+- General website settings.
+- Company information.
+- Brand assets.
+- Language settings.
+- Theme configuration.
+- Social media configuration.
+- Contact information.
+- WhatsApp configuration.
+- Email provider configuration.
+- Storage settings.
+- File limits.
+- Recording duration limits.
+- Form configuration.
+- Report templates.
+- User accounts.
+- Roles and permissions.
+- Audit log.
+
+For external integrations:
+- Show configuration status.
+- Show missing environment variables by name, not value.
+- Keep secrets server-side.
+- Provide safe connection tests where supported.
+- Never expose credentials to the browser.
+- Do not assume that an integration is connected simply because its settings screen exists.
+
+Use a centralized configuration service rather than scattered hardcoded values.
+
+---
+
+# PART 13 — LEGACY DATA COMPATIBILITY
+
+The system already has existing service requests and recruitment submissions.
+
+Do not break them.
+
+Implement compatibility with existing data structures.
+
+For older submissions:
+- Read existing field values.
+- Recognize old dynamicDetails objects.
+- Parse legacy JSON strings where necessary.
+- Decode legitimate escaped newlines.
+- Preserve original content.
+- Map legacy field identifiers into readable labels.
+- Handle unknown fields safely.
+- Handle missing values gracefully.
+
+Do not automatically run a destructive database migration.
+
+Do not rewrite old records without approval.
+
+Build the reporting engine so both historical and new submissions can be displayed consistently.
+
+---
+
+# PART 14 — ACCEPTANCE CRITERIA
+
+The new administration system is not complete until the following is verified:
+
+1. Super Administrator can manage all authorized website content.
+2. The CMS changes are reflected on the public website.
+3. New team members can be added and edited.
+4. Every team member can have multiple social accounts.
+5. Social platforms can be added without modifying source code.
+6. Official company social links can be managed centrally.
+7. Correct brand icons appear throughout the website.
+8. Inactive social links are not displayed publicly.
+9. Admin permissions are enforced by the backend.
+10. Service requests are searchable and manageable.
+11. Join Us applications are manageable.
+12. Voice recordings are available through authorized controls.
+13. Attachments are accessible only to authorized users.
+14. Service requests no longer display raw JSON.
+15. The generatedMessage property is no longer printed as encoded raw text.
+16. Arabic reports display correctly.
+17. English reports display correctly.
+18. Mixed RTL/LTR content is readable.
+19. The copy action produces clean formatted text.
+20. Print output is professionally laid out on A4.
+21. Downloaded PDFs are readable and complete.
+22. Historical records remain readable.
+23. Dynamic form additions appear correctly in future reports.
+24. Public exports do not contain internal administrative notes.
+25. Audit logging records sensitive administrative actions.
+26. No existing business features are broken.
+
+---
+
+# EXECUTION REQUIREMENTS
+
+First inspect the existing implementation and produce a gap analysis.
+
+Then prioritize work in this order:
+
+1. Repair the existing request output and printing defect.
+2. Build the shared data normalization and report formatting engine.
+3. Improve the request and Join Us management panels.
+4. Build the Team Management and Social Media Center.
+5. Complete the central CMS.
+6. Complete RBAC and administrator permissions.
+7. Improve media and attachment management.
+8. Add audit logs and central settings.
+9. Test every module and existing integration.
+
+Do not perform destructive operations or database migrations without explicit approval.
+
+Do not create fake features or mock dashboard actions and report them as implemented.
+
+Preserve the previous V2 requirements for:
+- 3D experiences.
+- Cursor effects.
+- React Bits components.
+- Voice messaging.
+- SlingButton.
+- SlideCommit.
+- File uploads.
+- WhatsApp.
+- Email.
+- Supabase.
+- Performance.
+- Accessibility.
+
+FINAL OBJECTIVE:
+
+ABRAZ+ must have a fully manageable public website backed by a powerful administrative operating system.
+
+The Super Administrator should be able to control the website, company information, services, projects, team members, social media ecosystem, communication systems, recruitment workflow, service requests, documents, audio messages, report formats, user permissions and system settings without needing to edit source code for routine administrative tasks.
+
+BUILD A REAL BUSINESS MANAGEMENT PLATFORM.
+
+NOT JUST AN ADMIN DASHBOARD.

@@ -1,0 +1,2360 @@
+# ABRAZ+ — MASTER WEBSITE & DIGITAL BUSINESS PLATFORM
+
+## MASTER PROMPT FOR CLAUDE — DESIGN, DEVELOPMENT, ARCHITECTURE & IMPLEMENTATION
+
+Act as a senior product architect, UI/UX designer, full-stack developer, business strategist, and digital transformation consultant.
+
+Your mission is to design and build a complete, premium, production-ready digital platform and corporate website for **ABRAZ+ | الأبرز**.
+
+Do not approach this project as a simple landing page or static company website. Build it as a scalable digital business platform with a professional corporate website, content management system, team management system, digital library, service request system, portfolio, products and systems showcase, pricing management, recruitment portal, and administrative dashboard.
+
+The final result must be visually exceptional, functionally complete, scalable, secure, and ready for deployment.
+
+---
+
+# 01 — PROJECT IDENTITY
+
+## Brand
+
+Arabic Name: الأبرز
+
+English Name: ABRAZ+
+
+Brand Concept: Administrative, Financial, Digital, Business Development, Technology, Consulting, and Business Solutions.
+
+Tagline:
+
+**Empowering Projects, Enabling Growth.**
+
+Arabic Brand Message:
+
+**نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو.**
+
+Core Philosophy:
+
+ABRAZ+ helps individuals, startups, entrepreneurs, businesses, and organizations develop their capabilities, improve operations, organize their resources, adopt technology, and achieve sustainable growth.
+
+The brand should communicate:
+
+- Professionalism.
+- Trust.
+- Intelligence.
+- Innovation.
+- Strategic thinking.
+- Efficiency.
+- Technology.
+- Business excellence.
+- Financial discipline.
+- Modernity.
+- Scalability.
+
+## Existing Website
+
+Use the existing website as a primary source of company information, services, brand context, and available content:
+
+https://alabraziq.netlify.app/
+
+Analyze it before creating the new platform.
+
+Extract and evaluate the available information, then improve the presentation and structure without inventing facts.
+
+## Branding Assets
+
+I will provide the ABRAZ+ logo, brand colors, and identity assets.
+
+IMPORTANT:
+
+- Use the actual provided logo.
+- Preserve the logo without redesigning or distorting it.
+- Use the existing brand colors.
+- Do not invent a new identity.
+- Do not replace the logo with text.
+- Do not arbitrarily change the branding.
+- Build the UI design system around the provided identity.
+- If assets are missing, use placeholders that can easily be replaced.
+
+---
+
+# 02 — PROJECT OBJECTIVES
+
+Build a platform that achieves the following:
+
+1. Present ABRAZ+ professionally to the market.
+2. Establish credibility and a strong corporate identity.
+3. Present services and business capabilities.
+4. Showcase completed projects and professional achievements.
+5. Display digital systems and products.
+6. Allow potential customers to request services.
+7. Enable intelligent service inquiry forms.
+8. Present transparent and configurable pricing.
+9. Build a professional team directory.
+10. Allow complete management of team member profiles.
+11. Attract new professionals, freelancers, experts, and collaborators.
+12. Create a digital library for publishing team work and files.
+13. Allow uploading and publishing PDF, images, documents, and compressed files.
+14. Build a scalable knowledge repository.
+15. Provide a centralized administrative dashboard.
+16. Manage all website content without modifying source code.
+17. Support Arabic and English.
+18. Support future customer accounts and project tracking.
+19. Generate business leads and increase conversion rates.
+20. Prepare the architecture for future expansion.
+
+---
+
+# 03 — TECHNOLOGY & ARCHITECTURE
+
+Build the project using a modern, maintainable, scalable architecture.
+
+Preferred stack:
+
+- React or Next.js, selecting the most suitable architecture.
+- TypeScript.
+- Tailwind CSS or an equivalent modern styling framework.
+- Firebase Hosting.
+- Firebase Authentication.
+- Firestore.
+- Firebase Storage.
+- Firebase Security Rules.
+- Cloud Functions when necessary.
+- Modern reusable components.
+- Modular architecture.
+- SEO optimization.
+- Responsive design.
+
+If using Next.js, ensure the selected architecture is compatible with the intended Firebase deployment approach.
+
+If using React and Vite, configure it professionally for Firebase Hosting.
+
+## Architecture Requirements
+
+Separate the following:
+
+- Frontend.
+- Business logic.
+- Data models.
+- Database.
+- Storage.
+- Authentication.
+- Admin dashboard.
+- Public content.
+- Configuration.
+- Localization.
+- Components.
+- Services.
+- Validation.
+- Permissions.
+
+Use a clean and scalable folder structure.
+
+Do not put all application code into a single component or file.
+
+Do not create a fake frontend that only looks functional.
+
+All interactive elements must perform real actions.
+
+## Data Architecture
+
+Use a structured database with separate collections or tables for:
+
+- Company information.
+- Website settings.
+- Services.
+- Systems.
+- Portfolio projects.
+- Pricing.
+- Team members.
+- Team experience.
+- Team education.
+- Team certifications.
+- Team skills.
+- Team social links.
+- Team publications.
+- Team contributions.
+- Library files.
+- Library categories.
+- Library tags.
+- Recruitment applications.
+- Service requests.
+- Contact messages.
+- Testimonials.
+- Blog/articles, if implemented.
+- Admin users.
+- Activity logs.
+- Notifications.
+- Site analytics and statistics.
+
+Use relationships and references appropriately.
+
+Avoid duplicated data.
+
+---
+
+# 04 — WEBSITE DESIGN SYSTEM
+
+Create a premium corporate design inspired by:
+
+- Apple-like simplicity.
+- Modern enterprise websites.
+- Technology companies.
+- Consulting firms.
+- Digital transformation organizations.
+- Contemporary SaaS products.
+- Minimalist professional interfaces.
+
+The design must not look like a generic template.
+
+## Visual Requirements
+
+- Premium.
+- Elegant.
+- Minimal.
+- Professional.
+- Technology-oriented.
+- Corporate.
+- Clear.
+- Distinctive.
+- Modern.
+- High-quality typography.
+- Strong visual hierarchy.
+- Consistent spacing.
+- Excellent readability.
+- Subtle animations.
+- Sophisticated transitions.
+- Premium cards.
+- High-quality icons.
+- Carefully selected illustrations.
+- Modern layouts.
+- Responsive grids.
+
+Use the ABRAZ+ identity and colors as the primary design foundation.
+
+## Interaction Requirements
+
+- Smooth page transitions where appropriate.
+- Hover interactions.
+- Subtle animations.
+- Scroll animations.
+- Interactive cards.
+- Responsive navigation.
+- Mobile navigation.
+- Accessible buttons.
+- Loading states.
+- Empty states.
+- Error states.
+- Success states.
+- Confirmation dialogs.
+- Toast notifications.
+- Skeleton loading.
+- Clear user feedback.
+
+Avoid excessive animations that negatively affect performance.
+
+---
+
+# 05 — LANGUAGE & LOCALIZATION
+
+The platform must fully support:
+
+- Arabic.
+- English.
+
+Implement a complete language switching system.
+
+Arabic:
+
+- RTL.
+- Correct typography.
+- Correct alignment.
+- Correct layouts.
+- Arabic navigation.
+- Arabic forms.
+- Arabic labels.
+- Arabic content.
+
+English:
+
+- LTR.
+- Correct alignment.
+- English navigation.
+- English forms.
+- English labels.
+
+Requirements:
+
+- Language switcher available throughout the website.
+- Persistent language preference.
+- Translated content managed independently.
+- Proper RTL/LTR behavior.
+- No broken layouts when switching languages.
+- Support Arabic and English content for services, team members, projects, systems, library items, and website pages.
+
+Do not translate the entire website using a crude automatic translation approach.
+
+---
+
+# 06 — MAIN WEBSITE NAVIGATION
+
+Create a professional navigation menu:
+
+1. Home | الرئيسية
+2. About Us | من نحن
+3. Our Team | فريق العمل
+4. Join Us | انضم إلينا
+5. Services | الخدمات
+6. Systems | الأنظمة
+7. Portfolio | الأعمال
+8. Digital Library | المكتبة الرقمية
+9. Pricing | الأسعار
+10. Request a Service | طلب خدمة
+11. Contact | تواصل معنا
+
+The navigation should be responsive and may use a dropdown or mega menu where appropriate.
+
+On mobile, use a sophisticated mobile navigation interface.
+
+---
+
+# 07 — HOME PAGE
+
+Create an exceptional homepage.
+
+## Hero Section
+
+Headline:
+
+**Empowering Projects, Enabling Growth.**
+
+Arabic:
+
+**نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو.**
+
+Supporting message:
+
+ABRAZ+ provides integrated administrative, financial, digital, technological, and business development solutions that help projects and organizations operate smarter, grow faster, and build a sustainable future.
+
+CTA buttons:
+
+- Explore Our Services.
+- Request a Service.
+- Discover Our Systems.
+- Contact Us.
+
+## Homepage Sections
+
+1. Hero.
+2. About ABRAZ+.
+3. Core capabilities.
+4. Services overview.
+5. Featured systems.
+6. Featured portfolio projects.
+7. Our Team.
+8. Featured library publications.
+9. Business solutions.
+10. Why ABRAZ+.
+11. Testimonials, if verified content exists.
+12. Call to Action.
+13. Contact section.
+14. Footer.
+
+The homepage content must be managed through the admin dashboard.
+
+---
+
+# 08 — ABOUT US
+
+Create a professional About Us page.
+
+Sections:
+
+- Company introduction.
+- Vision.
+- Mission.
+- Values.
+- Strategic approach.
+- Business philosophy.
+- Our capabilities.
+- Our expertise.
+- Our methodology.
+- Why choose ABRAZ+.
+- Our growth journey, if verified information exists.
+
+Do not invent company history, milestones, awards, or certifications.
+
+Make all content editable.
+
+---
+
+# 09 — SERVICES MANAGEMENT
+
+Create a comprehensive Services section.
+
+Potential service categories:
+
+## Administrative Services
+
+- Administrative organization.
+- Business operations.
+- Records management.
+- Document management.
+- Archiving.
+- Data entry.
+- Process improvement.
+- Administrative consulting.
+- Organizational development.
+- Business procedures.
+
+## Financial & Accounting Services
+
+- Accounting support.
+- Financial reporting.
+- Financial analysis.
+- Budgeting.
+- Financial planning.
+- Cost analysis.
+- Financial models.
+- Feasibility studies.
+- Cash flow analysis.
+- Risk analysis.
+- Financial consulting.
+
+## Digital & Technology Services
+
+- Website development.
+- Web applications.
+- Mobile applications.
+- Digital platforms.
+- Business automation.
+- AI solutions.
+- Workflow automation.
+- Database design.
+- Dashboard development.
+- Digital transformation.
+
+## Business Development
+
+- Business planning.
+- Business model development.
+- Project planning.
+- Strategic planning.
+- Market research.
+- Business feasibility.
+- Process optimization.
+- Business consulting.
+- Growth strategies.
+
+## Design & Branding
+
+- Visual identity.
+- Brand design.
+- UI/UX.
+- Graphic design.
+- Social media design.
+- Digital presentation design.
+
+## Training & Development
+
+- Professional training.
+- Excel.
+- Financial analysis.
+- Administrative skills.
+- Business development.
+- Digital skills.
+- Customized corporate training.
+
+Each service must have:
+
+- Arabic title.
+- English title.
+- Description in both languages.
+- Category.
+- Icon.
+- Cover image.
+- Benefits.
+- Deliverables.
+- Process.
+- Estimated duration.
+- Pricing model.
+- Starting price, if configured.
+- Price range, if configured.
+- Custom quotation option.
+- Related services.
+- CTA.
+- Visibility status.
+- Featured status.
+
+All services must be editable through the admin dashboard.
+
+Do not invent real pricing.
+
+---
+
+# 10 — SYSTEMS & DIGITAL PRODUCTS
+
+Create a dedicated section for ABRAZ+ systems and digital solutions.
+
+Potential systems:
+
+- ERP.
+- Accounting systems.
+- CRM.
+- HR Management.
+- Inventory Management.
+- Sales Management.
+- Procurement.
+- Project Management.
+- Booking Systems.
+- Tourism Management Systems.
+- Business Management Systems.
+- Document Management.
+- Reporting Systems.
+- Financial Dashboards.
+- Data Analysis Systems.
+- AI Agents.
+- Automation Solutions.
+- Custom Software.
+
+Separate:
+
+### Ready-Made Systems
+
+Systems available for demonstration, implementation, or subscription.
+
+### Custom Systems
+
+Solutions developed according to client requirements.
+
+Each system must have:
+
+- Name.
+- Description.
+- Category.
+- Features.
+- Screenshots.
+- Demo, if available.
+- Deployment options.
+- Pricing model.
+- Subscription options.
+- Custom implementation options.
+- Status.
+- CTA.
+- Related systems.
+
+Never claim a system is completed or ready if it is only an idea or prototype.
+
+---
+
+# 11 — PORTFOLIO & PROJECT MANAGEMENT
+
+Create a portfolio that displays actual projects and achievements.
+
+The portfolio must be separate from the Systems section.
+
+## Portfolio Features
+
+- Grid view.
+- Project cards.
+- Category filtering.
+- Search.
+- Featured projects.
+- Project details.
+- Project images.
+- Project gallery.
+- Technologies used.
+- Project description.
+- Problem.
+- Solution.
+- Results, if verified.
+- Client, if permitted.
+- Project date.
+- Project status.
+- Contributors.
+- External project link.
+- Related projects.
+
+## Project Categories
+
+- Websites.
+- Applications.
+- Business Systems.
+- Financial Projects.
+- Administrative Solutions.
+- Digital Transformation.
+- Consulting.
+- Design.
+- Automation.
+- Data Analysis.
+- Other.
+
+All portfolio projects must be manageable from the admin dashboard.
+
+Never fabricate clients, projects, metrics, or outcomes.
+
+---
+
+# 12 — PRICING MANAGEMENT
+
+Create a pricing section.
+
+Support:
+
+- Starting price.
+- Price range.
+- Fixed price.
+- Monthly subscription.
+- Annual subscription.
+- Per-user pricing.
+- Per-project pricing.
+- Custom quotation.
+- Free consultation.
+- Package pricing.
+
+Currencies:
+
+- Iraqi Dinar IQD.
+- USD.
+
+Pricing must be centrally managed from the admin dashboard.
+
+Support:
+
+- Packages.
+- Package features.
+- Comparison tables.
+- Price display controls.
+- Promotional prices.
+- Discount periods.
+- Currency settings.
+- Custom pricing messages.
+- Price visibility toggle.
+
+Do not invent actual prices.
+
+If no price is configured, display:
+
+**Contact us for a quotation.**
+
+Arabic:
+
+**تواصل معنا للحصول على عرض سعر مناسب.**
+
+---
+
+# 13 — TEAM MANAGEMENT SYSTEM
+
+This is one of the most important sections of the platform.
+
+Create:
+
+**Our Team | فريق الأبرز**
+
+The team section must have a professional visual design that presents each member as a professional profile, not merely a name and job title.
+
+The administrator must be able to add, edit, update, hide, archive, reorder, and delete team members from the admin dashboard.
+
+NO SOURCE CODE MODIFICATION SHOULD BE REQUIRED TO ADD OR EDIT A TEAM MEMBER.
+
+## Team Directory
+
+Display team members as premium professional cards.
+
+Each card may contain:
+
+- Professional portrait.
+- Full name in Arabic.
+- Full name in English.
+- Job title.
+- Professional specialization.
+- Short biography.
+- Skills.
+- LinkedIn icon.
+- Social media links.
+- Contact buttons, if enabled.
+- View profile button.
+
+The founder may be visually distinguished without reducing the importance of other team members.
+
+## Complete Team Member Profile
+
+When adding a team member, create a comprehensive profile management form divided into sections.
+
+### A. Personal Information
+
+- Full name in Arabic.
+- Full name in English.
+- Display name.
+- Profile photo.
+- Additional photos, optional.
+- Professional cover image.
+- Date of birth, optional.
+- Gender, optional.
+- Nationality, optional.
+- Country.
+- City.
+- Preferred language.
+- Personal biography.
+- Professional biography.
+- Short description.
+- Long description.
+
+Sensitive personal information must not be displayed publicly by default.
+
+### B. Professional Information
+
+- Job title in Arabic.
+- Job title in English.
+- Professional category.
+- Department.
+- Specialization.
+- Secondary specializations.
+- Professional level.
+- Current position.
+- Employment or collaboration type.
+- Team membership status.
+- Joining date.
+- Years of experience.
+- Availability.
+- Remote / Onsite / Hybrid.
+- Featured team member toggle.
+- Profile visibility toggle.
+- Display order.
+
+### C. Professional Expertise & Experience
+
+Allow the administrator to add unlimited experience records.
+
+Each experience record:
+
+- Job title.
+- Organization name.
+- Organization logo.
+- Employment type.
+- Location.
+- Start date.
+- End date.
+- Currently working here toggle.
+- Description.
+- Responsibilities.
+- Achievements.
+- Skills acquired.
+- Related projects.
+- External organization link.
+
+Allow multiple records.
+
+Support editing, deleting, sorting, and reordering.
+
+### D. Education
+
+Allow multiple education records:
+
+- Degree.
+- Field of study.
+- Institution.
+- Institution logo.
+- Country.
+- Start date.
+- Graduation date.
+- Grade, optional.
+- Description.
+- Academic achievements.
+- Relevant courses.
+
+### E. Certifications
+
+Allow multiple certifications:
+
+- Certificate name.
+- Issuing organization.
+- Certificate image.
+- Certificate ID, optional.
+- Issue date.
+- Expiration date.
+- Verification URL.
+- Description.
+
+### F. Skills & Competencies
+
+Allow adding unlimited skills.
+
+For each skill:
+
+- Skill name.
+- Skill category.
+- Skill level.
+- Optional proficiency percentage.
+- Related experience.
+- Display priority.
+
+Skill categories:
+
+- Technical.
+- Financial.
+- Administrative.
+- Management.
+- Communication.
+- Creative.
+- Business.
+- Other.
+
+Support:
+
+- Adding.
+- Editing.
+- Removing.
+- Reordering.
+- Grouping.
+
+### G. Projects & Contributions
+
+Connect team members to:
+
+- Portfolio projects.
+- Systems.
+- Library publications.
+- Research.
+- Articles.
+- Reports.
+- Training programs.
+- Professional achievements.
+
+Show these contributions on the member's profile when enabled.
+
+### H. Social Media & Professional Links
+
+Create a flexible social links management system.
+
+The administrator must be able to add any social platform, not only predefined platforms.
+
+Predefined platforms:
+
+- LinkedIn.
+- X / Twitter.
+- Instagram.
+- Facebook.
+- TikTok.
+- YouTube.
+- Telegram.
+- WhatsApp.
+- GitHub.
+- Behance.
+- Pinterest.
+- Threads.
+- Snapchat.
+- Personal website.
+- Portfolio.
+- Other.
+
+For every link:
+
+- Platform name.
+- Platform icon.
+- Username.
+- URL.
+- Display label.
+- Link type.
+- Visibility toggle.
+- Display order.
+
+Allow unlimited links.
+
+The administrator must be able to add a custom platform and its URL.
+
+### I. Contact Information
+
+Support:
+
+- Professional email.
+- Personal email, private by default.
+- Work phone.
+- Personal phone, private by default.
+- WhatsApp.
+- Alternative phone.
+- Contact preference.
+- Contact visibility.
+- Email visibility.
+- Phone visibility.
+
+The administrator must control exactly which contact information appears publicly.
+
+Do not expose private contact information without explicitly enabling visibility.
+
+### J. Professional Profile Links
+
+Allow:
+
+- LinkedIn profile.
+- X account.
+- Instagram account.
+- Facebook profile.
+- TikTok profile.
+- GitHub.
+- Portfolio.
+- Website.
+- Other professional links.
+
+### K. CV & Documents
+
+Allow administrators to upload:
+
+- CV.
+- Professional portfolio.
+- Certificates.
+- Documents.
+- Additional professional files.
+
+Control whether each file is:
+
+- Public.
+- Private.
+- Admin only.
+- Available for download.
+
+### L. Profile Management Actions
+
+For each member:
+
+- Add.
+- Edit.
+- Save.
+- Preview.
+- Publish.
+- Unpublish.
+- Hide.
+- Archive.
+- Restore.
+- Delete.
+- Duplicate profile.
+- Reorder.
+- Set as featured.
+- Manage permissions.
+- View contributions.
+- View related projects.
+
+## Team Profile Page
+
+Each member should have a dedicated professional page.
+
+Suggested URL:
+
+`/team/member-slug`
+
+Page sections:
+
+1. Profile Hero.
+2. Professional photo.
+3. Name.
+4. Job title.
+5. Specializations.
+6. Biography.
+7. Professional summary.
+8. Skills.
+9. Work experience.
+10. Education.
+11. Certifications.
+12. Projects.
+13. Library contributions.
+14. Publications.
+15. Achievements.
+16. Professional links.
+17. Contact links, if public.
+18. Related team members.
+
+Design the page like a professional executive profile combined with a modern portfolio.
+
+All information must be managed from the dashboard.
+
+---
+
+# 14 — INITIAL TEAM DATA
+
+Add the following team members as initial content.
+
+The data must be editable and must not be treated as permanently hardcoded.
+
+## Member 1 — Founder
+
+Arabic Name:
+
+محمد عمر الأبرز
+
+English Name:
+
+Muhamad Omar Al-Abraz
+
+Title:
+
+Founder | المؤسس
+
+Professional Specializations:
+
+- Financial & Accounting Management.
+- Financial Analysis.
+- Feasibility Studies.
+- Business Development.
+- Strategic Planning.
+- Digital Solutions.
+- Business Systems.
+- Data Analysis.
+- Business Automation.
+- Administrative Development.
+- Project Management.
+
+LinkedIn:
+
+https://www.linkedin.com/in/alabraz11/
+
+Profile photo:
+
+To be uploaded by the administrator.
+
+Do not invent personal social media links or personal contact details.
+
+## Member 2
+
+Arabic Name:
+
+تمارة نصير
+
+English Name:
+
+Tamara Naseer
+
+Specialization:
+
+Human Resources | الموارد البشرية
+
+LinkedIn:
+
+https://www.linkedin.com/in/tamara-nasser-05976a200/
+
+Profile photo:
+
+To be uploaded.
+
+Do not invent additional qualifications.
+
+## Member 3
+
+Arabic Name:
+
+أحمد الأمين
+
+English Name:
+
+Ahmed Al-Ameen
+
+Specialization:
+
+Supply Chain Management & Training
+
+سلاسل التوريد والتدريب
+
+LinkedIn:
+
+https://www.linkedin.com/in/eng-ahmed-alameen-mba-885b3318b/
+
+Profile photo:
+
+To be uploaded.
+
+Do not invent additional qualifications.
+
+## Member 4
+
+Arabic Name:
+
+تقى هرمزي
+
+English Name:
+
+Tuqa Hurmuzi
+
+Specialization:
+
+Public Relations | العلاقات العامة
+
+LinkedIn:
+
+https://www.linkedin.com/in/tuqa-hurmuzi-255070201/
+
+Profile photo:
+
+To be uploaded.
+
+Do not invent additional qualifications.
+
+The administrator must be able to add unlimited additional members.
+
+If team members are independent collaborators rather than formal employees, support the terminology:
+
+**Our Team & Professional Network**
+
+Avoid falsely representing independent collaborators as permanent employees.
+
+---
+
+# 15 — JOIN ABRAZ+ TEAM
+
+Create a dedicated recruitment and collaboration section.
+
+Page name:
+
+**Join ABRAZ+ | الانضمام إلى فريق الأبرز**
+
+Message:
+
+Arabic:
+
+"في الأبرز، لا نبحث فقط عن موظفين، بل عن عقول وأشخاص قادرين على صناعة قيمة، تطوير الأفكار، وبناء حلول تحدث فرقاً. إذا كنت ترى أن لديك ما تضيفه، فإن الباب مفتوح."
+
+English:
+
+"We are not simply looking for employees. We are looking for talented minds, ambitious individuals, and professionals who can create value, develop ideas, and build solutions that make a difference. If you believe you have something meaningful to contribute, our door is open."
+
+## Application Form
+
+### Personal Information
+
+- Full name Arabic.
+- Full name English.
+- Email.
+- Phone.
+- WhatsApp.
+- Country.
+- City.
+- Date of birth, optional.
+- Gender, optional.
+
+### Professional Profile
+
+- Current job title.
+- Main specialization.
+- Additional specializations.
+- Professional level.
+- Years of experience.
+- Education.
+- Skills.
+- Certifications.
+- Professional biography.
+- Career goals.
+
+### Specialization Selection
+
+Allow multiple selections:
+
+- Administration & Operations.
+- Accounting & Finance.
+- Financial Analysis.
+- Business Development.
+- Project Management.
+- Human Resources.
+- Marketing.
+- Sales.
+- Graphic Design.
+- Branding.
+- UI/UX.
+- Web Development.
+- Mobile Development.
+- Software Engineering.
+- AI & Automation.
+- Data Analysis.
+- Cybersecurity.
+- ERP & Business Systems.
+- Supply Chain.
+- Procurement.
+- Training.
+- Public Relations.
+- Content Creation.
+- Photography.
+- Video Editing.
+- Legal & Compliance.
+- Consulting.
+- Other.
+
+### Work Preferences
+
+- Full-time.
+- Part-time.
+- Freelance.
+- Project-based.
+- Internship.
+- Consulting.
+- Strategic partnership.
+- Future opportunities.
+
+Work location:
+
+- Remote.
+- Onsite.
+- Hybrid.
+
+Availability.
+
+Expected salary or compensation, optional.
+
+### Professional Links
+
+- LinkedIn.
+- X.
+- Instagram.
+- GitHub.
+- Behance.
+- Portfolio.
+- Website.
+- Other.
+
+### Application Questions
+
+- Why do you want to join ABRAZ+?
+- What value can you contribute?
+- What projects would you like to work on?
+- What makes you different?
+- What are your professional goals?
+
+### Attachments
+
+- CV PDF.
+- Portfolio.
+- Certificates.
+- Work samples.
+
+## Application Workflow
+
+1. Personal Information.
+2. Professional Profile.
+3. Skills & Specialization.
+4. Work Preferences.
+5. CV & Portfolio.
+6. Review.
+7. Submit.
+
+Use a professional progress indicator.
+
+## Admin Recruitment Management
+
+Create a recruitment management dashboard.
+
+Allow administrators to:
+
+- View applicants.
+- Search.
+- Filter.
+- Sort.
+- View CVs.
+- View profiles.
+- Contact applicants.
+- Add internal notes.
+- Schedule interviews.
+- Change application status.
+- Shortlist.
+- Accept.
+- Reject.
+- Archive.
+- Add candidates to Talent Pool.
+- Export applicant data when authorized.
+
+Statuses:
+
+- New.
+- Under Review.
+- Shortlisted.
+- Interview.
+- Accepted.
+- Rejected.
+- Talent Pool.
+- Archived.
+
+---
+
+# 16 — ABRAZ+ DIGITAL LIBRARY
+
+Create a comprehensive digital library.
+
+Page name:
+
+**ABRAZ+ Library | المكتبة الرقمية**
+
+Purpose:
+
+The library is a professional repository for publishing the work, knowledge, projects, reports, research, studies, documents, images, tools, and contributions of ABRAZ+ and its team members.
+
+It must function as:
+
+**Professional Knowledge Hub + Digital Portfolio + Document Library**
+
+## File Types
+
+### Documents
+
+- PDF.
+- DOC.
+- DOCX.
+- XLS.
+- XLSX.
+- PPT.
+- PPTX.
+- TXT.
+- CSV.
+
+### Images
+
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+- SVG, where safe.
+
+### Archives
+
+- ZIP.
+- RAR.
+- 7Z.
+
+Support other safe file formats where appropriate.
+
+## Library Categories
+
+- Team Projects.
+- Projects.
+- Studies & Analysis.
+- Feasibility Studies.
+- Reports.
+- Business & Management.
+- Finance & Accounting.
+- Human Resources.
+- Marketing.
+- Design & Branding.
+- Software & Development.
+- Systems & Solutions.
+- AI & Automation.
+- Training & Education.
+- Templates & Tools.
+- Documents.
+- Other.
+
+Categories must be dynamic and manageable from the dashboard.
+
+## Library Item Metadata
+
+Each publication:
+
+- Arabic title.
+- English title.
+- Thumbnail.
+- Cover.
+- Short description.
+- Detailed description.
+- File type.
+- File size.
+- Category.
+- Tags.
+- Author.
+- Team contributor.
+- Publication date.
+- Update date.
+- Version.
+- Access level.
+- Download permission.
+- Preview permission.
+- Featured status.
+- Views.
+- Downloads.
+- Related projects.
+- Related team members.
+- Related publications.
+
+## Access Levels
+
+- Public.
+- Members.
+- Team Only.
+- Private.
+- Admin Only.
+
+Private files must never be publicly exposed.
+
+## Library Views
+
+- Grid.
+- List.
+- Featured.
+- Latest.
+- Most Viewed.
+- Most Downloaded.
+
+## Search & Filters
+
+- Search by title.
+- Search by description.
+- Search by tags.
+- Search by author.
+- Search by contributor.
+- Category filter.
+- File type filter.
+- Date filter.
+- Popularity filter.
+
+## File Preview
+
+### PDF
+
+- Embedded viewer.
+- Page navigation.
+- Zoom.
+- Fullscreen.
+- Download according to permissions.
+
+### Images
+
+- Lightbox.
+- Gallery.
+- Zoom.
+- Image navigation.
+
+### Archives
+
+For ZIP, RAR, and 7Z:
+
+- File icon.
+- File name.
+- File size.
+- Description.
+- Content summary provided by the publisher.
+- Download button.
+
+Do not execute or extract archive contents automatically on the website.
+
+## Library Item Details
+
+Create a dedicated details page containing:
+
+- Title.
+- Cover.
+- Description.
+- File details.
+- Preview.
+- Download.
+- Author.
+- Contributors.
+- Tags.
+- Category.
+- Publication date.
+- Version.
+- Related projects.
+- Related team members.
+- Related files.
+- Share button.
+
+## Team Contributions
+
+Connect the Library with the Team Management System.
+
+Every team member should have a section containing:
+
+- Published projects.
+- Reports.
+- Documents.
+- Research.
+- Articles.
+- Contributions.
+- Training materials.
+- Other publications.
+
+## Submit Contribution
+
+Allow authorized team members or collaborators to submit publications.
+
+Submission form:
+
+- Contributor name.
+- Team member reference.
+- Title.
+- Description.
+- Category.
+- Tags.
+- File upload.
+- Cover image.
+- Content type.
+- Public/private preference.
+- Download permission.
+- Confidentiality confirmation.
+- Copyright ownership confirmation.
+
+All submissions must be:
+
+**Pending Review**
+
+They must not become publicly visible until an administrator approves them.
+
+## Library Admin
+
+- Upload.
+- Batch upload.
+- Drag and drop.
+- Edit.
+- Replace file.
+- Delete.
+- Archive.
+- Publish.
+- Unpublish.
+- Featured toggle.
+- Category management.
+- Tag management.
+- Access control.
+- Download control.
+- Preview control.
+- Version management.
+- Storage statistics.
+- Usage statistics.
+
+---
+
+# 17 — INTELLIGENT SERVICE REQUEST SYSTEM
+
+Create a smart request system.
+
+The customer selects a service, and the form dynamically adapts to the selected service.
+
+Do not use a single generic form for every service.
+
+## Customer Information
+
+- Full name.
+- Company name.
+- Phone.
+- WhatsApp.
+- Email.
+- Country.
+- City.
+- Preferred contact method.
+
+## Service Categories
+
+- Website development.
+- Mobile application.
+- Business system.
+- ERP.
+- Accounting system.
+- CRM.
+- HR system.
+- Automation.
+- AI solutions.
+- Financial consulting.
+- Feasibility study.
+- Business development.
+- Administrative services.
+- Branding.
+- Design.
+- Training.
+- Other.
+
+## Website Project Request
+
+- Website type.
+- Business type.
+- Required pages.
+- Languages.
+- Design requirements.
+- Domain.
+- Hosting.
+- Admin dashboard.
+- Integrations.
+- Deadline.
+- Budget.
+- Additional information.
+
+## ERP & Business System Request
+
+- Business type.
+- Number of employees.
+- Number of users.
+- Branches.
+- Departments.
+- Modules.
+- Permissions.
+- Reporting.
+- Integrations.
+- Existing system.
+- Budget.
+- Timeline.
+- Additional requirements.
+
+## Feasibility Study Request
+
+- Project name.
+- Project type.
+- Location.
+- Estimated investment.
+- Business stage.
+- Industry.
+- Objectives.
+- Required study scope.
+- Deadline.
+- Additional information.
+
+## Consulting Request
+
+- Consultation type.
+- Topic.
+- Business context.
+- Challenges.
+- Objectives.
+- Preferred appointment.
+- Contact method.
+
+## Design Request
+
+- Design type.
+- Brand.
+- Requirements.
+- References.
+- Deliverables.
+- Deadline.
+- Budget.
+
+## Smart Form Requirements
+
+- Dynamic fields.
+- Validation.
+- Conditional logic.
+- Progress indicator.
+- Review screen.
+- Edit before submission.
+- File attachments.
+- Privacy confirmation.
+
+## Submission Options
+
+- WhatsApp.
+- Email.
+
+Generate an organized message containing all submitted information.
+
+WhatsApp:
+
+Use the official wa.me format.
+
+Email:
+
+Generate an organized mailto message.
+
+Do not falsely claim a request was received when the user only opened WhatsApp or their email application.
+
+Provide clear confirmation that the user must complete sending the message.
+
+Prepare the architecture for future database-backed request management.
+
+---
+
+# 18 — CONTACT & COMMUNICATION
+
+Create a dedicated Contact Us page.
+
+Business contact information:
+
+Email:
+
+iraqabraz@gmail.com
+
+Business phone / WhatsApp:
+
+07809858673
+
+Instagram:
+
+iqabraz
+
+Website:
+
+https://alabraziq.netlify.app/
+
+Use the correct existing official links where available.
+
+Do not invent social media links.
+
+Social platforms to support:
+
+- WhatsApp.
+- Email.
+- Instagram.
+- Facebook.
+- TikTok.
+- LinkedIn.
+- Telegram.
+- X.
+- YouTube.
+
+All links must be editable from the admin dashboard.
+
+Contact page features:
+
+- Contact form.
+- Business information.
+- Social links.
+- WhatsApp button.
+- Email button.
+- Service inquiry CTA.
+- Location information if officially provided.
+- Business hours if provided.
+
+---
+
+# 19 — ADMIN DASHBOARD
+
+Create a comprehensive, secure, modern administrative dashboard.
+
+The dashboard must not be a decorative interface.
+
+It must allow real management of the website content and data.
+
+## Dashboard Overview
+
+Display:
+
+- Total service requests.
+- New requests.
+- Pending requests.
+- Completed requests.
+- Total team members.
+- Published projects.
+- Library files.
+- Library storage usage.
+- Recruitment applications.
+- Recent activities.
+- Quick actions.
+
+## Dashboard Modules
+
+### A. Website Content
+
+- Homepage content.
+- About Us.
+- Vision.
+- Mission.
+- Values.
+- CTA.
+- Footer.
+- Navigation.
+- SEO.
+- Language content.
+
+### B. Services
+
+- Add.
+- Edit.
+- Delete.
+- Publish.
+- Hide.
+- Reorder.
+- Categorize.
+- Pricing.
+
+### C. Systems
+
+- Add systems.
+- Edit.
+- Publish.
+- Manage features.
+- Screenshots.
+- Pricing.
+- Subscription.
+- Demo links.
+- Status.
+
+### D. Portfolio
+
+- Add projects.
+- Edit.
+- Upload galleries.
+- Manage descriptions.
+- Technologies.
+- Contributors.
+- Categories.
+- Publish.
+- Archive.
+
+### E. Team Management
+
+Full professional member management as described above.
+
+### F. Recruitment
+
+- Applicants.
+- CVs.
+- Interviews.
+- Status.
+- Notes.
+- Talent pool.
+
+### G. Digital Library
+
+- Upload.
+- Publish.
+- Preview.
+- Download settings.
+- Categories.
+- Tags.
+- Permissions.
+- File versions.
+
+### H. Service Requests
+
+- View.
+- Search.
+- Filter.
+- Assign.
+- Change status.
+- Add notes.
+- Contact customer.
+- Export.
+- Archive.
+
+### I. Pricing
+
+- Manage packages.
+- Prices.
+- Currency.
+- Discounts.
+- Subscription.
+- Custom quotation.
+- Visibility.
+
+### J. Contact Messages
+
+- View.
+- Respond.
+- Mark as read.
+- Archive.
+- Delete.
+
+### K. Settings
+
+- Logo.
+- Brand colors.
+- Website name.
+- Contact information.
+- Social links.
+- Language settings.
+- SEO.
+- Storage settings.
+- Security settings.
+- Notifications.
+- Admin permissions.
+
+---
+
+# 20 — AUTHENTICATION & ADMIN PERMISSIONS
+
+Create secure authentication for administrators.
+
+Support:
+
+- Admin login.
+- Logout.
+- Password recovery.
+- Authentication protection.
+- Role-based access control.
+- Admin.
+- Editor.
+- Team Manager.
+- Library Manager.
+- Recruitment Manager.
+- Service Request Manager.
+
+Use least-privilege principles.
+
+The public website must not expose admin functions.
+
+Do not create insecure hardcoded admin passwords.
+
+Do not store authentication secrets in frontend code.
+
+Do not allow users to access administrative data simply by guessing URLs.
+
+Implement Firebase Security Rules properly.
+
+---
+
+# 21 — STORAGE & FILE MANAGEMENT
+
+Use Firebase Storage or Cloud Storage.
+
+Use Firestore for metadata.
+
+Do not store large files in Firestore.
+
+Implement:
+
+- File size limits.
+- File type validation.
+- MIME validation.
+- Safe file handling.
+- Storage monitoring.
+- File deletion.
+- Replacement.
+- Access permissions.
+- Private storage.
+- Public storage only when intended.
+- Temporary links when appropriate.
+- Upload progress.
+- Upload cancellation.
+- Error handling.
+
+Reject unsafe file types.
+
+Do not trust file extensions alone.
+
+Avoid publicly exposing private CVs, private team documents, applicant files, or confidential work.
+
+---
+
+# 22 — SEO & PERFORMANCE
+
+Implement:
+
+- SEO metadata.
+- Titles.
+- Descriptions.
+- Open Graph.
+- Social sharing.
+- Sitemap.
+- Robots.
+- Structured data where appropriate.
+- Canonical URLs.
+- Arabic SEO.
+- English SEO.
+- Clean URLs.
+- Image optimization.
+- Lazy loading.
+- Responsive images.
+- Caching.
+- Performance optimization.
+- Accessibility.
+- Core Web Vitals awareness.
+
+Create SEO metadata for:
+
+- Home.
+- About.
+- Services.
+- Systems.
+- Portfolio.
+- Team profiles.
+- Library items.
+- Contact.
+- Recruitment.
+
+---
+
+# 23 — SECURITY & PRIVACY
+
+Implement appropriate security measures:
+
+- Firebase Security Rules.
+- Role-based permissions.
+- Authentication.
+- Data validation.
+- Input sanitization.
+- Protected routes.
+- Secure storage.
+- Private file permissions.
+- Rate limiting where appropriate.
+- Abuse protection.
+- Spam protection.
+- Upload validation.
+- Secure handling of personal data.
+- Privacy policy.
+- Consent where necessary.
+- Activity logging for administrative actions.
+
+The platform must not publicly expose:
+
+- Private team member information.
+- Personal phone numbers unless explicitly enabled.
+- Private email addresses unless explicitly enabled.
+- Applicant CVs.
+- Recruitment notes.
+- Private documents.
+- Internal administrative data.
+- API secrets.
+- Authentication tokens.
+
+---
+
+# 24 — ACTIVITY LOGS
+
+Create an administrative activity log.
+
+Track relevant actions such as:
+
+- Admin login.
+- Content creation.
+- Content edits.
+- Content deletion.
+- File upload.
+- File replacement.
+- File deletion.
+- Team member changes.
+- Service updates.
+- Project updates.
+- Recruitment status changes.
+- Request status changes.
+- Permission changes.
+
+Display:
+
+- User.
+- Action.
+- Entity.
+- Timestamp.
+- Details.
+
+Activity logs should be protected from unauthorized modification.
+
+---
+
+# 25 — NOTIFICATIONS
+
+Prepare a notification system for:
+
+- New service requests.
+- New recruitment applications.
+- New library contributions.
+- New contact messages.
+- Important administrative activities.
+
+Notifications may initially be displayed inside the dashboard.
+
+Prepare future integration with email notifications.
+
+Do not claim email notifications are working until they are properly configured and tested.
+
+---
+
+# 26 — ANALYTICS & BUSINESS INSIGHTS
+
+Create an administrative analytics section.
+
+Potential metrics:
+
+- Website visitors.
+- Page views.
+- Service request conversion.
+- Most requested services.
+- Portfolio views.
+- Team profile views.
+- Library views.
+- File downloads.
+- Recruitment applications.
+- Popular categories.
+- Contact inquiries.
+
+Do not fabricate analytics data.
+
+Clearly distinguish real data from sample data.
+
+---
+
+# 27 — CONTENT MANAGEMENT PRINCIPLE
+
+The website must be dynamic.
+
+The administrator must be able to modify:
+
+- Text.
+- Images.
+- Logo where appropriate.
+- Colors within the approved design system.
+- Services.
+- Systems.
+- Projects.
+- Team.
+- Member profiles.
+- Experiences.
+- Education.
+- Certifications.
+- Skills.
+- Social links.
+- Contact information.
+- Pricing.
+- Library content.
+- Categories.
+- Files.
+- Recruitment applications.
+- Testimonials.
+- Navigation.
+- Homepage sections.
+- SEO.
+
+Adding or editing content must not require changing source code.
+
+---
+
+# 28 — USER EXPERIENCE & ACCESSIBILITY
+
+Ensure:
+
+- Mobile-first design.
+- Responsive desktop.
+- Tablet.
+- Mobile.
+- RTL.
+- LTR.
+- Keyboard accessibility.
+- Clear labels.
+- Form validation.
+- Accessible contrast.
+- Loading states.
+- Empty states.
+- Error states.
+- Success states.
+- Confirmation dialogs.
+- Search.
+- Filtering.
+- Pagination or lazy loading.
+- Consistent component behavior.
+
+---
+
+# 29 — REQUIRED IMPLEMENTATION WORKFLOW
+
+Do not rush directly into random coding.
+
+Follow this sequence.
+
+## Phase 1 — Discovery & Audit
+
+1. Analyze the existing website.
+2. Review the provided logo and branding assets.
+3. Identify existing content.
+4. Identify missing information.
+5. Map business requirements.
+6. Define the architecture.
+7. Define the data model.
+8. Define page structure.
+9. Define user roles.
+10. Define security requirements.
+
+## Phase 2 — Product & UI/UX Planning
+
+Create:
+
+- Sitemap.
+- User flows.
+- Design system.
+- Component library.
+- Page wireframes.
+- Admin dashboard wireframes.
+- Data architecture.
+- Database schema.
+- Storage architecture.
+- Security model.
+
+## Phase 3 — Development
+
+Build:
+
+1. Core website.
+2. Navigation.
+3. Localization.
+4. Homepage.
+5. About.
+6. Services.
+7. Systems.
+8. Portfolio.
+9. Team management.
+10. Team profiles.
+11. Recruitment.
+12. Digital library.
+13. Service requests.
+14. Contact.
+15. Admin dashboard.
+16. Authentication.
+17. Database integration.
+18. Storage integration.
+19. Security rules.
+20. SEO.
+
+## Phase 4 — Functional Testing
+
+Test all features:
+
+- Navigation.
+- Language switching.
+- RTL/LTR.
+- Forms.
+- Validation.
+- Team creation.
+- Team editing.
+- Team deletion.
+- Team profile publishing.
+- Experience management.
+- Education management.
+- Certification management.
+- Skills.
+- Social links.
+- Contact information.
+- Recruitment.
+- CV uploads.
+- Library uploads.
+- PDF preview.
+- Image preview.
+- ZIP/RAR/7Z downloads.
+- File permissions.
+- Service requests.
+- WhatsApp.
+- Email.
+- Admin authentication.
+- Permissions.
+- Database.
+- Storage.
+- Responsive design.
+
+## Phase 5 — Deployment
+
+Prepare:
+
+- Firebase configuration.
+- Firebase Hosting.
+- Firestore.
+- Firebase Storage.
+- Security Rules.
+- Environment variables.
+- Build configuration.
+- Deployment instructions.
+- Production readiness checklist.
+
+Do not deploy incomplete or insecure functionality.
+
+---
+
+# 30 — IMPORTANT DEVELOPMENT RULES
+
+1. Build a real application, not a mockup.
+2. Do not create buttons that do nothing.
+3. Do not fabricate business information.
+4. Do not fabricate portfolio projects.
+5. Do not fabricate testimonials.
+6. Do not fabricate team qualifications.
+7. Do not fabricate pricing.
+8. Do not use fake analytics as real data.
+9. Use placeholders only when information is missing.
+10. Make all placeholders easy to replace.
+11. Keep the code clean.
+12. Use reusable components.
+13. Use scalable data models.
+14. Separate public and private data.
+15. Protect administrative functions.
+16. Protect private files.
+17. Implement real CRUD operations.
+18. Implement real upload and storage functionality.
+19. Test the application.
+20. Optimize performance.
+21. Preserve the ABRAZ+ branding.
+22. Ensure Arabic and English are fully supported.
+23. Ensure the website is responsive.
+24. Avoid unnecessary complexity.
+25. Choose the best technical solution rather than blindly following a specific framework.
+26. Do not ask me to make every technical decision if you can make a reasonable professional decision.
+27. Clearly identify any feature that requires an external service or configuration.
+28. Do not claim deployment, database connectivity, authentication, or functionality is complete unless it has actually been implemented and tested.
+
+---
+
+# 31 — FINAL DELIVERABLE
+
+I expect a complete ABRAZ+ digital platform.
+
+The final deliverable must include:
+
+- Premium corporate website.
+- Arabic and English.
+- RTL/LTR.
+- Responsive design.
+- Company profile.
+- Services.
+- Systems.
+- Portfolio.
+- Pricing.
+- Professional team directory.
+- Complete team member management.
+- Professional member profiles.
+- Experiences.
+- Education.
+- Certifications.
+- Skills.
+- Social media.
+- Contact information.
+- CV and document management.
+- Recruitment portal.
+- Applicant management.
+- Digital library.
+- PDF preview.
+- Image gallery.
+- Compressed file downloads.
+- Library management.
+- Contributions.
+- Smart service requests.
+- Contact forms.
+- Admin dashboard.
+- Authentication.
+- Permissions.
+- Database.
+- File storage.
+- SEO.
+- Analytics foundation.
+- Activity logs.
+- Notifications foundation.
+- Firebase deployment readiness.
+
+---
+
+# 32 — YOUR ROLE & EXECUTION EXPECTATIONS
+
+You are responsible for making the right technical and design decisions.
+
+Think like:
+
+- A product architect.
+- A senior software engineer.
+- A UI/UX designer.
+- A business strategist.
+- A digital transformation consultant.
+- A cybersecurity-conscious developer.
+
+Do not give me merely a theoretical proposal.
+
+If you have access to my development environment and files, inspect them, create the project, implement the solution, test it, and prepare it for deployment.
+
+If you are working in a coding environment:
+
+- Inspect the project first.
+- Do not overwrite important files blindly.
+- Preserve useful existing work.
+- Create the necessary architecture.
+- Implement the features.
+- Test the application.
+- Fix bugs.
+- Verify the build.
+- Prepare deployment.
+
+If you cannot implement a feature because an external service, credential, or configuration is missing, implement the correct architecture and clearly identify the exact remaining requirement.
+
+---
+
+# 33 — THE FINAL VISION
+
+ABRAZ+ must not look like a small business website.
+
+It should feel like a professional, scalable, technology-enabled business organization with a clear identity, a professional team, an evolving knowledge library, a portfolio of solutions, an intelligent service ecosystem, and a platform capable of expanding into a full digital business operation.
+
+The website should communicate:
+
+**ABRAZ+ — Empowering Projects, Enabling Growth.**
+
+**الأبرز — نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو.**
+
+Build it with ambition, intelligence, precision, professionalism, and scalability.
+
+Start with the discovery and architecture phase, then proceed to implementation systematically. Do not stop after presenting a plan if you have the tools and environment required to build the actual product.
