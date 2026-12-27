@@ -26,8 +26,8 @@ export default defineConfig(() => {
           short_name: 'الأبرز',
           description:
             'نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو. منصة الأبرز للحلول الإدارية والمالية والرقمية والتقنية.',
-          theme_color: '#070B14',
-          background_color: '#070B14',
+          theme_color: '#FAFBFD',
+          background_color: '#FAFBFD',
           display: 'standalone',
           orientation: 'portrait-primary',
           lang: 'ar',
@@ -63,14 +63,14 @@ export default defineConfig(() => {
           globIgnores: ['**/assets/aistudio/**'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: '/offline.html',
-          navigateFallbackDenylist: [/^\/api\//, /^\/admin/],
+          navigateFallbackDenylist: [/^\/api\//, /^\/admin/, /^\/team\/(dashboard|login)/, /^\/auth\/qr/],
           runtimeCaching: [
             {
               urlPattern: /\/api\/.*/i,
               handler: 'NetworkOnly',
             },
             {
-              urlPattern: /^\/admin.*/i,
+              urlPattern: /^\/(admin|team\/dashboard|team\/login|auth\/qr).*/i,
               handler: 'NetworkOnly',
             },
             {

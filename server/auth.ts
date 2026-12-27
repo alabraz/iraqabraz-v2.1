@@ -20,6 +20,8 @@ export const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a
 
 export const ADMIN_SESSION_TTL_MS = 4 * 60 * 60 * 1000; // 4 hours absolute lifetime
 export const ADMIN_SESSION_IDLE_MS = 60 * 60 * 1000; // 60 minutes inactivity timeout
+export const TEAM_SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours absolute lifetime
+export const TEAM_SESSION_IDLE_MS = 2 * 60 * 60 * 1000; // 2 hours inactivity timeout
 
 export function normalizeUsername(raw: unknown): string {
   if (typeof raw !== 'string') return '';
@@ -244,12 +246,11 @@ export function requireAuth(requiredScope?: string) {
         return res.status(401).json({ error: dbSess.reason || 'Session expired or revoked.' });
       }
 
-      // If Supabase admin_sessions table isn't migrated yet, require active memory record
       if (!dbSess.checked && !mem) {
         return res.status(401).json({ error: 'Session is not active or server restarted. Please sign in again.' });
       }
 
-      // CRITICAL: Live per-request SUPER_ADMIN verification against Supabase DB (UUID + user_roles + profiles.is_active)
+      // CRITICAL: Live per-request SUPER_ADMIN verification against Supabase DB
       const verified = await verifySupabaseSuperAdminByUserId(envelope.supabaseUserId);
       if (!verified.valid) {
         activeSessions.delete(envelope.jti);
@@ -319,25 +320,188 @@ export interface StoredTeamAccount {
 
 export interface TeamSessionPayload {
   kind: 'team_member';
+  jti: string;
+  supabaseUserId: string;
   accountId: string;
   memberId: string;
   username: string;
   email: string;
+  fullName: string;
   permissions: TeamPermission[];
+  iat: number;
   exp: number;
 }
 
-export function verifyTeamSessionToken(_token: string): TeamSessionPayload | null {
-  return null;
+interface ActiveTeamMemorySession {
+  jti: string;
+  supabaseUserId: string;
+  memberId: string;
+  username: string;
+  expiresAt: number;
+  lastSeenAt: number;
+  revoked: boolean;
+}
+
+const activeTeamSessions = new Map<string, ActiveTeamMemorySession>();
+
+function pruneExpiredTeamSessions(now: number): void {
+  if (activeTeamSessions.size < 100) return;
+  for (const [id, entry] of activeTeamSessions.entries()) {
+    if (entry.revoked || entry.expiresAt <= now || now - entry.lastSeenAt > TEAM_SESSION_IDLE_MS) {
+      activeTeamSessions.delete(id);
+    }
+  }
+}
+
+export function createTeamSession(input: {
+  supabaseUserId: string;
+  memberId: string;
+  username: string;
+  email: string;
+  fullName: string;
+}): { token: string; expiresAt: string; jti: string } {
+  const now = Date.now();
+  pruneExpiredTeamSessions(now);
+  const jti = `team_sess_${crypto.randomBytes(24).toString('hex')}`;
+  const exp = now + TEAM_SESSION_TTL_MS;
+  const expiresAt = new Date(exp).toISOString();
+
+  activeTeamSessions.set(jti, {
+    jti,
+    supabaseUserId: input.supabaseUserId,
+    memberId: input.memberId,
+    username: input.username,
+    expiresAt: exp,
+    lastSeenAt: now,
+    revoked: false,
+  });
+
+  // Intentionally distinct prefix (`team_sess_`) and `kind: 'team_member'` so it can NEVER satisfy requireAuth().
+  const payload = {
+    kind: 'team_member' as const,
+    jti,
+    supabaseUserId: input.supabaseUserId,
+    accountId: input.memberId,
+    memberId: input.memberId,
+    username: input.username,
+    email: input.email,
+    fullName: input.fullName,
+    permissions: [] as TeamPermission[],
+    iat: now,
+    exp,
+  };
+  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', getSigningSecret())
+    .update(encoded)
+    .digest('base64url');
+
+  return { token: `${encoded}.${sig}`, expiresAt, jti };
+}
+
+export function verifyTeamSessionToken(token: string): TeamSessionPayload | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 2) return null;
+    const [encoded, sig] = parts;
+    const expectedSig = crypto
+      .createHmac('sha256', getSigningSecret())
+      .update(encoded)
+      .digest('base64url');
+    const sigBuf = Buffer.from(sig);
+    const expBuf = Buffer.from(expectedSig);
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return null;
+    }
+    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as Partial<TeamSessionPayload>;
+    if (
+      !parsed ||
+      parsed.kind !== 'team_member' ||
+      typeof parsed.jti !== 'string' ||
+      !parsed.jti.startsWith('team_sess_') ||
+      !isValidUuid(parsed.supabaseUserId) ||
+      typeof parsed.memberId !== 'string' ||
+      typeof parsed.username !== 'string' ||
+      typeof parsed.email !== 'string' ||
+      typeof parsed.exp !== 'number' ||
+      parsed.exp <= Date.now()
+    ) {
+      return null;
+    }
+    const mem = activeTeamSessions.get(parsed.jti);
+    if (!mem || mem.revoked || mem.expiresAt <= Date.now()) {
+      return null;
+    }
+    if (Date.now() - mem.lastSeenAt > TEAM_SESSION_IDLE_MS) {
+      activeTeamSessions.delete(parsed.jti);
+      return null;
+    }
+    mem.lastSeenAt = Date.now();
+    return {
+      kind: 'team_member',
+      jti: parsed.jti,
+      supabaseUserId: parsed.supabaseUserId,
+      accountId: parsed.memberId,
+      memberId: parsed.memberId,
+      username: parsed.username,
+      email: parsed.email,
+      fullName: typeof parsed.fullName === 'string' ? parsed.fullName : parsed.username,
+      permissions: [],
+      iat: typeof parsed.iat === 'number' ? parsed.iat : Date.now(),
+      exp: parsed.exp,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function revokeTeamSessionToken(token: string): boolean {
+  const payload = verifyTeamSessionToken(token);
+  if (!payload) return false;
+  const mem = activeTeamSessions.get(payload.jti);
+  if (mem) {
+    mem.revoked = true;
+    activeTeamSessions.delete(payload.jti);
+  }
+  return true;
 }
 
 export interface AuthenticatedTeamRequest extends Request {
   teamSession?: TeamSessionPayload;
 }
 
-export function requireTeamAuth(_requiredPermission?: TeamPermission) {
-  return (_req: AuthenticatedTeamRequest, res: Response) => {
-    return res.status(410).json({ error: 'Team member portal logins are permanently disabled.' });
+export type TeamLiveVerifier = (
+  supabaseUserId: string
+) => Promise<{ valid: boolean; status?: string; statusCode?: number; error?: string }>;
+
+let registeredTeamVerifier: TeamLiveVerifier | null = null;
+
+export function registerTeamLiveVerifier(verifier: TeamLiveVerifier): void {
+  registeredTeamVerifier = verifier;
+}
+
+export function requireTeamAuth() {
+  return async (req: AuthenticatedTeamRequest, res: Response, next: NextFunction) => {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    if (!token) {
+      return res.status(401).json({ error: 'Team authentication required.' });
+    }
+    const payload = verifyTeamSessionToken(token);
+    if (!payload) {
+      return res.status(401).json({ error: 'Invalid or expired team session.' });
+    }
+    if (registeredTeamVerifier) {
+      const check = await registeredTeamVerifier(payload.supabaseUserId);
+      if (!check.valid) {
+        activeTeamSessions.delete(payload.jti);
+        return res.status(check.statusCode || 403).json({
+          error: check.error || 'Team member account is no longer active.',
+        });
+      }
+    }
+    req.teamSession = payload;
+    next();
   };
 }
 

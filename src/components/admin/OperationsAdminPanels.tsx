@@ -89,7 +89,7 @@ export const RecruitmentAdminPanel: React.FC<{
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {lang === 'ar' ? 'إدارة طلبات الانضمام والتوظيف' : 'Recruitment & Collaboration Pipeline'}
           </h2>
           <p className="text-xs text-slate-500">
@@ -100,7 +100,7 @@ export const RecruitmentAdminPanel: React.FC<{
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 text-xs font-semibold hover:bg-emerald-100/70"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'تحميل إكسل' : 'Download Excel'}</span>
@@ -115,7 +115,7 @@ export const RecruitmentAdminPanel: React.FC<{
                   filterLabel: statusFilter === 'all' ? (lang === 'ar' ? 'الكل' : 'All') : statusFilter,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'طباعة القائمة' : 'Print List'}</span>
@@ -132,13 +132,13 @@ export const RecruitmentAdminPanel: React.FC<{
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'ar' ? 'ابحث باسم المتقدم أو التخصص...' : 'Search applicant or specialization...'}
-            className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-xs"
+            className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-xs"
+          className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
         >
           <option value="all">{lang === 'ar' ? 'كافة الحالات' : 'All Statuses'}</option>
           {['new', 'under_review', 'shortlisted', 'interview', 'accepted', 'rejected', 'talent_pool', 'archived'].map((s) => (
@@ -150,7 +150,7 @@ export const RecruitmentAdminPanel: React.FC<{
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <div className="p-10 text-center rounded-xl border border-slate-200 text-xs text-slate-500">
           {lang === 'ar' ? 'لا توجد طلبات توظيف مسجلة حتى الآن.' : 'No recruitment applications found.'}
         </div>
       ) : (
@@ -161,14 +161,14 @@ export const RecruitmentAdminPanel: React.FC<{
                 key={a.id}
                 onClick={() => setSelectedId(a.id)}
                 className={`p-3.5 rounded-xl border cursor-pointer space-y-1 ${
-                  selected?.id === a.id
-                    ? 'border-[#0F4C81] bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]'
-                }`}
+ selected?.id === a.id
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 bg-white '
+ }`}
               >
-                <div className="text-xs font-bold text-slate-900 dark:text-white">{a.fullNameEn}</div>
+                <div className="text-xs font-bold text-slate-900">{a.fullNameEn}</div>
                 <div className="text-[11px] text-slate-500">{a.mainSpecialization}</div>
-                <div className="text-[11px] font-mono text-[#0F4C81] dark:text-blue-400">
+                <div className="text-[11px] font-mono text-[#0F4C81]">
                   {a.status} · {a.createdAt.slice(0, 10)}
                 </div>
               </div>
@@ -176,10 +176,10 @@ export const RecruitmentAdminPanel: React.FC<{
           </div>
 
           {selected && (
-            <div className="lg:col-span-8 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="lg:col-span-8 p-5 rounded-2xl border border-slate-200 bg-white space-y-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
-                  <h3 className="text-base font-bold text-slate-950 dark:text-white">
+                  <h3 className="text-base font-bold text-slate-950">
                     {selected.fullNameAr} / {selected.fullNameEn}
                   </h3>
                   <div className="text-slate-500">
@@ -191,7 +191,7 @@ export const RecruitmentAdminPanel: React.FC<{
                     <button
                       type="button"
                       onClick={() => onPrint({ kind: 'applicant', applicant: selected })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50"
                       title={lang === 'ar' ? 'طباعة ملف المتقدم' : 'Print Applicant Dossier'}
                     >
                       <Printer className="w-3.5 h-3.5" />
@@ -201,7 +201,7 @@ export const RecruitmentAdminPanel: React.FC<{
                   <select
                     value={selected.status}
                     onChange={(e) => patchApplicant(selected.id, { status: e.target.value as RecruitmentStatus })}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white font-semibold"
                   >
                     {['new', 'under_review', 'shortlisted', 'interview', 'accepted', 'rejected', 'talent_pool', 'archived'].map((s) => (
                       <option key={s} value={s}>
@@ -219,7 +219,7 @@ export const RecruitmentAdminPanel: React.FC<{
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-xl">
                 <div>
                   <span className="text-slate-400 block">Role / Spec</span>
                   <span className="font-semibold">{selected.mainSpecialization}</span>
@@ -241,11 +241,11 @@ export const RecruitmentAdminPanel: React.FC<{
               </div>
 
               {selected.previousWorkSummary && (
-                <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1">
-                  <div className="font-bold text-slate-700 dark:text-slate-200">
+                <div className="p-3 rounded-lg border border-slate-200 space-y-1">
+                  <div className="font-bold text-slate-700">
                     {lang === 'ar' ? 'الأعمال والمشاريع السابقة:' : 'Previous Work & Experience:'}
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+                  <p className="text-slate-600 leading-relaxed whitespace-pre-wrap">
                     {selected.previousWorkSummary}
                   </p>
                 </div>
@@ -263,8 +263,8 @@ export const RecruitmentAdminPanel: React.FC<{
                 selected.answers?.proudestAchievement ||
                 selected.answers?.problemSolvingExample ||
                 selected.answers?.teamworkStyle) && (
-                <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/40 space-y-2.5">
-                  <div className="font-bold text-slate-800 dark:text-slate-100">
+                <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70 space-y-2.5">
+                  <div className="font-bold text-slate-800">
                     {lang === 'ar' ? 'إجابات التقييم والمقابلة المبدئية:' : 'Candidate Assessment & Interview Responses:'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -284,9 +284,9 @@ export const RecruitmentAdminPanel: React.FC<{
                     ]
                       .filter((item) => Boolean(item.val && item.val.trim()))
                       .map((item) => (
-                        <div key={item.label} className="p-2.5 rounded-lg bg-white dark:bg-[#111726] border border-slate-200/70 dark:border-slate-800">
-                          <div className="text-[11px] font-semibold text-[#0F4C81] dark:text-blue-400 mb-0.5">{item.label}</div>
-                          <div className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{item.val}</div>
+                        <div key={item.label} className="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                          <div className="text-[11px] font-semibold text-[#0F4C81] mb-0.5">{item.label}</div>
+                          <div className="text-slate-700 leading-relaxed whitespace-pre-wrap">{item.val}</div>
                         </div>
                       ))}
                   </div>
@@ -296,32 +296,32 @@ export const RecruitmentAdminPanel: React.FC<{
               {(selected.links?.linkedin || selected.links?.instagram || selected.links?.github || selected.links?.portfolio || selected.links?.website || selected.links?.x) && (
                 <div className="flex flex-wrap gap-2">
                   {selected.links.linkedin && (
-                    <a href={selected.links.linkedin} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[#0F4C81] dark:text-blue-400 font-semibold">
+                    <a href={selected.links.linkedin} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 text-[#0F4C81] font-semibold">
                       LinkedIn
                     </a>
                   )}
                   {selected.links.instagram && (
-                    <a href={selected.links.instagram.startsWith('http') ? selected.links.instagram : `https://instagram.com/${selected.links.instagram.replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-pink-600 font-semibold">
+                    <a href={selected.links.instagram.startsWith('http') ? selected.links.instagram : `https://instagram.com/${selected.links.instagram.replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 text-pink-600 font-semibold">
                       Instagram
                     </a>
                   )}
                   {selected.links.github && (
-                    <a href={selected.links.github} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold">
+                    <a href={selected.links.github} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 text-slate-900 font-semibold">
                       GitHub
                     </a>
                   )}
                   {selected.links.portfolio && (
-                    <a href={selected.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-semibold">
+                    <a href={selected.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 font-semibold">
                       Portfolio
                     </a>
                   )}
                   {selected.links.website && (
-                    <a href={selected.links.website} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-semibold">
+                    <a href={selected.links.website} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 font-semibold">
                       Website
                     </a>
                   )}
                   {selected.links.x && (
-                    <a href={selected.links.x} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-semibold">
+                    <a href={selected.links.x} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-slate-100 font-semibold">
                       X
                     </a>
                   )}
@@ -329,7 +329,7 @@ export const RecruitmentAdminPanel: React.FC<{
               )}
 
               {selected.attachments?.cvUrl && (
-                <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
                   <span>CV: {selected.attachments.cvFileName || 'Attached Resume'}</span>
                   <button
                     type="button"
@@ -340,7 +340,7 @@ export const RecruitmentAdminPanel: React.FC<{
                         selected.attachments.cvFileName || 'applicant-cv.pdf'
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0A0F1A] text-white font-semibold"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{lang === 'ar' ? 'تنزيل السيرة الذاتية' : 'Download Private CV'}</span>
@@ -371,7 +371,7 @@ export const RecruitmentAdminPanel: React.FC<{
                     type="datetime-local"
                     value={selected.interviewScheduledAt || ''}
                     onChange={(e) => patchApplicant(selected.id, { interviewScheduledAt: e.target.value })}
-                    className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                   />
                 </div>
                 <div className="flex gap-2 pt-2">
@@ -380,7 +380,7 @@ export const RecruitmentAdminPanel: React.FC<{
                     placeholder="Add internal review note..."
                     value={noteInput}
                     onChange={(e) => setNoteInput(e.target.value)}
-                    className="flex-1 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="flex-1 px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                   />
                   <button
                     type="button"
@@ -398,13 +398,13 @@ export const RecruitmentAdminPanel: React.FC<{
                       patchApplicant(selected.id, { internalNotes: nextNotes });
                       setNoteInput('');
                     }}
-                    className="px-3 py-1.5 rounded bg-slate-900 dark:bg-blue-600 text-white font-semibold"
+                    className="px-3 py-1.5 rounded bg-slate-900 text-white font-semibold"
                   >
                     Add Note
                   </button>
                 </div>
                 {(selected.internalNotes || []).map((n) => (
-                  <div key={n.id} className="p-2 rounded bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+                  <div key={n.id} className="p-2 rounded bg-slate-50 text-slate-600">
                     {n.text} <span className="text-[10px] text-slate-400">({n.createdAt.slice(0, 10)})</span>
                   </div>
                 ))}
@@ -457,14 +457,14 @@ export const ServiceRequestsAdminPanel: React.FC<{
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+        <h2 className="text-xl font-bold text-slate-950">
           {lang === 'ar' ? 'إدارة طلبات الخدمات والاستشارات' : 'Service Requests Pipeline'}
         </h2>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 text-xs font-semibold hover:bg-emerald-100/70"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'تحميل إكسل' : 'Download Excel'}</span>
@@ -479,7 +479,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
                   filterLabel: statusFilter === 'all' ? (lang === 'ar' ? 'الكل' : 'All') : statusFilter,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'طباعة' : 'Print'}</span>
@@ -488,7 +488,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-xs"
+            className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
           >
             <option value="all">{lang === 'ar' ? 'كافة الحالات' : 'All Statuses'}</option>
             {['new', 'in_review', 'quoted', 'in_progress', 'completed', 'archived'].map((s) => (
@@ -501,7 +501,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <div className="p-10 text-center rounded-xl border border-slate-200 text-xs text-slate-500">
           {lang === 'ar' ? 'لا توجد طلبات خدمات مسجلة.' : 'No service requests submitted yet.'}
         </div>
       ) : (
@@ -509,11 +509,11 @@ export const ServiceRequestsAdminPanel: React.FC<{
           {filtered.map((req) => (
             <div
               key={req.id}
-              className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3 text-xs"
+              className="p-5 rounded-xl border border-slate-200 bg-white space-y-3 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="font-bold text-sm text-slate-950 dark:text-white">{req.customer.fullName}</span>
+                  <span className="font-bold text-sm text-slate-950">{req.customer.fullName}</span>
                   {req.customer.companyName && <span className="text-slate-500"> · {req.customer.companyName}</span>}
                   <div className="text-slate-500 mt-0.5">
                     {req.serviceCategory} · {req.customer.phone} · {req.customer.email} · {req.submittedVia}
@@ -528,7 +528,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
                       )}
                       {req.customer.dateOfBirth && <span dir="ltr">· {req.customer.dateOfBirth}</span>}
                       {req.clientId && (
-                        <span className="text-[#0F4C81] dark:text-blue-400 font-semibold">
+                        <span className="text-[#0F4C81] font-semibold">
                           · {lang === 'ar' ? 'مرتبط بحساب عميل' : 'Client Account Linked'}
                         </span>
                       )}
@@ -540,7 +540,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
                     <button
                       type="button"
                       onClick={() => onPrint({ kind: 'service_request', request: req })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50"
                       title={lang === 'ar' ? 'طباعة الطلب' : 'Print Request'}
                     >
                       <Printer className="w-3.5 h-3.5" />
@@ -550,7 +550,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
                   <select
                     value={req.status}
                     onChange={(e) => patchRequest(req.id, { status: e.target.value as ServiceRequestStatus })}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white font-semibold"
                   >
                     {['new', 'in_review', 'quoted', 'in_progress', 'completed', 'archived'].map((s) => (
                       <option key={s} value={s}>
@@ -581,7 +581,7 @@ export const ServiceRequestsAdminPanel: React.FC<{
                       patchRequest(req.id, { internalNotes: e.target.value });
                     }
                   }}
-                  className="flex-1 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="flex-1 px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -625,11 +625,11 @@ export const ContactMessagesAdminPanel: React.FC<{
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+      <h2 className="text-xl font-bold text-slate-950">
         {lang === 'ar' ? 'رسائل صفحة تواصل معنا' : 'Contact Form Messages'}
       </h2>
       {messages.length === 0 ? (
-        <div className="p-10 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+        <div className="p-10 text-center rounded-xl border border-slate-200 text-xs text-slate-500">
           {lang === 'ar' ? 'لا توجد رسائل تواصل بعد.' : 'No contact messages yet.'}
         </div>
       ) : (
@@ -637,7 +637,7 @@ export const ContactMessagesAdminPanel: React.FC<{
           {messages.map((msg) => (
             <div
               key={msg.id}
-              className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2 text-xs"
+              className="p-5 rounded-xl border border-slate-200 bg-white space-y-2 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -650,7 +650,7 @@ export const ContactMessagesAdminPanel: React.FC<{
                   <select
                     value={msg.status}
                     onChange={(e) => patchMsg(msg.id, { status: e.target.value as ContactMessageRecord['status'] })}
-                    className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="px-2.5 py-1 rounded border border-slate-200 bg-white"
                   >
                     <option value="unread">Unread</option>
                     <option value="read">Read</option>
@@ -714,27 +714,27 @@ export const PricingAdminPanel: React.FC<{
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+        <h2 className="text-xl font-bold text-slate-950">
           {lang === 'ar' ? 'إدارة التسعير والعملات' : 'Pricing & Currency Controls'}
         </h2>
         <button
           type="button"
           disabled={saving}
           onClick={saveAll}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
         >
           <Save className="w-3.5 h-3.5" />
           <span>{saving ? '...' : lang === 'ar' ? 'حفظ الأسعار' : 'Save Pricing'}</span>
         </button>
       </div>
 
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div>
           <label className="block font-medium mb-1">Active Default Currency</label>
           <select
             value={settings.activeCurrency}
             onChange={(e) => setSettings((s) => ({ ...s, activeCurrency: e.target.value as 'USD' | 'IQD' }))}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white"
           >
             <option value="USD">USD ($)</option>
             <option value="IQD">IQD (د.ع)</option>
@@ -756,7 +756,7 @@ export const PricingAdminPanel: React.FC<{
             type="text"
             value={settings.customMessageAr}
             onChange={(e) => setSettings((s) => ({ ...s, customMessageAr: e.target.value }))}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
           />
         </div>
         <div>
@@ -765,7 +765,7 @@ export const PricingAdminPanel: React.FC<{
             type="text"
             value={settings.customMessageEn}
             onChange={(e) => setSettings((s) => ({ ...s, customMessageEn: e.target.value }))}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
           />
         </div>
       </div>
@@ -797,7 +797,7 @@ export const PricingAdminPanel: React.FC<{
               },
             ])
           }
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{lang === 'ar' ? 'إضافة باقة' : 'Add Package'}</span>
@@ -806,7 +806,7 @@ export const PricingAdminPanel: React.FC<{
 
       <div className="space-y-4">
         {packages.map((pkg, idx) => (
-          <div key={pkg.id} className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3 text-xs">
+          <div key={pkg.id} className="p-5 rounded-xl border border-slate-200 bg-white space-y-3 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input
                 placeholder="Name AR"
@@ -816,7 +816,7 @@ export const PricingAdminPanel: React.FC<{
                   next[idx] = { ...pkg, nameAr: e.target.value };
                   setPackages(next);
                 }}
-                className="px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-3 py-2 rounded border border-slate-200 bg-transparent"
               />
               <input
                 placeholder="Name EN"
@@ -826,7 +826,7 @@ export const PricingAdminPanel: React.FC<{
                   next[idx] = { ...pkg, nameEn: e.target.value };
                   setPackages(next);
                 }}
-                className="px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-3 py-2 rounded border border-slate-200 bg-transparent"
               />
               <select
                 value={pkg.pricingModel}
@@ -835,7 +835,7 @@ export const PricingAdminPanel: React.FC<{
                   next[idx] = { ...pkg, pricingModel: e.target.value as PricingPackage['pricingModel'] };
                   setPackages(next);
                 }}
-                className="px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                className="px-3 py-2 rounded border border-slate-200 bg-white"
               >
                 <option value="custom_quote">Custom Quote</option>
                 <option value="starting_at">Starting At</option>
@@ -854,7 +854,7 @@ export const PricingAdminPanel: React.FC<{
                   next[idx] = { ...pkg, priceUSD: e.target.value ? Number(e.target.value) : null };
                   setPackages(next);
                 }}
-                className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
               />
               <input
                 type="number"
@@ -865,7 +865,7 @@ export const PricingAdminPanel: React.FC<{
                   next[idx] = { ...pkg, priceIQD: e.target.value ? Number(e.target.value) : null };
                   setPackages(next);
                 }}
-                className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
               />
               <label className="flex items-center gap-1.5">
                 <input

@@ -68,27 +68,27 @@ const PAYMENT_STATUS_LABELS: Record<PaymentStatus, { ar: string; en: string; cls
   unpaid: {
     ar: 'غير مدفوع',
     en: 'Unpaid',
-    cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+    cls: 'bg-slate-100 text-slate-700 ',
   },
   pending_verification: {
     ar: 'بانتظار التحقق اليدوي',
     en: 'Pending Verification',
-    cls: 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300',
+    cls: 'bg-amber-50 text-amber-800 ',
   },
   paid: {
     ar: 'مدفوع ومؤكد',
     en: 'Paid & Confirmed',
-    cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
+    cls: 'bg-emerald-50 text-emerald-700 ',
   },
   rejected: {
     ar: 'إيصال مرفوض',
     en: 'Receipt Rejected',
-    cls: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300',
+    cls: 'bg-rose-50 text-rose-700 ',
   },
   refunded: {
     ar: 'مسترد',
     en: 'Refunded',
-    cls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300',
+    cls: 'bg-indigo-50 text-indigo-700 ',
   },
 };
 
@@ -256,10 +256,10 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {ar ? 'إدارة الطلبات الموحدة' : 'Unified Requests Center'}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             {ar
               ? 'جميع طلبات الخدمات والباقات والدورات والتوظيف والتعاون وعروض الأسعار مع سجل التحقق من الإيصالات.'
               : 'All services, packages, courses, recruitment, quotes, and partnerships with manual QR receipt verification.'}
@@ -273,7 +273,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                 showToast(e instanceof Error ? e.message : 'Export failed.', 'error')
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 text-xs font-semibold"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>{ar ? 'تصدير إكسل' : 'Excel'}</span>
@@ -281,7 +281,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
           <button
             type="button"
             onClick={() => exportFilteredUnifiedRequestsToCsv(filtered, lang)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>CSV</span>
@@ -296,7 +296,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                   filterLabel: statusFilter === 'all' ? (ar ? 'الكل' : 'All') : statusFilter,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{ar ? 'طباعة' : 'Print'}</span>
@@ -307,19 +307,19 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+        <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
           <div className="text-slate-500">{ar ? 'الطلبات النشطة' : 'Active Requests'}</div>
           <div className="text-xl font-bold mt-0.5 tabular-nums">{kpis.total}</div>
         </div>
-        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+        <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
           <div className="text-slate-500">{ar ? 'طلبات جديدة' : 'New Intake'}</div>
-          <div className="text-xl font-bold mt-0.5 tabular-nums text-[#0F4C81] dark:text-blue-400">{kpis.fresh}</div>
+          <div className="text-xl font-bold mt-0.5 tabular-nums text-[#0F4C81]">{kpis.fresh}</div>
         </div>
-        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+        <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
           <div className="text-slate-500">{ar ? 'إيصالات بانتظار المراجعة' : 'Pending Payment Review'}</div>
           <div className="text-xl font-bold mt-0.5 tabular-nums text-amber-600">{kpis.pendingPayment}</div>
         </div>
-        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+        <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
           <div className="text-slate-500">{ar ? 'طلبات مكتملة' : 'Completed'}</div>
           <div className="text-xl font-bold mt-0.5 tabular-nums text-emerald-600">{kpis.completed}</div>
         </div>
@@ -336,13 +336,13 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
             placeholder={
               ar ? 'بحث برقم الطلب، الاسم، البريد، الهاتف...' : 'Search by request #, name, email, phone...'
             }
-            className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+            className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 bg-white"
           />
         </div>
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as 'all' | SiteRequestType)}
-          className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+          className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
         >
           <option value="all">{ar ? 'جميع الأنواع' : 'All Types'}</option>
           {(Object.keys(REQUEST_TYPE_LABELS) as SiteRequestType[]).map((t) => (
@@ -354,7 +354,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'all' | SiteRequestStatus)}
-          className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+          className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
         >
           <option value="all">{ar ? 'جميع الحالات' : 'All Statuses'}</option>
           {(Object.keys(REQUEST_STATUS_LABELS) as SiteRequestStatus[]).map((s) => (
@@ -367,7 +367,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
           <select
             value={paymentFilter}
             onChange={(e) => setPaymentFilter(e.target.value as 'all' | PaymentStatus)}
-            className="px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+            className="px-2 py-2 rounded-lg border border-slate-200 bg-white"
           >
             <option value="all">{ar ? 'الدفع: الكل' : 'Pay: All'}</option>
             {(Object.keys(PAYMENT_STATUS_LABELS) as PaymentStatus[]).map((p) => (
@@ -379,7 +379,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
           <select
             value={archiveFilter}
             onChange={(e) => setArchiveFilter(e.target.value as typeof archiveFilter)}
-            className="px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+            className="px-2 py-2 rounded-lg border border-slate-200 bg-white"
           >
             <option value="active">{ar ? 'النشطة' : 'Active'}</option>
             <option value="archived">{ar ? 'المؤرشفة' : 'Archived'}</option>
@@ -389,7 +389,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-white dark:bg-[#111726]">
+        <div className="p-10 text-center rounded-xl border border-slate-200 text-xs text-slate-500 bg-white">
           {ar ? 'لا توجد طلبات مطابقة للتصفية الحالية.' : 'No requests match your current filter.'}
         </div>
       ) : (
@@ -405,17 +405,17 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                   setConfirmDeleteId(null);
                 }}
                 className={`w-full text-start p-4 rounded-xl border transition-colors ${
-                  selected?.id === req.id
-                    ? 'border-[#0F4C81] dark:border-blue-500 bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] hover:bg-slate-50 dark:hover:bg-slate-900'
-                }`}
+ selected?.id === req.id
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 bg-white hover:bg-slate-50 '
+ }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-mono text-[#0F4C81] dark:text-blue-400">
+                    <div className="text-[11px] font-mono text-[#0F4C81]">
                       {req.requestNumber} · {ar ? REQUEST_TYPE_LABELS[req.requestType]?.ar : REQUEST_TYPE_LABELS[req.requestType]?.en}
                     </div>
-                    <div className="font-bold text-sm text-slate-950 dark:text-white truncate mt-0.5">
+                    <div className="font-bold text-sm text-slate-950 truncate mt-0.5">
                       {req.title}
                     </div>
                     <div className="text-[11px] text-slate-500 truncate mt-0.5">
@@ -423,7 +423,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0 text-[10px]">
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 font-semibold">
                       {ar ? REQUEST_STATUS_LABELS[req.status]?.ar : REQUEST_STATUS_LABELS[req.status]?.en}
                     </span>
                     {req.paymentRequired && (
@@ -440,13 +440,13 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
 
           {/* Selected Request Detail */}
           {selected && (
-            <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-5 text-xs">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl border border-slate-200 bg-white space-y-5 text-xs">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <div className="text-[11px] font-mono text-[#0F4C81] dark:text-blue-400">
+                  <div className="text-[11px] font-mono text-[#0F4C81]">
                     {selected.requestNumber} · {ar ? REQUEST_TYPE_LABELS[selected.requestType]?.ar : REQUEST_TYPE_LABELS[selected.requestType]?.en}
                   </div>
-                  <h3 className="text-lg font-bold text-slate-950 dark:text-white mt-0.5">{selected.title}</h3>
+                  <h3 className="text-lg font-bold text-slate-950 mt-0.5">{selected.title}</h3>
                   <div className="text-[11px] text-slate-500 mt-1">
                     {selected.requesterName}
                     {selected.contactInfo?.companyName ? ` · ${selected.contactInfo.companyName}` : ''}
@@ -460,7 +460,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     <button
                       type="button"
                       onClick={() => onPrint({ kind: 'unified_request', request: selected })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 font-semibold"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>{ar ? 'طباعة' : 'Print'}</span>
@@ -470,7 +470,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     type="button"
                     disabled={savingId === selected.id}
                     onClick={() => patchRequest(selected.id, { isArchived: !selected.isArchived })}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 font-semibold"
                   >
                     <Archive className="w-3.5 h-3.5" />
                     <span>{selected.isArchived ? (ar ? 'إلغاء الأرشفة' : 'Unarchive') : ar ? 'أرشفة' : 'Archive'}</span>
@@ -487,7 +487,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700"
+                        className="px-2 py-1.5 rounded-lg border border-slate-200"
                       >
                         {ar ? 'إلغاء' : 'Cancel'}
                       </button>
@@ -496,7 +496,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(selected.id)}
-                      className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600"
+                      className="p-1.5 rounded-lg border border-rose-200 text-rose-600"
                       title={ar ? 'حذف' : 'Delete'}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -515,7 +515,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     onChange={(e) =>
                       patchRequest(selected.id, { status: e.target.value as SiteRequestStatus })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white font-semibold"
                   >
                     {(Object.keys(REQUEST_STATUS_LABELS) as SiteRequestStatus[]).map((s) => (
                       <option key={s} value={s}>
@@ -531,7 +531,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                     value={selected.assignedMemberId || ''}
                     disabled={savingId === selected.id}
                     onChange={(e) => patchRequest(selected.id, { assignedMemberId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white"
                   >
                     <option value="">{ar ? '— غير معين —' : '— Unassigned —'}</option>
                     {team.map((m) => (
@@ -545,15 +545,15 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
 
               {/* Payment & QR Receipt Manual Review */}
               {(selected.paymentRequired || selected.paymentReceiptUrl) && (
-                <div className="p-4 rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20 space-y-3">
+                <div className="p-4 rounded-xl border border-amber-200/80 bg-amber-50/40 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-slate-950 dark:text-white">
+                    <div className="font-bold text-slate-950">
                       {ar ? 'تفاصيل الدفع والتحقق اليدوي' : 'Manual Payment & Receipt Review'}
                     </div>
                     <span
                       className={`px-2.5 py-0.5 rounded font-semibold ${
-                        PAYMENT_STATUS_LABELS[selected.paymentStatus]?.cls || ''
-                      }`}
+ PAYMENT_STATUS_LABELS[selected.paymentStatus]?.cls || ''
+ }`}
                     >
                       {ar
                         ? PAYMENT_STATUS_LABELS[selected.paymentStatus]?.ar
@@ -579,7 +579,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                   </div>
 
                   {selected.paymentReceiptUrl && (
-                    <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-2.5">
+                    <div className="p-3 rounded-lg border border-slate-200 bg-white space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold truncate">
                           {selected.paymentReceiptFileName || (ar ? 'إيصال التحويل المرفق' : 'Uploaded Transfer Receipt')}
@@ -593,7 +593,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                               selected.paymentReceiptFileName || `${selected.requestNumber}-receipt`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] text-white font-semibold"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>{ar ? 'تنزيل / فتح الإيصال' : 'Download Receipt'}</span>
@@ -603,7 +603,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                         <img
                           src={receiptPreviewUrl}
                           alt="Payment receipt"
-                          className="max-h-64 rounded-lg border border-slate-200 dark:border-slate-700 object-contain bg-slate-50"
+                          className="max-h-64 rounded-lg border border-slate-200 object-contain bg-slate-50"
                         />
                       )}
                     </div>
@@ -615,7 +615,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                       value={paymentNoteDraft}
                       onChange={(e) => setPaymentNoteDraft(e.target.value)}
                       placeholder={ar ? 'ملاحظات مراجعة التحويل المالي...' : 'Payment verification notes...'}
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -640,7 +640,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                         type="button"
                         disabled={savingId === selected.id}
                         onClick={() => patchPaymentStatus(selected.id, 'pending_verification')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 font-semibold"
                       >
                         <Clock className="w-3.5 h-3.5" />
                         <span>{ar ? 'قيد التحقق' : 'Pending Review'}</span>
@@ -649,7 +649,7 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                         type="button"
                         disabled={savingId === selected.id}
                         onClick={() => patchPaymentStatus(selected.id, 'refunded')}
-                        className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold"
+                        className="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold"
                       >
                         {ar ? 'مسترد' : 'Refunded'}
                       </button>
@@ -681,20 +681,20 @@ export const UnifiedRequestsAdminPanel: React.FC<UnifiedRequestsAdminPanelProps>
                       patchRequest(selected.id, { adminNotes: e.target.value });
                     }
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
 
               {/* Audit History */}
               {selected.history && selected.history.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-2 pt-2 border-t border-slate-100">
                   <div className="font-bold flex items-center gap-1.5">
                     <History className="w-3.5 h-3.5 text-[#0F4C81]" />
                     <span>{ar ? 'سجل التغييرات' : 'Request Audit History'}</span>
                   </div>
                   <div className="space-y-1.5 max-h-44 overflow-y-auto">
                     {selected.history.map((h) => (
-                      <div key={h.id} className="p-2 rounded bg-slate-50 dark:bg-slate-900 flex flex-wrap justify-between gap-2 text-[11px]">
+                      <div key={h.id} className="p-2 rounded bg-slate-50 flex flex-wrap justify-between gap-2 text-[11px]">
                         <span>
                           <strong>{h.action}</strong> · {h.note} ({h.actorUsername})
                         </span>

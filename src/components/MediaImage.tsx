@@ -21,13 +21,13 @@ export const MediaImage: React.FC<MediaImageProps> = ({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
         <Layers className="w-6 h-6 mb-2 opacity-60" />
         {fallbackTitle && (
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 line-clamp-2">
+          <span className="text-xs font-medium text-slate-500 line-clamp-2">
             {fallbackTitle}
           </span>
         )}

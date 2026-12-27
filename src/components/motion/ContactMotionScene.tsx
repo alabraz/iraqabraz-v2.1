@@ -86,7 +86,7 @@ export const ContactMotionScene: React.FC<ContactMotionSceneProps> = ({
   return (
     <div
       data-testid="contact-motion-scene"
-      className={`rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-[#080B12] shadow-2xl ${className}`}
+      className={`rounded-3xl overflow-hidden border border-slate-200/80 bg-[#080B12] shadow-2xl ${className}`}
     >
       {/* 16:9 Stage */}
       <div

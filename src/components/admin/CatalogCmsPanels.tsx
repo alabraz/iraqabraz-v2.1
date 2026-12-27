@@ -87,14 +87,14 @@ export const WebsiteCmsPanel: React.FC<{
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+        <h2 className="text-xl font-bold text-slate-950">
           {lang === 'ar' ? 'إدارة محتوى الموقع والهوية وSEO' : 'Website CMS, Company & SEO Settings'}
         </h2>
         <button
           type="button"
           disabled={saving}
           onClick={saveCms}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
         >
           <Save className="w-3.5 h-3.5" />
           <span>{saving ? '...' : lang === 'ar' ? 'حفظ كافة التغييرات' : 'Save Website CMS'}</span>
@@ -102,10 +102,10 @@ export const WebsiteCmsPanel: React.FC<{
       </div>
 
       {/* Homepage & Hero */}
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4 text-xs">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">{lang === 'ar' ? 'الواجهة الرئيسية والأقسام' : 'Homepage Hero & Sections'}</h3>
-          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 cursor-pointer font-semibold">
+          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 cursor-pointer font-semibold">
             <Upload className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'تغيير صورة الواجهة' : 'Upload Hero Image'}</span>
             <input type="file" accept="image/*" onChange={handleHeroImage} className="hidden" />
@@ -117,7 +117,7 @@ export const WebsiteCmsPanel: React.FC<{
             <input
               value={homepage.heroHeadlineAr}
               onChange={(e) => setHomepage((h) => ({ ...h, heroHeadlineAr: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -125,7 +125,7 @@ export const WebsiteCmsPanel: React.FC<{
             <input
               value={homepage.heroHeadlineEn}
               onChange={(e) => setHomepage((h) => ({ ...h, heroHeadlineEn: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -134,7 +134,7 @@ export const WebsiteCmsPanel: React.FC<{
               rows={2}
               value={homepage.heroSubtitleAr}
               onChange={(e) => setHomepage((h) => ({ ...h, heroSubtitleAr: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -143,7 +143,7 @@ export const WebsiteCmsPanel: React.FC<{
               rows={2}
               value={homepage.heroSubtitleEn}
               onChange={(e) => setHomepage((h) => ({ ...h, heroSubtitleEn: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export const WebsiteCmsPanel: React.FC<{
           <div className="font-semibold mb-2">{lang === 'ar' ? 'الأقسام الظاهرة في الصفحة الرئيسية' : 'Homepage Section Visibility'}</div>
           <div className="flex flex-wrap gap-3">
             {Object.entries(homepage.visibleSections).map(([key, val]) => (
-              <label key={key} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <label key={key} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-50 border border-slate-200">
                 <input
                   type="checkbox"
                   checked={val}
@@ -171,7 +171,7 @@ export const WebsiteCmsPanel: React.FC<{
       </div>
 
       {/* Contact, Vision, Mission, Team Mode */}
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4 text-xs">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4 text-xs">
         <h3 className="font-bold text-sm">{lang === 'ar' ? 'بيانات المؤسسة والتواصل والمصطلحات' : 'Company Contact, Vision & Terminology'}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
@@ -179,7 +179,7 @@ export const WebsiteCmsPanel: React.FC<{
             <input
               value={company.email}
               onChange={(e) => setCompany((c) => ({ ...c, email: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -187,7 +187,7 @@ export const WebsiteCmsPanel: React.FC<{
             <input
               value={company.phone}
               onChange={(e) => setCompany((c) => ({ ...c, phone: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -195,7 +195,7 @@ export const WebsiteCmsPanel: React.FC<{
             <select
               value={company.teamTerminologyMode}
               onChange={(e) => setCompany((c) => ({ ...c, teamTerminologyMode: e.target.value as 'team' | 'network' }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-white"
             >
               <option value="team">Team / فريق العمل</option>
               <option value="network">Professional Network / الشبكة المهنية</option>
@@ -209,7 +209,7 @@ export const WebsiteCmsPanel: React.FC<{
               rows={2}
               value={company.visionAr}
               onChange={(e) => setCompany((c) => ({ ...c, visionAr: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
           <div>
@@ -218,14 +218,14 @@ export const WebsiteCmsPanel: React.FC<{
               rows={2}
               value={company.visionEn}
               onChange={(e) => setCompany((c) => ({ ...c, visionEn: e.target.value }))}
-              className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+              className="w-full px-3 py-2 rounded border border-slate-200 bg-transparent"
             />
           </div>
         </div>
       </div>
 
       {/* Verified Testimonials CRUD */}
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3 text-xs">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">
             {lang === 'ar' ? 'شهادات العملاء الموثقة (تُعرض فقط عند التفعيل والتوثيق)' : 'Verified Testimonials'}
@@ -247,14 +247,14 @@ export const WebsiteCmsPanel: React.FC<{
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-semibold"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>
           </button>
         </div>
         {testimonials.map((item, idx) => (
-          <div key={item.id} className="p-3 rounded border border-slate-200 dark:border-slate-700 space-y-2">
+          <div key={item.id} className="p-3 rounded border border-slate-200 space-y-2">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input
                 placeholder="Author Name"
@@ -264,7 +264,7 @@ export const WebsiteCmsPanel: React.FC<{
                   next[idx] = { ...item, authorName: e.target.value };
                   setTestimonials(next);
                 }}
-                className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
               />
               <input
                 placeholder="Role"
@@ -274,7 +274,7 @@ export const WebsiteCmsPanel: React.FC<{
                   next[idx] = { ...item, role: e.target.value };
                   setTestimonials(next);
                 }}
-                className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
               />
               <input
                 placeholder="Organization"
@@ -284,7 +284,7 @@ export const WebsiteCmsPanel: React.FC<{
                   next[idx] = { ...item, organization: e.target.value };
                   setTestimonials(next);
                 }}
-                className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
               />
             </div>
             <div className="flex items-center justify-between gap-2">
@@ -414,7 +414,7 @@ export const CatalogCrudPanel: React.FC<{
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white capitalize">
+        <h2 className="text-xl font-bold text-slate-950 capitalize">
           {mode === 'services'
             ? ar
               ? 'إدارة الخدمات'
@@ -537,7 +537,7 @@ export const CatalogCrudPanel: React.FC<{
                 setExpandedProjectId(newId);
               }
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{ar ? 'إضافة عنصر' : 'Add Item'}</span>
@@ -546,7 +546,7 @@ export const CatalogCrudPanel: React.FC<{
             type="button"
             disabled={saving}
             onClick={saveMode}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? '...' : ar ? 'حفظ' : 'Save'}</span>
@@ -557,7 +557,7 @@ export const CatalogCrudPanel: React.FC<{
       {mode === 'services' && (
         <div className="space-y-3 text-xs">
           {services.map((srv, idx) => (
-            <div key={srv.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2.5">
+            <div key={srv.id} className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <input
                   placeholder="Title AR"
@@ -567,7 +567,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...srv, titleAr: e.target.value };
                     setServices(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                 />
                 <input
                   placeholder="Title EN"
@@ -577,7 +577,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...srv, titleEn: e.target.value };
                     setServices(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                 />
                 <div className="flex items-center justify-between gap-2">
                   <label className="flex items-center gap-1">
@@ -622,7 +622,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...srv, shortDescAr: e.target.value };
                     setServices(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
                 <input
                   placeholder="Short Desc EN"
@@ -632,7 +632,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...srv, shortDescEn: e.target.value };
                     setServices(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -643,7 +643,7 @@ export const CatalogCrudPanel: React.FC<{
       {mode === 'systems' && (
         <div className="space-y-3 text-xs">
           {systems.map((sys, idx) => (
-            <div key={sys.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2.5">
+            <div key={sys.id} className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                 <input
                   placeholder="Name AR"
@@ -653,7 +653,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...sys, nameAr: e.target.value };
                     setSystems(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                 />
                 <input
                   placeholder="Name EN"
@@ -663,7 +663,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...sys, nameEn: e.target.value };
                     setSystems(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                 />
                 <select
                   value={sys.kind}
@@ -672,7 +672,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...sys, kind: e.target.value as 'ready_made' | 'custom' };
                     setSystems(next);
                   }}
-                  className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                 >
                   <option value="ready_made">Ready-Made</option>
                   <option value="custom">Custom Built</option>
@@ -708,7 +708,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...sys, shortDescAr: e.target.value };
                     setSystems(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
                 <input
                   placeholder="Short Desc EN"
@@ -718,7 +718,7 @@ export const CatalogCrudPanel: React.FC<{
                     next[idx] = { ...sys, shortDescEn: e.target.value };
                     setSystems(next);
                   }}
-                  className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -733,13 +733,13 @@ export const CatalogCrudPanel: React.FC<{
             return (
               <div
                 key={prj.id}
-                className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4"
+                className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setExpandedProjectId(expanded ? null : prj.id)}
-                    className="flex items-center gap-2 text-start font-bold text-sm text-slate-950 dark:text-white"
+                    className="flex items-center gap-2 text-start font-bold text-sm text-slate-950"
                   >
                     {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     <span>{ar ? prj.titleAr : prj.titleEn}</span>
@@ -779,25 +779,25 @@ export const CatalogCrudPanel: React.FC<{
                     placeholder={ar ? 'عنوان المشروع (عربي)' : 'Project Title (AR)'}
                     value={prj.titleAr}
                     onChange={(e) => updateProject(prj.id, { titleAr: e.target.value })}
-                    className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                    className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                   />
                   <input
                     placeholder={ar ? 'عنوان المشروع (إنجليزي)' : 'Project Title (EN)'}
                     value={prj.titleEn}
                     onChange={(e) => updateProject(prj.id, { titleEn: e.target.value })}
-                    className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                    className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-semibold"
                   />
                   <input
                     dir="ltr"
                     placeholder="Slug (URL)"
                     value={prj.slug}
                     onChange={(e) => updateProject(prj.id, { slug: e.target.value })}
-                    className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                    className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-mono"
                   />
                 </div>
 
                 {expanded && (
-                  <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="space-y-4 pt-3 border-t border-slate-100">
                     {/* Entity Type, Category, Status, Date */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       <div>
@@ -809,7 +809,7 @@ export const CatalogCrudPanel: React.FC<{
                           onChange={(e) =>
                             updateProject(prj.id, { entityType: e.target.value as PortfolioEntityType })
                           }
-                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                         >
                           {ENTITY_TYPE_OPTIONS.map((et) => (
                             <option key={et.id} value={et.id}>
@@ -825,7 +825,7 @@ export const CatalogCrudPanel: React.FC<{
                           onChange={(e) =>
                             updateProject(prj.id, { category: e.target.value as PortfolioCategory })
                           }
-                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                         >
                           {PORTFOLIO_CATEGORIES.map((cat) => (
                             <option key={cat.id} value={cat.id}>
@@ -841,7 +841,7 @@ export const CatalogCrudPanel: React.FC<{
                           onChange={(e) =>
                             updateProject(prj.id, { status: e.target.value as PortfolioProject['status'] })
                           }
-                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                         >
                           <option value="completed">{ar ? 'مكتمل' : 'Completed'}</option>
                           <option value="ongoing">{ar ? 'قيد التنفيذ' : 'Ongoing'}</option>
@@ -854,13 +854,13 @@ export const CatalogCrudPanel: React.FC<{
                           value={prj.projectDate}
                           onChange={(e) => updateProject(prj.id, { projectDate: e.target.value })}
                           placeholder="2025-03"
-                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                         />
                       </div>
                     </div>
 
                     {/* Client Linking & Visibility Controls */}
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                       <div className="font-bold">{ar ? 'بيانات الجهة / العميل وصلاحية العرض' : 'Client Linking & Display Controls'}</div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <select
@@ -873,7 +873,7 @@ export const CatalogCrudPanel: React.FC<{
                               clientName: matched ? matched.companyName || matched.fullName : prj.clientName,
                             });
                           }}
-                          className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                         >
                           <option value="">{ar ? '— ربط بعميل من CRM (اختياري) —' : '— Link CRM Client (Optional) —'}</option>
                           {clients.map((c) => (
@@ -886,13 +886,13 @@ export const CatalogCrudPanel: React.FC<{
                           placeholder={ar ? 'اسم الجهة / العميل للعرض' : 'Client / Entity Display Name'}
                           value={prj.clientName || ''}
                           onChange={(e) => updateProject(prj.id, { clientName: e.target.value })}
-                          className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                         />
                         <div className="flex items-center gap-2">
                           {prj.clientLogoUrl && (
                             <img src={prj.clientLogoUrl} alt="" className="w-8 h-8 rounded object-contain bg-white border p-0.5" />
                           )}
-                          <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer font-semibold">
+                          <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-white border border-slate-200 cursor-pointer font-semibold">
                             <Upload className="w-3 h-3" />
                             <span>{ar ? 'شعار الجهة' : 'Client Logo'}</span>
                             <input
@@ -938,53 +938,53 @@ export const CatalogCrudPanel: React.FC<{
                         placeholder={ar ? 'ملخص قصير (عربي)' : 'Summary (AR)'}
                         value={prj.summaryAr}
                         onChange={(e) => updateProject(prj.id, { summaryAr: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'ملخص قصير (إنجليزي)' : 'Summary (EN)'}
                         value={prj.summaryEn}
                         onChange={(e) => updateProject(prj.id, { summaryEn: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <textarea
                         rows={2}
                         placeholder={ar ? 'الوصف التفصيلي (عربي)' : 'Detailed Description (AR)'}
                         value={prj.descriptionAr}
                         onChange={(e) => updateProject(prj.id, { descriptionAr: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <textarea
                         rows={2}
                         placeholder={ar ? 'الوصف التفصيلي (إنجليزي)' : 'Detailed Description (EN)'}
                         value={prj.descriptionEn}
                         onChange={(e) => updateProject(prj.id, { descriptionEn: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <textarea
                         rows={2}
                         placeholder={ar ? 'التحدي / المشكلة (عربي)' : 'Challenge (AR)'}
                         value={prj.problemAr}
                         onChange={(e) => updateProject(prj.id, { problemAr: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <textarea
                         rows={2}
                         placeholder={ar ? 'الحل المنفذ (عربي)' : 'Solution (AR)'}
                         value={prj.solutionAr}
                         onChange={(e) => updateProject(prj.id, { solutionAr: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'النتائج المتحققة (عربي)' : 'Results (AR)'}
                         value={prj.resultsAr || ''}
                         onChange={(e) => updateProject(prj.id, { resultsAr: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'النتائج المتحققة (إنجليزي)' : 'Results (EN)'}
                         value={prj.resultsEn || ''}
                         onChange={(e) => updateProject(prj.id, { resultsEn: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                     </div>
 
@@ -1001,7 +1001,7 @@ export const CatalogCrudPanel: React.FC<{
                               .filter(Boolean),
                           })
                         }
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'التقنيات المستخدمة (مفصولة بفاصلة)' : 'Technologies (comma separated)'}
@@ -1014,21 +1014,21 @@ export const CatalogCrudPanel: React.FC<{
                               .filter(Boolean),
                           })
                         }
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         dir="ltr"
                         placeholder={ar ? 'رابط خارجي للمشروع' : 'External Project URL'}
                         value={prj.externalUrl || ''}
                         onChange={(e) => updateProject(prj.id, { externalUrl: e.target.value })}
-                        className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                        className="px-3 py-1.5 rounded border border-slate-200 bg-transparent font-mono"
                       />
                     </div>
 
                     {/* Media Assets (Cover, Gallery, PDFs) */}
-                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div className="p-3.5 rounded-xl border border-slate-200 space-y-3">
                       <div className="flex flex-wrap items-center gap-3">
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 cursor-pointer font-semibold">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 cursor-pointer font-semibold">
                           <ImageIcon className="w-3.5 h-3.5" />
                           <span>{ar ? 'صورة الغلاف' : 'Cover Image'}</span>
                           <input
@@ -1038,7 +1038,7 @@ export const CatalogCrudPanel: React.FC<{
                             className="hidden"
                           />
                         </label>
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 cursor-pointer font-semibold">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 cursor-pointer font-semibold">
                           <Plus className="w-3.5 h-3.5" />
                           <span>{ar ? 'إضافة صورة للمعرض' : 'Add Gallery Image'}</span>
                           <input
@@ -1048,7 +1048,7 @@ export const CatalogCrudPanel: React.FC<{
                             className="hidden"
                           />
                         </label>
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 cursor-pointer font-semibold">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 cursor-pointer font-semibold">
                           <FileText className="w-3.5 h-3.5" />
                           <span>{ar ? 'إرفاق ملف PDF' : 'Attach PDF'}</span>
                           <input
@@ -1063,7 +1063,7 @@ export const CatalogCrudPanel: React.FC<{
                       {prj.galleryUrls && prj.galleryUrls.length > 0 && (
                         <div className="flex flex-wrap gap-2">
                           {prj.galleryUrls.map((gUrl, gIdx) => (
-                            <div key={gIdx} className="relative w-16 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
+                            <div key={gIdx} className="relative w-16 h-16 rounded-lg overflow-hidden border border-slate-200">
                               <img src={gUrl} alt="" className="w-full h-full object-cover" />
                               <button
                                 type="button"
@@ -1086,7 +1086,7 @@ export const CatalogCrudPanel: React.FC<{
                           {prj.pdfs.map((pdf) => (
                             <span
                               key={pdf.id}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100"
                             >
                               <FileText className="w-3 h-3" />
                               <span>{pdf.fileName}</span>
@@ -1109,7 +1109,7 @@ export const CatalogCrudPanel: React.FC<{
 
                     {/* Team Contributors + Roles */}
                     {team.length > 0 && (
-                      <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+                      <div className="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
                         <div className="font-bold">{ar ? 'أعضاء الفريق المساهمون وأدوارهم' : 'Team Contributors & Roles'}</div>
                         <div className="flex flex-wrap gap-2">
                           {team.map((member) => {
@@ -1117,7 +1117,7 @@ export const CatalogCrudPanel: React.FC<{
                             return (
                               <label
                                 key={member.id}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"
                               >
                                 <input
                                   type="checkbox"

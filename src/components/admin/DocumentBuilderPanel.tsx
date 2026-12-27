@@ -421,7 +421,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
   return (
     <div className="space-y-5 text-xs">
       {/* Sub-navigation Tabs */}
-      <div className="p-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#111726]/85 backdrop-blur-xl flex flex-wrap items-center gap-1.5">
+      <div className="p-2 rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-xl flex flex-wrap items-center gap-1.5">
         {[
           { id: 'builder' as SubTab, icon: FilePlus2, ar: 'إنشاء مستند جديد', en: 'New Document' },
           { id: 'saved' as SubTab, icon: FileText, ar: `المستندات المحفوظة (${documents.length})`, en: `Saved (${documents.length})` },
@@ -437,10 +437,10 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               type="button"
               onClick={() => setSubTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold transition-all ${
-                active
-                  ? 'bg-[#0A0F1A] dark:bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
-              }`}
+ active
+ ? 'bg-[#0A0F1A] text-white shadow-sm'
+ : 'text-slate-600 hover:bg-slate-100 '
+ }`}
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{ar ? tab.ar : tab.en}</span>
@@ -453,12 +453,12 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
       {subTab === 'builder' && (
         <div className="space-y-4">
           {/* Action Toolbar */}
-          <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl border border-slate-200/80 bg-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono font-bold text-[#0F4C81] dark:text-blue-400">
+              <span className="font-mono font-bold text-[#0F4C81]">
                 #{draft.documentNumber}
               </span>
-              <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/10 text-[10px] font-semibold">
+              <span className="px-2 py-0.5 rounded-lg bg-slate-100 text-[10px] font-semibold">
                 {ar ? DOCUMENT_STATUS_LABELS[draft.status].ar : DOCUMENT_STATUS_LABELS[draft.status].en}
               </span>
               <button
@@ -472,7 +472,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     )
                   )
                 }
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px]"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px]"
               >
                 {ar ? '+ مستند جديد' : '+ Reset Blank'}
               </button>
@@ -482,7 +482,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setShowLivePreview((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 font-semibold hover:bg-slate-50"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>{showLivePreview ? (ar ? 'إخفاء المعاينة' : 'Hide Preview') : ar ? 'معاينة' : 'Preview'}</span>
@@ -491,7 +491,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => handleSaveDocument()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322] font-semibold hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold hover:bg-slate-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? '...' : ar ? 'حفظ المسودة' : 'Save Draft'}</span>
@@ -500,7 +500,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => handleApproveDoc(draft.id)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-700 font-semibold"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{ar ? 'اعتماد' : 'Approve'}</span>
@@ -524,8 +524,8 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
             {/* LEFT: Structured Form Editor */}
             <div className={`${showLivePreview ? 'xl:col-span-6' : ''} space-y-4`}>
               {/* Section A: Metadata */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
-                <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
+                <h3 className="font-bold text-sm text-slate-950">
                   {ar ? 'أ. بيانات المستند' : 'A. Document Details'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -534,7 +534,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <select
                       value={draft.documentType}
                       onChange={(e) => applyTypeChange(e.target.value as DocumentTypeId)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
                     >
                       {DOCUMENT_TYPES.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -568,7 +568,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                           },
                         }));
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
                     >
                       <option value="">{ar ? '— اختر قالباً —' : '— Select Template —'}</option>
                       {templates.map((tpl) => (
@@ -584,7 +584,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                       dir="ltr"
                       value={draft.documentNumber}
                       onChange={(e) => setDraft((d) => ({ ...d, documentNumber: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent font-mono"
                     />
                   </div>
                   <div>
@@ -593,7 +593,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                       type="date"
                       value={draft.issueDate}
                       onChange={(e) => setDraft((d) => ({ ...d, issueDate: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                   <div>
@@ -601,7 +601,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <input
                       value={draft.issuerName}
                       onChange={(e) => setDraft((d) => ({ ...d, issuerName: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                   <div>
@@ -610,7 +610,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                       value={draft.recipientName}
                       onChange={(e) => setDraft((d) => ({ ...d, recipientName: e.target.value }))}
                       placeholder={ar ? 'اسم الشركة أو الجهة المستلمة' : 'Company or person name'}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -618,15 +618,15 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <input
                       value={draft.subject}
                       onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Section B: Content */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
-                <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
+                <h3 className="font-bold text-sm text-slate-950">
                   {ar ? 'ب. محتوى المستند' : 'B. Document Content'}
                 </h3>
                 <div>
@@ -634,7 +634,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                   <input
                     value={draft.title}
                     onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent font-bold"
                   />
                 </div>
                 <div>
@@ -643,14 +643,14 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     rows={2}
                     value={draft.introText}
                     onChange={(e) => setDraft((d) => ({ ...d, introText: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                   />
                 </div>
 
                 {/* Paragraphs */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    <span className="font-semibold text-slate-700">
                       {ar ? 'الفقرات النصية' : 'Paragraphs'}
                     </span>
                     <button
@@ -661,14 +661,14 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                           paragraphs: [...d.paragraphs, { id: `p_${Date.now()}`, heading: '', body: '' }],
                         }))
                       }
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة فقرة' : 'Add Paragraph'}</span>
                     </button>
                   </div>
                   {draft.paragraphs.map((p, idx) => (
-                    <div key={p.id} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div key={p.id} className="p-3 rounded-xl border border-slate-200 space-y-2">
                       <div className="flex items-center gap-2">
                         <input
                           value={p.heading || ''}
@@ -678,7 +678,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                             setDraft((d) => ({ ...d, paragraphs: next }));
                           }}
                           placeholder={ar ? 'عنوان فرعي (اختياري)' : 'Subheading (optional)'}
-                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-transparent"
                         />
                         <button
                           type="button"
@@ -688,7 +688,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               paragraphs: d.paragraphs.filter((x) => x.id !== p.id),
                             }))
                           }
-                          className="p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg"
+                          className="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -702,7 +702,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                           setDraft((d) => ({ ...d, paragraphs: next }));
                         }}
                         placeholder={ar ? 'نص الفقرة...' : 'Paragraph text...'}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-transparent"
                       />
                     </div>
                   ))}
@@ -715,7 +715,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     rows={2}
                     value={draft.notesTerms}
                     onChange={(e) => setDraft((d) => ({ ...d, notesTerms: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -724,7 +724,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <input
                       value={draft.signatoryName}
                       onChange={(e) => setDraft((d) => ({ ...d, signatoryName: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                   <div>
@@ -732,19 +732,19 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <input
                       value={draft.signatoryRole}
                       onChange={(e) => setDraft((d) => ({ ...d, signatoryRole: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Section C: Financial Table (Optional on non-financial docs!) */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
+              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+                  <h3 className="font-bold text-sm text-slate-950">
                     {ar ? 'ج. الجدول المالي والحسابات' : 'C. Financial Line Items'}
                   </h3>
-                  <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-blue-600 dark:text-blue-400">
+                  <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-blue-600">
                     <input
                       type="checkbox"
                       checked={draft.financial.enabled}
@@ -779,7 +779,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               financial: { ...d.financial, currency: e.target.value as DocumentCurrency },
                             }))
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
                         >
                           <option value="IQD">IQD (دينار عراقي)</option>
                           <option value="USD">USD ($)</option>
@@ -799,7 +799,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               },
                             }))
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
                         >
                           <option value="none">{ar ? 'بدون' : 'None'}</option>
                           <option value="percent">{ar ? 'نسبة %' : 'Percent %'}</option>
@@ -818,7 +818,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               financial: { ...d.financial, discountValue: Number(e.target.value) || 0 },
                             }))
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-transparent font-mono"
                         />
                       </div>
                       <div className="flex flex-col justify-end gap-1">
@@ -847,7 +847,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                                 financial: { ...d.financial, taxRatePercent: Number(e.target.value) || 0 },
                               }))
                             }
-                            className="w-full px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                            className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-transparent font-mono"
                           />
                         )}
                       </div>
@@ -858,7 +858,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                       {draft.financial.rows.map((row, idx) => (
                         <div
                           key={row.id}
-                          className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 grid grid-cols-12 gap-2 items-center"
+                          className="p-2.5 rounded-xl border border-slate-200 grid grid-cols-12 gap-2 items-center"
                         >
                           <input
                             value={row.item}
@@ -868,7 +868,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               setDraft((d) => ({ ...d, financial: { ...d.financial, rows } }));
                             }}
                             placeholder={ar ? 'البند' : 'Item'}
-                            className="col-span-12 sm:col-span-4 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                            className="col-span-12 sm:col-span-4 px-2 py-1.5 rounded-lg border border-slate-200 bg-transparent"
                           />
                           <input
                             value={row.details}
@@ -878,7 +878,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               setDraft((d) => ({ ...d, financial: { ...d.financial, rows } }));
                             }}
                             placeholder={ar ? 'التفاصيل' : 'Details'}
-                            className="col-span-12 sm:col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                            className="col-span-12 sm:col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 bg-transparent"
                           />
                           <input
                             type="number"
@@ -890,7 +890,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               setDraft((d) => ({ ...d, financial: { ...d.financial, rows } }));
                             }}
                             placeholder={ar ? 'كمية' : 'Qty'}
-                            className="col-span-4 sm:col-span-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                            className="col-span-4 sm:col-span-1 px-2 py-1.5 rounded-lg border border-slate-200 bg-transparent font-mono"
                           />
                           <input
                             type="number"
@@ -902,7 +902,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               setDraft((d) => ({ ...d, financial: { ...d.financial, rows } }));
                             }}
                             placeholder={ar ? 'السعر' : 'Price'}
-                            className="col-span-6 sm:col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                            className="col-span-6 sm:col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 bg-transparent font-mono"
                           />
                           <button
                             type="button"
@@ -915,7 +915,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                                 },
                               }))
                             }
-                            className="col-span-2 sm:col-span-1 p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg justify-self-center"
+                            className="col-span-2 sm:col-span-1 p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg justify-self-center"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -939,13 +939,13 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                               },
                             }))
                           }
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 font-semibold"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 font-semibold"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>{ar ? 'إضافة صف' : 'Add Row'}</span>
                         </button>
                       </div>
-                      <div className="font-mono font-bold text-sm text-[#0F4C81] dark:text-blue-400">
+                      <div className="font-mono font-bold text-sm text-[#0F4C81]">
                         {formatDocumentMoney(finTotals.grandTotal, draft.financial.currency)}
                       </div>
                     </div>
@@ -954,8 +954,8 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               </div>
 
               {/* Section D: Page Setup & Attachments */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
-                <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+              <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
+                <h3 className="font-bold text-sm text-slate-950">
                   {ar ? 'د. إعدادات الصفحة والمرفقات' : 'D. Page Layout & Attachments'}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -970,7 +970,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         },
                       }))
                     }
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
                   >
                     <option value="portrait">{ar ? 'A4 عمودي' : 'A4 Portrait'}</option>
                     <option value="landscape">{ar ? 'A4 أفقي' : 'A4 Landscape'}</option>
@@ -986,7 +986,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         },
                       }))
                     }
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
                   >
                     <option value="rtl">{ar ? 'عربي RTL' : 'Arabic RTL'}</option>
                     <option value="ltr">{ar ? 'English LTR' : 'English LTR'}</option>
@@ -1002,7 +1002,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         pageSettings: { ...d.pageSettings, fontSizePt: Number(e.target.value) || 10 },
                       }))
                     }
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-transparent font-mono"
                     title={ar ? 'حجم الخط (pt)' : 'Font size (pt)'}
                   />
                   <input
@@ -1014,7 +1014,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         pageSettings: { ...d.pageSettings, accentColor: e.target.value },
                       }))
                     }
-                    className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer"
+                    className="w-full h-9 rounded-lg border border-slate-200 cursor-pointer"
                   />
                 </div>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -1044,7 +1044,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     />
                     <span>{ar ? 'ترقيم الصفحات' : 'Page Numbers'}</span>
                   </label>
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 font-semibold">
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 font-semibold">
                     <Paperclip className="w-3.5 h-3.5" />
                     <span>{uploadingAtt ? '...' : ar ? 'إضافة مرفق' : 'Attach File'}</span>
                     <input type="file" className="sr-only" onChange={handleAttachmentUpload} />
@@ -1053,7 +1053,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                 {draft.attachments.length > 0 && (
                   <div className="space-y-1.5 pt-1">
                     {draft.attachments.map((att) => (
-                      <div key={att.id} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-900">
+                      <div key={att.id} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50">
                         <span className="truncate">{att.fileName}</span>
                         <label className="inline-flex items-center gap-1.5 text-[11px] shrink-0">
                           <input
@@ -1233,7 +1233,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
 
       {/* ================= SAVED DOCUMENTS ================= */}
       {subTab === 'saved' && (
-        <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-4">
+        <div className="p-5 rounded-2xl border border-slate-200/80 bg-white space-y-4">
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 absolute top-2.5 start-3 text-slate-400" />
@@ -1241,13 +1241,13 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={ar ? 'بحث برقم المستند أو العنوان أو الجهة...' : 'Search by number, title, recipient...'}
-                className="w-full ps-9 pe-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="w-full ps-9 pe-3 py-2 rounded-xl border border-slate-200 bg-transparent"
               />
             </div>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
             >
               <option value="">{ar ? 'كل الأنواع' : 'All Types'}</option>
               {DOCUMENT_TYPES.map((t) => (
@@ -1257,7 +1257,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
             >
               <option value="">{ar ? 'كل الحالات' : 'All Statuses'}</option>
               {Object.entries(DOCUMENT_STATUS_LABELS).map(([k, v]) => (
@@ -1274,7 +1274,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-start border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500">
+                  <tr className="border-b border-slate-200 text-slate-500">
                     <th className="p-2.5 text-start">{ar ? 'الرقم' : 'Number'}</th>
                     <th className="p-2.5 text-start">{ar ? 'النوع' : 'Type'}</th>
                     <th className="p-2.5 text-start">{ar ? 'العنوان / المستلم' : 'Title / Recipient'}</th>
@@ -1283,13 +1283,13 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     <th className="p-2.5 text-end">{ar ? 'إجراءات' : 'Actions'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                <tbody className="divide-y divide-slate-100">
                   {filteredDocs.map((doc) => (
-                    <tr key={doc.id} className="hover:bg-slate-50 dark:hover:bg-white/5">
+                    <tr key={doc.id} className="hover:bg-slate-50">
                       <td className="p-2.5 font-mono font-semibold">{doc.documentNumber}</td>
                       <td className="p-2.5">{ar ? DOCUMENT_TYPE_MAP[doc.documentType].labelAr : DOCUMENT_TYPE_MAP[doc.documentType].labelEn}</td>
                       <td className="p-2.5">
-                        <div className="font-semibold text-slate-900 dark:text-white">{doc.title}</div>
+                        <div className="font-semibold text-slate-900">{doc.title}</div>
                         <div className="text-[11px] text-slate-500">{doc.recipientName}</div>
                       </td>
                       <td className="p-2.5">{ar ? DOCUMENT_STATUS_LABELS[doc.status].ar : DOCUMENT_STATUS_LABELS[doc.status].en}</td>
@@ -1298,7 +1298,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => { setDraft(doc); setSubTab('builder'); }}
-                          className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                          className="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold"
                         >
                           {ar ? 'فتح' : 'Open'}
                         </button>
@@ -1312,7 +1312,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDuplicateDoc(doc.id)}
-                          className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 inline-flex"
+                          className="p-1.5 rounded-lg border border-slate-200 inline-flex"
                           title={ar ? 'نسخ' : 'Duplicate'}
                         >
                           <Copy className="w-3.5 h-3.5" />
@@ -1320,7 +1320,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteDoc(doc)}
-                          className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-500 inline-flex"
+                          className="p-1.5 rounded-lg border border-rose-200 text-rose-500 inline-flex"
                           title={ar ? 'حذف' : 'Delete'}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1371,20 +1371,20 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
           </div>
 
           {editingTemplate && (
-            <div className="p-5 rounded-2xl border-2 border-blue-500/40 bg-white dark:bg-[#111726] space-y-3">
+            <div className="p-5 rounded-2xl border-2 border-blue-500/40 bg-white space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   value={editingTemplate.nameAr}
                   onChange={(e) => setEditingTemplate({ ...editingTemplate, nameAr: e.target.value })}
                   placeholder={ar ? 'اسم القالب بالعربية' : 'Arabic Name'}
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                 />
                 <select
                   value={editingTemplate.documentType}
                   onChange={(e) =>
                     setEditingTemplate({ ...editingTemplate, documentType: e.target.value as DocumentTypeId })
                   }
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-white"
                 >
                   {DOCUMENT_TYPES.map((t) => (
                     <option key={t.id} value={t.id}>{ar ? t.labelAr : t.labelEn}</option>
@@ -1395,18 +1395,18 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                   value={editingTemplate.defaultIntroText}
                   onChange={(e) => setEditingTemplate({ ...editingTemplate, defaultIntroText: e.target.value })}
                   placeholder={ar ? 'مقدمة افتراضية' : 'Default Intro'}
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                 />
                 <textarea
                   rows={2}
                   value={editingTemplate.defaultNotesTerms}
                   onChange={(e) => setEditingTemplate({ ...editingTemplate, defaultNotesTerms: e.target.value })}
                   placeholder={ar ? 'ملاحظات وشروط افتراضية' : 'Default Notes/Terms'}
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
                 />
               </div>
               <div className="flex items-center justify-end gap-2">
-                <button type="button" onClick={() => setEditingTemplate(null)} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                <button type="button" onClick={() => setEditingTemplate(null)} className="px-3 py-2 rounded-xl border border-slate-200">
                   {ar ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button type="button" onClick={() => handleSaveTemplate(editingTemplate)} className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold">
@@ -1418,10 +1418,10 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {templates.map((tpl) => (
-              <div key={tpl.id} className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-2">
+              <div key={tpl.id} className="p-4 rounded-2xl border border-slate-200/80 bg-white space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="font-bold text-sm text-slate-950 dark:text-white">{ar ? tpl.nameAr : tpl.nameEn}</h4>
+                    <h4 className="font-bold text-sm text-slate-950">{ar ? tpl.nameAr : tpl.nameEn}</h4>
                     <div className="text-[11px] text-blue-500">
                       {ar ? DOCUMENT_TYPE_MAP[tpl.documentType].labelAr : DOCUMENT_TYPE_MAP[tpl.documentType].labelEn}
                     </div>
@@ -1440,14 +1440,14 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                         );
                         setSubTab('builder');
                       }}
-                      className="px-3 py-1 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold text-[11px]"
+                      className="px-3 py-1 rounded-lg bg-[#0A0F1A] text-white font-semibold text-[11px]"
                     >
                       {ar ? 'استخدام' : 'Use'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingTemplate(tpl)}
-                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px]"
+                      className="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px]"
                     >
                       {ar ? 'تعديل' : 'Edit'}
                     </button>
@@ -1462,8 +1462,8 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
 
       {/* ================= SETTINGS ================= */}
       {subTab === 'settings' && (
-        <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-4">
-          <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+        <div className="p-5 rounded-2xl border border-slate-200/80 bg-white space-y-4">
+          <h3 className="font-bold text-sm text-slate-950">
             {ar ? 'الإعدادات الافتراضية للمستندات الرسمية' : 'Default Document Settings'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1472,7 +1472,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               <input
                 value={settings.defaultIssuerName}
                 onChange={(e) => setSettings({ ...settings, defaultIssuerName: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
               />
             </div>
             <div>
@@ -1480,7 +1480,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               <select
                 value={settings.defaultCurrency}
                 onChange={(e) => setSettings({ ...settings, defaultCurrency: e.target.value as DocumentCurrency })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
               >
                 <option value="IQD">IQD</option>
                 <option value="USD">USD</option>
@@ -1498,7 +1498,7 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
                     defaultPageSettings: { ...settings.defaultPageSettings, footerText: e.target.value },
                   })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-transparent"
               />
             </div>
           </div>
@@ -1515,8 +1515,8 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
 
       {/* ================= AUDIT LOG ================= */}
       {subTab === 'logs' && (
-        <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
-          <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+        <div className="p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
+          <h3 className="font-bold text-sm text-slate-950">
             {ar ? 'سجل التعديلات والاعتمادات (غير قابل للمسح)' : 'Document Revision & Approval Audit Log'}
           </h3>
           {revisions.length === 0 ? (
@@ -1524,11 +1524,11 @@ export const DocumentBuilderPanel: React.FC<DocumentBuilderPanelProps> = ({
               {ar ? 'لا توجد عمليات مسجلة بعد.' : 'No document revisions recorded yet.'}
             </p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-white/5 font-mono text-[11px] max-h-96 overflow-y-auto">
+            <div className="divide-y divide-slate-100 font-mono text-[11px] max-h-96 overflow-y-auto">
               {revisions.map((r) => (
                 <div key={r.id} className="py-2 flex flex-wrap items-center justify-between gap-2">
                   <span>
-                    <strong className="text-[#0F4C81] dark:text-blue-400">[{r.action}]</strong>{' '}
+                    <strong className="text-[#0F4C81]">[{r.action}]</strong>{' '}
                     {r.documentNumber} — {r.summary} ({r.actor})
                   </span>
                   <span className="text-slate-400">{r.timestamp.slice(0, 19).replace('T', ' ')}</span>

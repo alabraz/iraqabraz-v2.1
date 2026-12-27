@@ -1,38 +1,53 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --abraz-bg: #fafbfd;
+    /* ABRAZ Official Light-Mode Color System */
+    --abraz-bg: #f8fafc;
+    --abraz-bg-primary: #ffffff;
+    --abraz-bg-secondary: #f8fafc;
+    --abraz-bg-subtle: #fafbfd;
     --abraz-surface: #ffffff;
     --abraz-surface-elevated: #ffffff;
     --abraz-surface-muted: #f1f5f9;
-    --abraz-ink: #0a0f1a;
+    --abraz-ink: #0f294a;
+    --abraz-ink-strong: #0a192f;
     --abraz-ink-muted: #475569;
-    --abraz-border: rgba(15, 23, 42, 0.09);
+    --abraz-ink-subtle: #64748b;
+    --abraz-border: #e2e8f0;
+    --abraz-border-soft: rgba(15, 41, 74, 0.08);
+    --abraz-navy: #0f294a;
     --abraz-accent: #0f4c81;
     --abraz-accent-hover: #0c3d68;
-    --abraz-cyan: #0891b2;
-    --abraz-violet: #6d28d9;
-  }
+    --abraz-blue: #2563eb;
+    --abraz-blue-hover: #1d4ed8;
+    --abraz-red: #dc2626;
+    --abraz-red-soft: rgba(220, 38, 38, 0.1);
+    --abraz-emerald: #059669;
+    --abraz-amber: #d97706;
 
-  .dark {
-    --abraz-bg: #070b14;
-    --abraz-surface: #0e1424;
-    --abraz-surface-elevated: #121b2f;
-    --abraz-surface-muted: #162038;
-    --abraz-ink: #f8fafc;
-    --abraz-ink-muted: #94a3b8;
-    --abraz-border: rgba(148, 163, 184, 0.14);
-    --abraz-accent: #2563eb;
-    --abraz-accent-hover: #1d4ed8;
-    --abraz-cyan: #06b6d4;
-    --abraz-violet: #7c3aed;
+    /* Elevation & Radii Tokens */
+    --abraz-shadow-xs: 0 1px 2px rgba(15, 41, 74, 0.05);
+    --abraz-shadow-sm: 0 2px 8px -2px rgba(15, 41, 74, 0.07), 0 1px 3px rgba(15, 41, 74, 0.04);
+    --abraz-shadow-md: 0 10px 28px -10px rgba(15, 41, 74, 0.12), 0 2px 6px rgba(15, 41, 74, 0.04);
+    --abraz-shadow-lg: 0 22px 50px -18px rgba(15, 41, 74, 0.18), 0 4px 12px rgba(15, 41, 74, 0.06);
+    --abraz-radius-sm: 0.5rem;
+    --abraz-radius-md: 0.75rem;
+    --abraz-radius-lg: 1rem;
+    --abraz-radius-xl: 1.25rem;
+
+    /* Motion Tokens */
+    --abraz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --abraz-duration-fast: 160ms;
+    --abraz-duration-base: 260ms;
+    --abraz-duration-slow: 420ms;
+
+    color-scheme: light;
   }
 
   html {
     font-family: 'DM Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-    background-color: var(--abraz-bg);
+    background-color: var(--abraz-bg-subtle);
     color: var(--abraz-ink);
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
@@ -60,21 +75,17 @@
   }
 
   input, textarea, select {
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    transition: border-color var(--abraz-duration-fast) var(--abraz-ease),
+      box-shadow var(--abraz-duration-fast) var(--abraz-ease),
+      background-color var(--abraz-duration-fast) ease;
   }
 
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
     outline: none;
-    border-color: var(--abraz-accent);
-    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
-  }
-
-  .dark input:focus-visible,
-  .dark textarea:focus-visible,
-  .dark select:focus-visible {
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24);
+    border-color: var(--abraz-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
   }
 
   button, a {
@@ -84,31 +95,37 @@
 
 @layer components {
   .abraz-glass-panel {
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(15, 23, 42, 0.09);
+    border: 1px solid rgba(15, 41, 74, 0.09);
+    box-shadow: var(--abraz-shadow-sm);
   }
 
-  .dark .abraz-glass-panel {
-    background: rgba(14, 20, 36, 0.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    box-shadow: 0 18px 48px -20px rgba(2, 6, 23, 0.75);
+  .abraz-glass-pill {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(15, 41, 74, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .abraz-glass-dropdown {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(15, 41, 74, 0.1);
+    box-shadow: var(--abraz-shadow-lg);
+  }
+
+  .abraz-surface-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--abraz-shadow-xs);
   }
 
   .abraz-glow-border {
     position: relative;
-  }
-
-  .dark .abraz-glow-border::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow: inset 0 1px 0 0 rgba(56, 189, 248, 0.14);
   }
 
   /* VoicePill Component Styles */

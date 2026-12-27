@@ -78,23 +78,23 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
   return (
     <div className="space-y-4">
       {/* Push Notification Controls */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <div
               className={`p-2.5 rounded-xl shrink-0 ${
-                isSubscribed
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-[#0F4C81]/10 text-[#0F4C81] dark:text-blue-400'
-              }`}
+ isSubscribed
+ ? 'bg-emerald-50 text-emerald-600 '
+ : 'bg-[#0F4C81]/10 text-[#0F4C81] '
+ }`}
             >
               {isSubscribed ? <CheckCircle2 className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
             </div>
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-slate-950 dark:text-white">
+              <h3 className="text-sm font-bold text-slate-950">
                 {ar ? 'إشعارات حالة الطلبات والتنبيهات الفورية' : 'Push & Status Notifications'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 {ar
                   ? 'فعّل الإشعارات لاستلام تنبيهات تغيّر حالة الطلب وتأكيدات الدفع والاكتمال. الموافقة على العروض مستقلة تماماً.'
                   : 'Receive real-time alerts for request progress, payment verification, and completion. Promotional offers stay opt-in.'}
@@ -114,7 +114,7 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={unsubscribePushNotifications}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50"
               >
                 <BellOff className="w-3.5 h-3.5" />
                 <span>{ar ? 'إيقاف الإشعارات' : 'Unsubscribe'}</span>
@@ -124,7 +124,7 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={handleSubscribe}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-xs font-semibold disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold disabled:opacity-60"
               >
                 <Bell className="w-3.5 h-3.5" />
                 <span>{saving ? '...' : ar ? 'تفعيل الإشعارات' : 'Enable Notifications'}</span>
@@ -133,7 +133,7 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 text-xs">
           {[
             {
               key: 'orderStatus' as const,
@@ -163,9 +163,9 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
           ].map((item) => (
             <label
               key={item.key}
-              className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-[#0F4C81]/40"
+              className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:border-[#0F4C81]/40"
             >
-              <span className="text-slate-700 dark:text-slate-200 font-medium">
+              <span className="text-slate-700 font-medium">
                 {ar ? item.ar : item.en}
               </span>
               <input
@@ -181,16 +181,16 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
 
       {/* Explicit Opt-In Approximate Geolocation */}
       {showLocationOptIn && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] flex flex-wrap items-center justify-between gap-3">
+        <div className="p-5 rounded-2xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-slate-100 text-slate-600 shrink-0">
               <MapPin className="w-5 h-5" />
             </div>
             <div className="space-y-1 text-xs">
-              <h4 className="font-bold text-slate-950 dark:text-white">
+              <h4 className="font-bold text-slate-950">
                 {ar ? 'الموقع الجغرافي التقريبي (اختياري وبموافقة صريحة)' : 'Opt-In Approximate Location'}
               </h4>
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-slate-500">
                 {approxLocation
                   ? ar
                     ? `محفوظ حالياً: ${approxLocation.label || `${approxLocation.lat}, ${approxLocation.lng}`}`
@@ -207,7 +207,7 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
               <button
                 type="button"
                 onClick={clearApproxLocation}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{ar ? 'حذف الموقع' : 'Delete Location'}</span>
@@ -217,7 +217,7 @@ export const PushNotificationsOptIn: React.FC<PushNotificationsOptInProps> = ({
               type="button"
               disabled={locLoading}
               onClick={handleRequestLocation}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>

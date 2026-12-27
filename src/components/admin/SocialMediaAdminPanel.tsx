@@ -107,10 +107,10 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
   return (
     <div className="space-y-6 text-xs">
       {/* Section A: Global Social Platform Registry */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">
+            <h2 className="text-base font-bold text-slate-950">
               {ar ? 'سجل المنصات الاجتماعية القابل للتوسيع' : 'Expandable Global Social Platform Registry'}
             </h2>
             <p className="text-slate-500 mt-0.5">
@@ -139,7 +139,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{ar ? 'إضافة منصة مخصصة' : 'Add Platform'}</span>
@@ -148,7 +148,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
               type="button"
               disabled={savingPlatforms}
               onClick={handleSavePlatforms}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 text-white font-semibold disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold disabled:opacity-60"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{savingPlatforms ? '...' : ar ? 'حفظ المنصات' : 'Save Registry'}</span>
@@ -160,10 +160,10 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
           {platforms.map((sp, idx) => (
             <div
               key={sp.id}
-              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 space-y-3"
+              className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"
             >
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-                <div className="sm:col-span-1 flex items-center justify-center p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div className="sm:col-span-1 flex items-center justify-center p-2 rounded-lg bg-white border border-slate-200">
                   <SocialPlatformIcon
                     platform={sp.key}
                     customSvg={sp.customSvg}
@@ -182,7 +182,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       next[idx] = { ...sp, key: e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '') };
                       setPlatforms(next);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono disabled:opacity-60"
+                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-transparent font-mono disabled:opacity-60"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -194,7 +194,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       next[idx] = { ...sp, nameAr: e.target.value };
                       setPlatforms(next);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -206,7 +206,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       next[idx] = { ...sp, nameEn: e.target.value };
                       setPlatforms(next);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -218,7 +218,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       next[idx] = { ...sp, iconKind: e.target.value as SocialPlatformDefinition['iconKind'] };
                       setPlatforms(next);
                     }}
-                    className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-2 py-1.5 rounded border border-slate-200 bg-white"
                   >
                     <option value="lucide">Built-in Icon</option>
                     <option value="custom_svg">Custom SVG</option>
@@ -240,7 +240,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => movePlatform(idx, -1)}
-                    className="p-1 rounded border border-slate-200 dark:border-slate-700"
+                    className="p-1 rounded border border-slate-200"
                     aria-label="Move up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => movePlatform(idx, 1)}
-                    className="p-1 rounded border border-slate-200 dark:border-slate-700"
+                    className="p-1 rounded border border-slate-200"
                     aria-label="Move down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       setPlatforms(next);
                     }}
                     placeholder='<svg viewBox="0 0 24 24"><path d="..."/></svg>'
-                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono text-[11px]"
+                    className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-transparent font-mono text-[11px]"
                   />
                 </div>
               )}
@@ -291,10 +291,10 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
       </div>
 
       {/* Section B: Company Official Social Links & Placement */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">
+            <h2 className="text-base font-bold text-slate-950">
               {ar ? 'روابط الشركة الرسمية ومواضع الظهور' : 'Official Company Social Links & Placements'}
             </h2>
             <p className="text-slate-500 mt-0.5">
@@ -321,7 +321,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                 };
                 setCompany({ ...company, socialLinks: [...(company.socialLinks || []), newLink] });
               }}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 font-semibold"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{ar ? 'إضافة رابط رسمي' : 'Add Official Link'}</span>
@@ -330,7 +330,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
               type="button"
               disabled={savingCompany}
               onClick={handleSaveLinks}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 text-white font-semibold disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold disabled:opacity-60"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{savingCompany ? '...' : ar ? 'حفظ الروابط الرسمية' : 'Save Official Links'}</span>
@@ -342,7 +342,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
           {(company.socialLinks || []).map((link, idx) => (
             <div
               key={link.id}
-              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5"
+              className="p-3.5 rounded-xl border border-slate-200 space-y-2.5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 <div className="sm:col-span-3 flex items-center gap-2">
@@ -365,7 +365,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                       };
                       setCompany({ ...company, socialLinks: copy });
                     }}
-                    className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-2 py-1.5 rounded border border-slate-200 bg-white"
                   >
                     {platforms.map((p) => (
                       <option key={p.id} value={p.key}>
@@ -384,7 +384,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                     setCompany({ ...company, socialLinks: copy });
                   }}
                   placeholder="https://..."
-                  className="sm:col-span-5 px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                  className="sm:col-span-5 px-2.5 py-1.5 rounded border border-slate-200 bg-transparent font-mono"
                 />
 
                 <input
@@ -395,7 +395,7 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                     setCompany({ ...company, socialLinks: copy });
                   }}
                   placeholder={ar ? 'اسم العرض' : 'Label'}
-                  className="sm:col-span-2 px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="sm:col-span-2 px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
 
                 <div className="sm:col-span-2 flex items-center justify-end gap-1.5">
@@ -411,10 +411,10 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
                     />
                     <span>{ar ? 'إظهار' : 'Visible'}</span>
                   </label>
-                  <button type="button" onClick={() => moveCompanyLink(idx, -1)} className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <button type="button" onClick={() => moveCompanyLink(idx, -1)} className="p-1 rounded hover:bg-slate-100">
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
-                  <button type="button" onClick={() => moveCompanyLink(idx, 1)} className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <button type="button" onClick={() => moveCompanyLink(idx, 1)} className="p-1 rounded hover:bg-slate-100">
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
                   <button

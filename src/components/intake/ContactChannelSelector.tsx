@@ -29,7 +29,7 @@ export const ContactChannelSelector: React.FC<ContactChannelSelectorProps> = ({
   noteEn = 'Opening WhatsApp or Email lets you review the complete prefilled message before sending it to the ABRAZ team.',
   className = '',
 }) => {
-  const { lang, theme, data } = usePlatform();
+  const { lang, data } = usePlatform();
   const ar = lang === 'ar';
 
   const whatsappUrl = buildWhatsAppUrl({
@@ -43,20 +43,18 @@ export const ContactChannelSelector: React.FC<ContactChannelSelectorProps> = ({
 
   const brand = data?.brandSettings;
   const logoSrc =
-    theme === 'dark'
-      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
-      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
+    brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   return (
     <div
       data-testid="contact-channel-selector"
-      className={`rounded-2xl border border-slate-200/80 dark:border-white/12 bg-slate-50/90 dark:bg-[#0D1322]/90 p-5 space-y-4 text-start ${className}`}
+      className={`rounded-2xl border border-slate-200/80 bg-slate-50/90 p-5 space-y-4 text-start ${className}`}
     >
       <div className="space-y-1">
-        <h3 className="text-sm sm:text-base font-bold text-slate-950 dark:text-white">
+        <h3 className="text-sm sm:text-base font-bold text-slate-950">
           {ar ? titleAr : titleEn}
         </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        <p className="text-xs text-slate-500 leading-relaxed">
           {ar ? noteAr : noteEn}
         </p>
       </div>
@@ -94,17 +92,17 @@ export const ContactChannelSelector: React.FC<ContactChannelSelectorProps> = ({
           href={mailtoUrl}
           data-testid="channel-email-btn"
           onClick={() => onSelectChannel?.('email')}
-          className="group flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#141C2F] hover:border-blue-500/50 text-slate-950 dark:text-white shadow-sm transition-all active:scale-[0.99]"
+          className="group flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-blue-500/50 text-slate-950 shadow-sm transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-white/8 flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center shrink-0">
               <img src={logoSrc} alt="" className="w-5 h-5 object-contain" />
             </span>
             <div className="min-w-0 leading-tight">
               <div className="text-xs sm:text-sm font-bold truncate">
                 {ar ? 'إرسال الطلب عبر البريد الإلكتروني' : 'Send via Email'}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate" dir="ltr">
+              <div className="text-[11px] text-slate-500 truncate" dir="ltr">
                 {targetEmail}
               </div>
             </div>

@@ -3,6 +3,7 @@ import type {
   AdminRole,
   AdminUserPublic,
   AnalyticsSummary,
+  BrandIdentityRecord,
   BrandSettings,
   ClientAccountPublic,
   CompanyInfo,
@@ -24,6 +25,8 @@ import type {
   LibraryItem,
   NotificationItem,
   PaymentMethodConfig,
+  PortfolioAssetRecord,
+  PortfolioClientRecord,
   PortfolioProject,
   PricingPackage,
   PricingSettings,
@@ -41,7 +44,14 @@ import type {
   TestimonialItem,
   VisitorLogRecord,
   VisitorProfileSummary,
+  StrategicServiceCategory,
+  MethodologyStage,
+  ContentCategoryRecord,
+  ArticleRecord,
+  DigitalProductRecord,
+  DataAuditLogRecord,
 } from '../../types/platform';
+import type { CorporateExperienceConfig } from '../../types/corporateExperience';
 
 export type AdminTabId =
   | 'overview'
@@ -54,8 +64,11 @@ export type AdminTabId =
   | 'courses'
   | 'library'
   | 'services'
+  | 'methodology'
   | 'systems'
   | 'portfolio'
+  | 'insights'
+  | 'data_quality'
   | 'pricing'
   | 'cms'
   | 'social_media'
@@ -101,6 +114,16 @@ export interface AdminOverviewPayload {
   services: ServiceItem[];
   systems: SystemProduct[];
   portfolio: PortfolioProject[];
+  portfolioClients?: PortfolioClientRecord[];
+  brandIdentities?: BrandIdentityRecord[];
+  portfolioAssets?: PortfolioAssetRecord[];
+  serviceCategories?: StrategicServiceCategory[];
+  methodologyStages?: MethodologyStage[];
+  contentCategories?: ContentCategoryRecord[];
+  articles?: ArticleRecord[];
+  digitalProducts?: DigitalProductRecord[];
+  dataAuditLogs?: DataAuditLogRecord[];
+  corporateExperience?: CorporateExperienceConfig;
   pricingPackages: PricingPackage[];
   pricingSettings: PricingSettings;
   team: TeamMember[];

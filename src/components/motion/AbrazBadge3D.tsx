@@ -16,7 +16,7 @@ interface Particle {
 const GOLD_PALETTE = ['#F5D061', '#E2B44F', '#FFF0B3', '#C9962D'];
 
 export const AbrazBadge3D: React.FC = () => {
-  const { lang, theme, data } = usePlatform();
+  const { lang, data } = usePlatform();
   const ar = lang === 'ar';
 
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -29,9 +29,7 @@ export const AbrazBadge3D: React.FC = () => {
 
   const brand = data?.brandSettings;
   const logoSrc =
-    theme === 'dark'
-      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
-      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png';
+    brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png';
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -271,7 +271,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {ar ? 'إدارة الفريق وأعمال الأعضاء' : 'Team Directory & Member Works Management'}
           </h2>
           <p className="text-xs text-slate-500">
@@ -288,7 +288,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
               setTeam((prev) => [...prev, created]);
               setSelectedId(created.id);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{ar ? 'إضافة عضو' : 'Add Member'}</span>
@@ -297,7 +297,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
             type="button"
             disabled={saving}
             onClick={() => persistTeam()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? '...' : ar ? 'حفظ ملفات الفريق' : 'Save Team Profiles'}</span>
@@ -313,17 +313,17 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
               key={m.id}
               onClick={() => setSelectedId(m.id)}
               className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between gap-2 transition-colors ${
-                selected?.id === m.id
-                  ? 'border-[#0F4C81] bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]'
-              }`}
+ selected?.id === m.id
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 bg-white '
+ }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800">
+                <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-slate-100">
                   <MediaImage src={m.photoUrl} alt={m.nameEn} className="w-full h-full object-cover" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  <div className="text-xs font-bold text-slate-900 truncate">
                     {ar ? m.nameAr : m.nameEn}
                   </div>
                   <div className="text-[11px] text-slate-500 truncate">
@@ -335,7 +335,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => moveOrder(idx, -1)}
-                  className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700"
+                  className="p-1 rounded hover:bg-slate-200"
                   aria-label="Move up"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
@@ -343,7 +343,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => moveOrder(idx, 1)}
-                  className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700"
+                  className="p-1 rounded hover:bg-slate-200"
                   aria-label="Move down"
                 >
                   <ArrowDown className="w-3.5 h-3.5" />
@@ -355,8 +355,8 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
 
         {/* Right Detailed Editor */}
         {selected && (
-          <div className="lg:col-span-8 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="lg:col-span-8 p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'personal', ar: 'الهوية والملف', en: 'Identity & Bio' },
@@ -370,10 +370,10 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                     type="button"
                     onClick={() => setSubTab(t.id as typeof subTab)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                      subTab === t.id
-                        ? 'bg-slate-900 dark:bg-blue-600 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                    }`}
+ subTab === t.id
+ ? 'bg-slate-900 text-white'
+ : 'bg-slate-100 text-slate-600 '
+ }`}
                   >
                     {ar ? t.ar : t.en}
                   </button>
@@ -395,7 +395,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                     setTeam((p) => [...p, dup]);
                     setSelectedId(dup.id);
                   }}
-                  className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+                  className="p-2 rounded-lg border border-slate-200 text-xs"
                   title="Duplicate"
                 >
                   <Copy className="w-3.5 h-3.5" />
@@ -407,7 +407,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                     setTeam(remaining);
                     setSelectedId(remaining[0]?.id || '');
                   }}
-                  className="p-2 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 text-xs"
+                  className="p-2 rounded-lg border border-rose-200 text-rose-600 text-xs"
                   title="Delete"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -418,11 +418,11 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
             {subTab === 'personal' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                     <MediaImage src={selected.photoUrl} alt={selected.nameEn} className="w-full h-full object-cover" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       <span>{uploading ? '...' : ar ? 'تغيير الصورة الشخصية' : 'Upload Portrait'}</span>
                       <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
@@ -463,7 +463,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.nameAr}
                       onChange={(e) => updateMember(selected.id, { nameAr: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -472,7 +472,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.nameEn}
                       onChange={(e) => updateMember(selected.id, { nameEn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -481,7 +481,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.slug}
                       onChange={(e) => updateMember(selected.id, { slug: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs font-mono"
                     />
                   </div>
                   <div>
@@ -489,7 +489,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                     <select
                       value={selected.status}
                       onChange={(e) => updateMember(selected.id, { status: e.target.value as TeamMember['status'] })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                     >
                       <option value="published">Published</option>
                       <option value="hidden">Hidden</option>
@@ -503,7 +503,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.country}
                       onChange={(e) => updateMember(selected.id, { country: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -512,7 +512,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.city}
                       onChange={(e) => updateMember(selected.id, { city: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                 </div>
@@ -524,7 +524,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.shortDescAr}
                       onChange={(e) => updateMember(selected.id, { shortDescAr: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -533,7 +533,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.shortDescEn}
                       onChange={(e) => updateMember(selected.id, { shortDescEn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -542,7 +542,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       rows={3}
                       value={selected.professionalBioAr}
                       onChange={(e) => updateMember(selected.id, { professionalBioAr: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -551,7 +551,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       rows={3}
                       value={selected.professionalBioEn}
                       onChange={(e) => updateMember(selected.id, { professionalBioEn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                 </div>
@@ -567,7 +567,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.titleAr}
                       onChange={(e) => updateMember(selected.id, { titleAr: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -576,7 +576,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.titleEn}
                       onChange={(e) => updateMember(selected.id, { titleEn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -585,7 +585,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.specializationAr}
                       onChange={(e) => updateMember(selected.id, { specializationAr: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -594,7 +594,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.specializationEn}
                       onChange={(e) => updateMember(selected.id, { specializationEn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -603,7 +603,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.category}
                       onChange={(e) => updateMember(selected.id, { category: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -612,7 +612,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="text"
                       value={selected.department}
                       onChange={(e) => updateMember(selected.id, { department: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                   <div>
@@ -624,7 +624,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           collaborationType: e.target.value as TeamMember['collaborationType'],
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                     >
                       <option value="founder">Founder</option>
                       <option value="core_team">Core Team</option>
@@ -644,12 +644,12 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           yearsOfExperience: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-xs"
                     />
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="pt-3 border-t border-slate-100 space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-bold">
                       {ar ? 'الخبرات العملية' : 'Work Experience Entries'} ({selected.experiences.length})
@@ -680,7 +680,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة خبرة' : 'Add Experience'}</span>
@@ -688,7 +688,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                   </div>
 
                   {selected.experiences.map((exp, idx) => (
-                    <div key={exp.id} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+                    <div key={exp.id} className="p-3 rounded-lg border border-slate-200 space-y-2 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <input
                           placeholder="Job Title (AR)"
@@ -698,7 +698,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                             next[idx] = { ...exp, jobTitleAr: e.target.value };
                             updateMember(selected.id, { experiences: next });
                           }}
-                          className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                         />
                         <input
                           placeholder="Job Title (EN)"
@@ -708,7 +708,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                             next[idx] = { ...exp, jobTitleEn: e.target.value };
                             updateMember(selected.id, { experiences: next });
                           }}
-                          className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                         />
                         <input
                           placeholder="Organization Name"
@@ -718,7 +718,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                             next[idx] = { ...exp, organizationName: e.target.value };
                             updateMember(selected.id, { experiences: next });
                           }}
-                          className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                         />
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -731,7 +731,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                               next[idx] = { ...exp, startDate: e.target.value };
                               updateMember(selected.id, { experiences: next });
                             }}
-                            className="w-28 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                            className="w-28 px-2 py-1 rounded border border-slate-200 bg-transparent"
                           />
                           <input
                             placeholder="End"
@@ -741,7 +741,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                               next[idx] = { ...exp, endDate: e.target.value };
                               updateMember(selected.id, { experiences: next });
                             }}
-                            className="w-28 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                            className="w-28 px-2 py-1 rounded border border-slate-200 bg-transparent"
                           />
                           <label className="flex items-center gap-1">
                             <input
@@ -802,14 +802,14 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة شهادة أكاديمية' : 'Add Degree'}</span>
                     </button>
                   </div>
                   {selected.education.map((ed, idx) => (
-                    <div key={ed.id} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                    <div key={ed.id} className="p-3 rounded-lg border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                       <input
                         placeholder="Degree (EN)"
                         value={ed.degreeEn}
@@ -818,7 +818,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...ed, degreeEn: e.target.value };
                           updateMember(selected.id, { education: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder="Field (EN)"
@@ -828,7 +828,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...ed, fieldEn: e.target.value };
                           updateMember(selected.id, { education: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder="Institution"
@@ -838,7 +838,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...ed, institution: e.target.value };
                           updateMember(selected.id, { education: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <button
                         type="button"
@@ -855,7 +855,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-2.5 pt-3 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-bold">{ar ? 'الشهادات المهنية' : 'Certifications'}</h3>
                     <button
@@ -873,14 +873,14 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة شهادة مهنية' : 'Add Certificate'}</span>
                     </button>
                   </div>
                   {selected.certifications.map((cert, idx) => (
-                    <div key={cert.id} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                    <div key={cert.id} className="p-3 rounded-lg border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                       <input
                         placeholder="Certificate Name"
                         value={cert.name}
@@ -889,7 +889,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...cert, name: e.target.value };
                           updateMember(selected.id, { certifications: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder="Issuing Body"
@@ -899,7 +899,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...cert, issuingOrganization: e.target.value };
                           updateMember(selected.id, { certifications: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder="Issue Date"
@@ -909,7 +909,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...cert, issueDate: e.target.value };
                           updateMember(selected.id, { certifications: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <button
                         type="button"
@@ -926,7 +926,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-2.5 pt-3 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-bold">{ar ? 'المهارات' : 'Skills'} ({selected.skills.length})</h3>
                     <button
@@ -946,7 +946,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة مهارة' : 'Add Skill'}</span>
@@ -962,7 +962,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...sk, nameAr: e.target.value };
                           updateMember(selected.id, { skills: next });
                         }}
-                        className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder="Skill (EN)"
@@ -972,7 +972,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...sk, nameEn: e.target.value };
                           updateMember(selected.id, { skills: next });
                         }}
-                        className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                       <select
                         value={sk.level}
@@ -981,7 +981,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...sk, level: e.target.value as typeof sk.level };
                           updateMember(selected.id, { skills: next });
                         }}
-                        className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                        className="px-2 py-1.5 rounded border border-slate-200 bg-white"
                       >
                         <option value="foundational">Foundational</option>
                         <option value="intermediate">Intermediate</option>
@@ -1008,7 +1008,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
             {subTab === 'social_docs' && (
               <div className="space-y-5">
                 {/* Strict Contact Privacy Controls */}
-                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl border border-slate-200 space-y-3">
                   <h3 className="text-xs font-bold">
                     {ar ? 'بيانات التواصل وضوابط الخصوصية الصارمة' : 'Contact Info & Strict Public Visibility'}
                   </h3>
@@ -1019,7 +1019,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       onChange={(e) =>
                         updateMember(selected.id, { contact: { ...selected.contact, workEmail: e.target.value } })
                       }
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                     />
                     <input
                       placeholder="Work Phone / WhatsApp"
@@ -1027,7 +1027,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       onChange={(e) =>
                         updateMember(selected.id, { contact: { ...selected.contact, workPhone: e.target.value } })
                       }
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                     />
                   </div>
                   <div className="flex flex-wrap gap-4 text-xs pt-1">
@@ -1099,7 +1099,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           ],
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة منصة' : 'Add Platform'}</span>
@@ -1108,13 +1108,13 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                   {selected.socialLinks.map((sl, idx) => (
                     <div
                       key={sl.id}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs p-2.5 rounded-lg border border-slate-200 dark:border-slate-800"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs p-2.5 rounded-lg border border-slate-200"
                     >
                       <div className="sm:col-span-3 flex items-center gap-2">
                         <SocialPlatformIcon
                           platform={sl.platform}
                           platforms={socialPlatforms}
-                          className="w-4 h-4 shrink-0 text-[#0F4C81] dark:text-cyan-400"
+                          className="w-4 h-4 shrink-0 text-[#0F4C81]"
                         />
                         <select
                           value={sl.platform.toLowerCase()}
@@ -1129,7 +1129,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                             };
                             updateMember(selected.id, { socialLinks: next });
                           }}
-                          className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-full px-2 py-1.5 rounded border border-slate-200 bg-white"
                         >
                           {platformOptions.map((opt) => (
                             <option key={opt.id} value={opt.id.toLowerCase()}>
@@ -1147,7 +1147,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                           next[idx] = { ...sl, url: e.target.value };
                           updateMember(selected.id, { socialLinks: next });
                         }}
-                        className="sm:col-span-5 px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                        className="sm:col-span-5 px-2.5 py-1.5 rounded border border-slate-200 bg-transparent font-mono"
                       />
                       <label className="sm:col-span-2 flex items-center gap-1">
                         <input
@@ -1165,14 +1165,14 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => moveSocialOrder(selected.id, idx, -1)}
-                          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="p-1 rounded hover:bg-slate-100"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => moveSocialOrder(selected.id, idx, 1)}
-                          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="p-1 rounded hover:bg-slate-100"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -1193,17 +1193,17 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                 </div>
 
                 {/* Documents */}
-                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-2.5 pt-3 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-bold">{ar ? 'وثائق العضو (CV / شهادات)' : 'Member Documents'}</h3>
-                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       <span>{ar ? 'رفع وثيقة' : 'Upload Doc'}</span>
                       <input type="file" onChange={handleDocumentUpload} className="hidden" />
                     </label>
                   </div>
                   {selected.documents.map((doc, idx) => (
-                    <div key={doc.id} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div key={doc.id} className="p-3 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
                         <div className="font-semibold truncate">{doc.title}</div>
                         <div className="text-slate-500">{formatBytes(doc.fileSizeBytes)}</div>
@@ -1216,7 +1216,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                             next[idx] = { ...doc, visibility: e.target.value as typeof doc.visibility };
                             updateMember(selected.id, { documents: next });
                           }}
-                          className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="px-2 py-1 rounded border border-slate-200 bg-white"
                         >
                           <option value="admin_only">Admin Only</option>
                           <option value="private">Private</option>
@@ -1225,7 +1225,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => downloadProtectedFile(doc.fileUrl, token, doc.fileName)}
-                          className="p-1.5 rounded border border-slate-200 dark:border-slate-700"
+                          className="p-1.5 rounded border border-slate-200"
                         >
                           <Download className="w-3.5 h-3.5" />
                         </button>
@@ -1288,7 +1288,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                         };
                         setTeamWorks((prev) => [newWork, ...prev]);
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 font-semibold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{ar ? 'إضافة عمل / منشور' : 'Add Work / Post'}</span>
@@ -1297,7 +1297,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                       type="button"
                       disabled={savingWorks}
                       onClick={() => persistTeamWorks()}
-                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#0A0F1A] text-white font-semibold"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>{savingWorks ? '...' : ar ? 'حفظ الأعمال' : 'Save Works'}</span>
@@ -1306,7 +1306,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                 </div>
 
                 {memberWorks.length === 0 ? (
-                  <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-slate-500">
+                  <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 text-slate-500">
                     {ar
                       ? 'لا توجد أعمال أو منشورات مضافة لهذا العضو بعد.'
                       : 'No works or posts added for this member yet.'}
@@ -1316,7 +1316,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                     {memberWorks.map((work) => (
                       <div
                         key={work.id}
-                        className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/40 space-y-3"
+                        className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"
                       >
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           <select
@@ -1328,7 +1328,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 )
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                           >
                             <option value="achievement">{ar ? 'إنجاز' : 'Achievement'}</option>
                             <option value="post">{ar ? 'منشور / مقال' : 'Post / Article'}</option>
@@ -1342,7 +1342,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, date: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                           />
                           <div className="flex items-center justify-between gap-2">
                             <label className="flex items-center gap-1.5">
@@ -1376,7 +1376,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, titleAr: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                           />
                           <input
                             placeholder={ar ? 'العنوان (إنجليزي)' : 'Title (EN)'}
@@ -1386,7 +1386,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, titleEn: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                           />
                           <input
                             placeholder={ar ? 'الدور في العمل (عربي)' : 'Role (AR)'}
@@ -1396,7 +1396,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, roleAr: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                           />
                           <select
                             value={work.linkedProjectId || ''}
@@ -1407,7 +1407,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 )
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                           >
                             <option value="">{ar ? '— ربط بمشروع من المعرض (اختياري) —' : '— Link Portfolio Project —'}</option>
                             {portfolioProjects.map((prj) => (
@@ -1428,7 +1428,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, descriptionAr: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                           />
                           <textarea
                             rows={2}
@@ -1439,12 +1439,12 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                                 prev.map((w) => (w.id === work.id ? { ...w, descriptionEn: e.target.value } : w))
                               )
                             }
-                            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                            className="px-2.5 py-1.5 rounded border border-slate-200 bg-white"
                           />
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer font-semibold">
+                          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-slate-200 cursor-pointer font-semibold">
                             <ImageIcon className="w-3.5 h-3.5" />
                             <span>{ar ? 'رفع صورة' : 'Add Image'}</span>
                             <input
@@ -1454,7 +1454,7 @@ export const TeamAdminPanel: React.FC<TeamAdminPanelProps> = ({
                               className="hidden"
                             />
                           </label>
-                          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer font-semibold">
+                          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-slate-200 cursor-pointer font-semibold">
                             <FileText className="w-3.5 h-3.5" />
                             <span>{ar ? 'إرفاق PDF' : 'Add PDF'}</span>
                             <input

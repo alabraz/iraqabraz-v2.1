@@ -493,10 +493,10 @@ export const AbrazReachThreeScene: React.FC = () => {
                         setPlaying(false);
                       }}
                       className={`p-3 rounded-2xl border text-start transition-colors ${
-                        isActive
-                          ? 'bg-white/10 border-blue-400/50'
-                          : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'
-                      }`}
+ isActive
+ ? 'bg-white/10 border-blue-400/50'
+ : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'
+ }`}
                     >
                       <div className="flex items-center gap-1.5 text-[11px] text-slate-300">
                         <span

@@ -24,6 +24,8 @@ const ALLOWED_EXTENSIONS = new Set([
   'mp3', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'webm',
   // Video
   'mp4', 'mov',
+  // Design Source
+  'ai', 'eps',
   // Archives
   'zip', 'rar', '7z',
 ]);
@@ -63,6 +65,9 @@ const ALLOWED_MIME_PREFIXES = [
   'application/x-zip-compressed',
   'application/x-rar-compressed',
   'application/vnd.rar',
+  'application/postscript',
+  'application/illustrator',
+  'application/x-illustrator',
   'application/x-7z-compressed',
   'application/octet-stream', // verified alongside magic bytes & safe extension allowlist
 ];
@@ -75,7 +80,7 @@ const BLOCKED_EXTENSIONS = new Set([
 export function getMaxBytesForExtension(ext: string): number {
   if (VIDEO_EXTENSIONS.has(ext)) return 25 * 1024 * 1024;
   if (AUDIO_EXTENSIONS.has(ext)) return 20 * 1024 * 1024;
-  if (ext === 'zip' || ext === 'rar' || ext === '7z') return 20 * 1024 * 1024;
+  if (ext === 'zip' || ext === 'rar' || ext === '7z' || ext === 'ai' || ext === 'eps') return 25 * 1024 * 1024;
   return 15 * 1024 * 1024;
 }
 
@@ -280,6 +285,10 @@ function validateMagicBytes(ext: string, buffer: Buffer): boolean {
   }
   if (ext === '7z') {
     return buffer.length >= 2 && buffer[0] === 0x37 && buffer[1] === 0x7a;
+  }
+  if (ext === 'ai' || ext === 'eps') {
+    const head = buffer.subarray(0, 12).toString('ascii');
+    return head.startsWith('%PDF') || head.startsWith('%!PS') || buffer[0] === 0xc5;
   }
   return true;
 }

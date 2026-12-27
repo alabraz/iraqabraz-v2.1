@@ -134,10 +134,10 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {ar ? 'إعدادات الدفع اليدوي عبر QR (زين كاش وسوبر كي)' : 'Manual QR Payments (ZainCash & SuperQi)'}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             {ar
               ? 'ارفع أو حدّث رموز QR ومعلومات المحفظة لكل طريقة دفع، وراجع إيصالات التحويل المرسلة من العملاء.'
               : 'Upload or replace QR images and wallet details, and manually confirm uploaded transfer receipts.'}
@@ -147,7 +147,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
           type="button"
           disabled={saving}
           onClick={handleSaveMethods}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold disabled:opacity-60"
         >
           <Save className="w-3.5 h-3.5" />
           <span>{saving ? '...' : ar ? 'حفظ إعدادات الدفع' : 'Save Payment Settings'}</span>
@@ -158,10 +158,10 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
         {methods.map((pm) => (
           <div
             key={pm.code}
-            className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4 text-xs"
+            className="p-5 rounded-xl border border-slate-200 bg-white space-y-4 text-xs"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2 font-bold text-sm text-slate-950 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2 font-bold text-sm text-slate-950">
                 <QrCode className="w-4 h-4 text-[#0F4C81]" />
                 <span>{ar ? pm.titleAr : pm.titleEn}</span>
               </div>
@@ -177,7 +177,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
 
             {/* QR Image Preview & Upload */}
             <div className="flex flex-wrap items-center gap-4">
-              <div className="w-28 h-28 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-28 h-28 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
                 {pm.qrImageUrl ? (
                   <img src={pm.qrImageUrl} alt={pm.titleEn} className="w-full h-full object-contain p-1" />
                 ) : (
@@ -187,7 +187,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                 )}
               </div>
               <div className="space-y-2 flex-1 min-w-[180px]">
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 font-semibold cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
                   <span>
                     {uploadingCode === pm.code
@@ -228,7 +228,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                 <input
                   value={pm.titleAr}
                   onChange={(e) => updateMethod(pm.code, { titleAr: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -236,7 +236,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                 <input
                   value={pm.titleEn}
                   onChange={(e) => updateMethod(pm.code, { titleEn: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -244,7 +244,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                 <input
                   value={pm.accountHolderName}
                   onChange={(e) => updateMethod(pm.code, { accountHolderName: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -254,7 +254,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                   value={pm.walletNumber}
                   onChange={(e) => updateMethod(pm.code, { walletNumber: e.target.value })}
                   placeholder="07xxxxxxxxx"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent font-mono"
                 />
               </div>
             </div>
@@ -266,7 +266,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                   rows={2}
                   value={pm.instructionsAr}
                   onChange={(e) => updateMethod(pm.code, { instructionsAr: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -275,7 +275,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                   rows={2}
                   value={pm.instructionsEn}
                   onChange={(e) => updateMethod(pm.code, { instructionsEn: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -284,9 +284,9 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
       </div>
 
       {/* Pending / Uploaded Payment Receipts Queue */}
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4 text-xs">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4 text-xs">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+          <h3 className="font-bold text-sm text-slate-950">
             {ar ? `إيصالات التحويل المرفوعة (${pendingReceipts.length})` : `Uploaded Payment Receipts (${pendingReceipts.length})`}
           </h3>
         </div>
@@ -299,13 +299,13 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
             {pendingReceipts.map((r) => (
               <div
                 key={r.id}
-                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3"
+                className="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3"
               >
                 <div className="space-y-0.5 min-w-0">
-                  <div className="font-mono text-[11px] text-[#0F4C81] dark:text-blue-400">
+                  <div className="font-mono text-[11px] text-[#0F4C81]">
                     {r.requestNumber} · {r.paymentMethod || '—'} · {r.paymentAmount ?? '—'} {r.paymentCurrency || ''}
                   </div>
-                  <div className="font-bold text-slate-950 dark:text-white">
+                  <div className="font-bold text-slate-950">
                     {r.requesterName} — {r.title}
                   </div>
                   <div className="text-slate-500">
@@ -324,7 +324,7 @@ export const PaymentSettingsAdminPanel: React.FC<PaymentSettingsAdminPanelProps>
                           r.paymentReceiptFileName || `${r.requestNumber}-receipt`
                         )
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 font-semibold"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{ar ? 'تنزيل الإيصال' : 'Receipt'}</span>

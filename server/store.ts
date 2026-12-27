@@ -49,7 +49,30 @@ import type {
   DocumentTemplateRecord,
   DocumentRevisionRecord,
   DocumentSettings,
+  PortfolioClientRecord,
+  BrandIdentityRecord,
+  PortfolioAssetRecord,
+  StrategicServiceCategory,
+  MethodologyStage,
+  ContentCategoryRecord,
+  ArticleRecord,
+  DigitalProductRecord,
+  DataAuditLogRecord,
 } from '../src/types/platform.ts';
+import { computePortfolioStats } from '../src/utils/portfolioMath.ts';
+import type { CorporateExperienceConfig } from '../src/types/corporateExperience.ts';
+import {
+  createDefaultCorporateExperience,
+  normalizeCorporateExperience,
+} from '../src/utils/corporateExperience.ts';
+import {
+  createDefaultArticles,
+  createDefaultContentCategories,
+  createDefaultDigitalProducts,
+  createDefaultMethodologyStages,
+  createDefaultServiceCategories,
+  enrichServiceRecord,
+} from './architectureDefaults.ts';
 import type { StoredAdminRecord, StoredTeamAccount, StoredClientAccount } from './auth.ts';
 import {
   SEED_COMPANY,
@@ -84,6 +107,16 @@ export interface PlatformDatabase {
   services: ServiceItem[];
   systems: SystemProduct[];
   portfolio: PortfolioProject[];
+  portfolioClients: PortfolioClientRecord[];
+  brandIdentities: BrandIdentityRecord[];
+  portfolioAssets: PortfolioAssetRecord[];
+  serviceCategories: StrategicServiceCategory[];
+  methodologyStages: MethodologyStage[];
+  contentCategories: ContentCategoryRecord[];
+  articles: ArticleRecord[];
+  digitalProducts: DigitalProductRecord[];
+  dataAuditLogs: DataAuditLogRecord[];
+  corporateExperience?: CorporateExperienceConfig;
   pricingPackages: PricingPackage[];
   pricingSettings: PricingSettings;
   team: TeamMember[];
@@ -569,6 +602,135 @@ export function createDefaultCookieBannerConfig(): CookieBannerConfig {
   };
 }
 
+function createDefaultPortfolioClients(): PortfolioClientRecord[] {
+  const now = new Date().toISOString();
+  return [
+    {
+      id: 'cli-abraz-official',
+      nameAr: 'الأبرز للحلول المؤسسية | ABRAZ',
+      nameEn: 'ABRAZ Enterprise Solutions',
+      slug: 'abraz-enterprise-solutions',
+      logoUrl: '/assets/brand/abraz-mark-light-v2.png',
+      businessActivityAr: 'الاستشارات والحلول الرقمية والمؤسسية',
+      businessActivityEn: 'Enterprise Consulting & Digital Solutions',
+      industry: 'Consulting & Technology',
+      descriptionAr:
+        'المنصة الرسمية لشركة الأبرز لتقديم خدمات التحول الرقمي وبناء الأنظمة الإدارية والمالية والهويات البصرية.',
+      descriptionEn:
+        'The official corporate platform of ABRAZ delivering digital transformation, ERP/financial architecture, and brand systems.',
+      websiteUrl: 'https://iraqabraz.com/',
+      relationshipType: 'strategic_partner',
+      relationshipStatus: 'active',
+      cooperationStartDate: '2025-01-01',
+      servicesDelivered: [
+        'Websites & Digital Platforms',
+        'Branding & Visual Identity',
+        'Financial & Administrative Systems',
+        'Digital Transformation',
+      ],
+      displayOrder: 1,
+      isPublic: true,
+      isArchived: false,
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+}
+
+function createDefaultBrandIdentities(): BrandIdentityRecord[] {
+  const now = new Date().toISOString();
+  return [
+    {
+      id: 'brand-abraz-official',
+      clientId: 'cli-abraz-official',
+      projectId: 'prj-abraz-platform',
+      brandNameAr: 'الأبرز | ABRAZ',
+      brandNameEn: 'ABRAZ Official Brand System',
+      slug: 'abraz-official-brand-identity',
+      primaryLogoUrl: '/assets/brand/abraz-mark-light-v2.png',
+      logoVariations: [
+        {
+          id: 'var-abraz-light',
+          labelAr: 'الشعار الرسمي للخلفيات الفاتحة',
+          labelEn: 'Primary Mark — Light Surface',
+          url: '/assets/brand/abraz-mark-light-v2.png',
+          tone: 'light',
+          format: 'PNG',
+        },
+        {
+          id: 'var-abraz-dark',
+          labelAr: 'الشعار الرسمي للخلفيات الداكنة',
+          labelEn: 'Inverted Mark — Navy Surface',
+          url: '/assets/brand/abraz-mark-dark-v2.png',
+          tone: 'dark',
+          format: 'PNG',
+        },
+      ],
+      colorPalette: [
+        { id: 'c-navy', name: 'ABRAZ Navy', hex: '#0F294A', role: 'primary', usage: 'العناوين والهيدر والأزرار الأساسية' },
+        { id: 'c-cobalt', name: 'Corporate Blue', hex: '#0F4C81', role: 'primary', usage: 'الروابط والتفاصيل المعمارية' },
+        { id: 'c-blue', name: 'Accent Blue', hex: '#2563EB', role: 'accent', usage: 'مؤشرات التركيز والتفاعل' },
+        { id: 'c-surface', name: 'Off-White Canvas', hex: '#FAFBFD', role: 'neutral', usage: 'خلفية المنصة الرئيسية' },
+        { id: 'c-red', name: 'Selection Signal', hex: '#DC2626', role: 'secondary', usage: 'مؤشر الاختيار والتنبيهات الحرجة فقط' },
+      ],
+      typography: [
+        { id: 't-ar', family: 'IBM Plex Sans Arabic', weights: '400 · 500 · 600 · 700', role: 'Arabic UI & Headings', sampleText: 'نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو' },
+        { id: 't-en', family: 'Plus Jakarta Sans / Inter', weights: '400 · 500 · 600 · 700', role: 'English Display & Body', sampleText: 'Empowering Projects, Enabling Growth' },
+      ],
+      usagePatternsAr:
+        'يُستخدم الشعار بنسبه الأصلية دون تمديد أو تغيير ألوان مع مساحة أمان محيطة تعادل ربع عرض الرمز.',
+      usagePatternsEn:
+        'Always display the logo at original proportions with clear space equal to at least 25% of the mark width.',
+      guidelinesPdfUrl: undefined,
+      mockupUrls: ['/assets/hero-abraz.jpg', '/assets/portfolio-platform.jpg'],
+      designDate: '2026-12-01',
+      descriptionAr: 'دليل الهوية البصرية الرسمي لمنصة الأبرز، يضم الشعارات المعتمدة، نظام الألوان، الخطوط، ونماذج الاستخدام.',
+      descriptionEn: 'Official visual identity showcase for ABRAZ covering approved logo marks, color palette, typography, and usage guidance.',
+      displayOrder: 1,
+      isPublic: true,
+      isArchived: false,
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+}
+
+function createDefaultPortfolioAssets(): PortfolioAssetRecord[] {
+  const now = new Date().toISOString();
+  return [
+    {
+      id: 'ast-abraz-logo-light',
+      clientId: 'cli-abraz-official',
+      projectId: 'prj-abraz-platform',
+      brandIdentityId: 'brand-abraz-official',
+      fileName: 'abraz-mark-light-v2.png',
+      fileUrl: '/assets/brand/abraz-mark-light-v2.png',
+      fileType: 'png',
+      mimeType: 'image/png',
+      fileSizeBytes: 19488,
+      fileCategory: 'logo',
+      visibility: 'public',
+      displayOrder: 1,
+      createdAt: now,
+    },
+    {
+      id: 'ast-abraz-logo-dark',
+      clientId: 'cli-abraz-official',
+      projectId: 'prj-abraz-platform',
+      brandIdentityId: 'brand-abraz-official',
+      fileName: 'abraz-mark-dark-v2.png',
+      fileUrl: '/assets/brand/abraz-mark-dark-v2.png',
+      fileType: 'png',
+      mimeType: 'image/png',
+      fileSizeBytes: 18842,
+      fileCategory: 'logo',
+      visibility: 'public',
+      displayOrder: 2,
+      createdAt: now,
+    },
+  ];
+}
+
 function createInitialDatabase(): PlatformDatabase {
   return {
     company: SEED_COMPANY,
@@ -576,6 +738,16 @@ function createInitialDatabase(): PlatformDatabase {
     services: SEED_SERVICES,
     systems: SEED_SYSTEMS,
     portfolio: SEED_PORTFOLIO,
+    portfolioClients: createDefaultPortfolioClients(),
+    brandIdentities: createDefaultBrandIdentities(),
+    portfolioAssets: createDefaultPortfolioAssets(),
+    serviceCategories: createDefaultServiceCategories(),
+    methodologyStages: createDefaultMethodologyStages(),
+    contentCategories: createDefaultContentCategories(),
+    articles: createDefaultArticles(),
+    digitalProducts: createDefaultDigitalProducts(),
+    dataAuditLogs: [],
+    corporateExperience: createDefaultCorporateExperience(),
     pricingPackages: SEED_PRICING_PACKAGES,
     pricingSettings: SEED_PRICING_SETTINGS,
     team: SEED_TEAM,
@@ -638,6 +810,105 @@ function migrateDatabase(db: PlatformDatabase): boolean {
   if (!Array.isArray(db.teamWorks)) {
     db.teamWorks = [];
     dirty = true;
+  }
+  if (!Array.isArray(db.portfolioClients)) {
+    db.portfolioClients = createDefaultPortfolioClients();
+    dirty = true;
+  }
+  if (!Array.isArray(db.brandIdentities)) {
+    db.brandIdentities = createDefaultBrandIdentities();
+    dirty = true;
+  }
+  if (!Array.isArray(db.portfolioAssets)) {
+    db.portfolioAssets = createDefaultPortfolioAssets();
+    dirty = true;
+  }
+  if (!Array.isArray(db.serviceCategories) || db.serviceCategories.length === 0) {
+    db.serviceCategories = createDefaultServiceCategories();
+    dirty = true;
+  }
+  if (!Array.isArray(db.methodologyStages) || db.methodologyStages.length === 0) {
+    db.methodologyStages = createDefaultMethodologyStages();
+    dirty = true;
+  }
+  if (!Array.isArray(db.contentCategories) || db.contentCategories.length === 0) {
+    db.contentCategories = createDefaultContentCategories();
+    dirty = true;
+  }
+  if (!Array.isArray(db.articles)) {
+    db.articles = createDefaultArticles();
+    dirty = true;
+  }
+  if (!Array.isArray(db.digitalProducts)) {
+    db.digitalProducts = createDefaultDigitalProducts();
+    dirty = true;
+  }
+  if (!Array.isArray(db.dataAuditLogs)) {
+    db.dataAuditLogs = [];
+    dirty = true;
+  }
+  if (!db.corporateExperience) {
+    db.corporateExperience = createDefaultCorporateExperience();
+    dirty = true;
+  }
+  // Non-destructively enrich existing service records & repair legacy broken 'srv-dev' link
+  const allSrvIds = new Set((db.services || []).map((s) => s.id));
+  db.services = (db.services || []).map((s) => {
+    const hasLegacyBrokenRef = (s.relatedServiceIds || []).includes('srv-dev');
+    const needsEnrich = !s.strategicCategoryId || !s.publicationStatus || hasLegacyBrokenRef;
+    if (needsEnrich) {
+      dirty = true;
+      return enrichServiceRecord(s, allSrvIds);
+    }
+    return s;
+  });
+  // Ensure flagship ABRAZ project links cleanly to official ABRAZ partner & brand identity
+  for (const p of db.portfolio || []) {
+    if (p.id === 'prj-abraz-platform') {
+      if (!p.partnerClientId) {
+        p.partnerClientId = 'cli-abraz-official';
+        dirty = true;
+      }
+      if (!p.brandIdentityId) {
+        p.brandIdentityId = 'brand-abraz-official';
+        dirty = true;
+      }
+      if (!p.liveUrl && p.externalUrl) {
+        p.liveUrl = 'https://iraqabraz.com/';
+        dirty = true;
+      }
+      if (!p.businessActivityAr) {
+        p.businessActivityAr = 'الاستشارات والحلول الرقمية والمؤسسية';
+        p.businessActivityEn = 'Enterprise Consulting & Digital Solutions';
+        dirty = true;
+      }
+      if (!Array.isArray(p.workStages) || p.workStages.length === 0) {
+        p.workStages = [
+          {
+            id: 'ws-1',
+            titleAr: 'التحليل والهيكلة',
+            titleEn: 'Discovery & Architecture',
+            descAr: 'تحديد متطلبات المنصة ونموذج البيانات وهوية الاستخدام ثنائية اللغة.',
+            descEn: 'Mapped platform requirements, data schema, and bilingual UX architecture.',
+          },
+          {
+            id: 'ws-2',
+            titleAr: 'التصميم وتجربة المستخدم',
+            titleEn: 'UI/UX & Brand System',
+            descAr: 'بناء نظام تصميم فاتح متسق مع الهوية الرسمية للأبرز وحركات مدروسة.',
+            descEn: 'Built a cohesive light-mode design system aligned with ABRAZ brand identity.',
+          },
+          {
+            id: 'ws-3',
+            titleAr: 'التطوير والأمان والنشر',
+            titleEn: 'Engineering, Security & Launch',
+            descAr: 'تنفيذ الواجهة والخادم وسياسات RLS وربط بوابة الإدارة والمكتبة.',
+            descEn: 'Implemented frontend, Express API, Supabase RLS, CMS, and digital library.',
+          },
+        ];
+        dirty = true;
+      }
+    }
   }
   if (!Array.isArray(db.consentRecords)) {
     db.consentRecords = [];
@@ -1579,13 +1850,31 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     .sort((a, b) => a.order - b.order);
 
   const visiblePortfolio = db.portfolio
-    .filter((p) => p.isVisible)
+    .filter((p) => p.isVisible && !p.isArchived)
     .sort((a, b) => a.order - b.order)
     .map((p) => ({
       ...p,
       clientName: p.clientPermitted && p.showClientName !== false ? p.clientName : undefined,
       clientLogoUrl: p.clientPermitted && p.showClientLogo !== false ? p.clientLogoUrl : undefined,
     }));
+
+  const publicPortfolioClients = (db.portfolioClients || [])
+    .filter((c) => c.isPublic && !c.isArchived)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const publicBrandIdentities = (db.brandIdentities || [])
+    .filter((b) => b.isPublic && !b.isArchived)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const publicPortfolioAssets = (db.portfolioAssets || [])
+    .filter((a) => a.visibility === 'public')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const portfolioStats = computePortfolioStats(
+    visiblePortfolio,
+    publicPortfolioClients,
+    publicBrandIdentities
+  );
 
   const visibleTeamWorks = (db.teamWorks || [])
     .filter((w) => w.isVisible)
@@ -1608,6 +1897,27 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     .filter((pm) => pm.isEnabled)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
+  const publicServiceCategories = (db.serviceCategories || [])
+    .filter((c) => c.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const publicMethodologyStages = (db.methodologyStages || [])
+    .filter((m) => m.status === 'published')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const publicContentCategories = (db.contentCategories || [])
+    .filter((c) => c.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const nowIso = new Date().toISOString();
+  const publicArticles = (db.articles || [])
+    .filter((a) => a.status === 'published' && (!a.scheduledPublishAt || a.scheduledPublishAt <= nowIso))
+    .sort((a, b) => (b.publishedAt || b.createdAt).localeCompare(a.publishedAt || a.createdAt));
+
+  const publicDigitalProducts = (db.digitalProducts || [])
+    .filter((dp) => dp.status === 'published')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
   return {
     company: {
       ...db.company,
@@ -1617,6 +1927,9 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     services: visibleServices,
     systems: visibleSystems,
     portfolio: visiblePortfolio,
+    portfolioClients: publicPortfolioClients,
+    brandIdentities: publicBrandIdentities,
+    portfolioAssets: publicPortfolioAssets,
     pricingPackages: visiblePackages,
     pricingSettings: db.pricingSettings,
     team: publishedTeam,
@@ -1630,12 +1943,25 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     dynamicForms: db.dynamicForms || createDefaultDynamicForms(),
     cookieBannerConfig: db.cookieBannerConfig || createDefaultCookieBannerConfig(),
     brandSettings: db.brandSettings || createDefaultBrandSettings(),
+    serviceCategories: publicServiceCategories,
+    methodologyStages: publicMethodologyStages,
+    contentCategories: publicContentCategories,
+    articles: publicArticles,
+    digitalProducts: publicDigitalProducts,
+    corporateExperience: normalizeCorporateExperience(db.corporateExperience),
     stats: {
-      publishedProjectsCount: visiblePortfolio.length,
+      publishedProjectsCount: portfolioStats.publishedProjectsCount,
       publishedLibraryCount: publicLibrary.length,
       publishedTeamCount: publishedTeam.length,
       activeServicesCount: visibleServices.length,
       publishedCoursesCount: visibleCourses.length,
+      activeClientsCount: portfolioStats.activeClientsCount,
+      sectorsServedCount: portfolioStats.sectorsServedCount,
+      systemsAndWebsitesCount: portfolioStats.systemsAndWebsitesCount,
+      brandIdentitiesCount: portfolioStats.brandIdentitiesCount,
+      publishedMethodologyCount: publicMethodologyStages.length,
+      publishedArticlesCount: publicArticles.length,
+      publishedProductsCount: publicDigitalProducts.length,
     },
   };
 }

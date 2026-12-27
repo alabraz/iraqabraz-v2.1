@@ -62,22 +62,22 @@ const CONSENT_STATUS_BADGE: Record<ConsentStatus, { ar: string; en: string; cls:
   accepted_all: {
     ar: 'مقبول بالكامل',
     en: 'Accepted All',
-    cls: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300',
+    cls: 'bg-emerald-50 text-emerald-700 ',
   },
   rejected_non_essential: {
     ar: 'الضرورية فقط',
     en: 'Essential Only',
-    cls: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300',
+    cls: 'bg-amber-50 text-amber-700 ',
   },
   customized: {
     ar: 'تخصيص مخصص',
     en: 'Customized',
-    cls: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300',
+    cls: 'bg-blue-50 text-blue-700 ',
   },
   withdrawn: {
     ar: 'تم السحب',
     en: 'Withdrawn',
-    cls: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300',
+    cls: 'bg-rose-50 text-rose-700 ',
   },
 };
 
@@ -342,10 +342,10 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {ar ? 'بيانات الزوار والعملاء' : 'Visitors & Customers Data'}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             {ar
               ? 'إحصائيات الزوار الحقيقية، سجل العملاء الموحد عبر النماذج، سجل موافقات الكوكيز، واشتراكات الإشعارات المستقلة.'
               : 'Live visitor analytics, form-linked CRM customers, cookie consent ledger, and push notification subscriptions.'}
@@ -359,7 +359,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                 showToast(e instanceof Error ? e.message : 'Export failed.', 'error')
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 text-xs font-semibold"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>{ar ? 'تحميل إكسل' : 'Excel'}</span>
@@ -367,7 +367,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
           <button
             type="button"
             onClick={() => exportFilteredClientsToCsv(filteredClients, lang)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>CSV</span>
@@ -382,7 +382,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   filterLabel: segmentFilter,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{ar ? 'طباعة' : 'Print'}</span>
@@ -402,16 +402,16 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
               type="button"
               onClick={() => setSubTab(tItem.id)}
               className={`flex items-center justify-between gap-2 p-3 rounded-xl border font-semibold transition-colors ${
-                active
-                  ? 'bg-[#0A0F1A] dark:bg-blue-600 text-white border-transparent'
-                  : 'bg-white dark:bg-[#111726] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900'
-              }`}
+ active
+ ? 'bg-[#0A0F1A] text-white border-transparent'
+ : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 '
+ }`}
             >
               <span className="inline-flex items-center gap-2 truncate">
                 <Icon className="w-4 h-4 shrink-0" />
                 <span className="truncate">{ar ? tItem.ar : tItem.en}</span>
               </span>
-              <span className="font-mono tabular-nums px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 text-[11px]">
+              <span className="font-mono tabular-nums px-1.5 py-0.5 rounded bg-black/10 text-[11px]">
                 {tItem.count}
               </span>
             </button>
@@ -425,21 +425,21 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
       {subTab === 'visitors' && (
         <div className="space-y-5 text-xs">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white">
               <div className="text-slate-500">{ar ? 'إجمالي الزوار المسجلين' : 'Registered Visitors'}</div>
               <div className="text-2xl font-bold mt-1 tabular-nums">{visitorStats.totalVisitors}</div>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white">
               <div className="text-slate-500">{ar ? 'الزوار الجدد (زيارة واحدة)' : 'New Visitors'}</div>
               <div className="text-2xl font-bold mt-1 tabular-nums text-emerald-600">{visitorStats.newVisitors}</div>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white">
               <div className="text-slate-500">{ar ? 'الزوار العائدون' : 'Returning Visitors'}</div>
-              <div className="text-2xl font-bold mt-1 tabular-nums text-[#0F4C81] dark:text-blue-400">
+              <div className="text-2xl font-bold mt-1 tabular-nums text-[#0F4C81]">
                 {visitorStats.returningVisitors}
               </div>
             </div>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white">
               <div className="text-slate-500">{ar ? 'إجمالي الزيارات (بموافقة)' : 'Consented Visits'}</div>
               <div className="text-2xl font-bold mt-1 tabular-nums">{visitorStats.totalVisits}</div>
             </div>
@@ -447,8 +447,8 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Device Breakdown */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2">
-              <div className="font-bold text-sm text-slate-950 dark:text-white">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+              <div className="font-bold text-sm text-slate-950">
                 {ar ? 'توزيع الأجهزة' : 'Device Breakdown'}
               </div>
               {Object.keys(visitorStats.deviceCounts).length === 0 ? (
@@ -456,7 +456,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
               ) : (
                 <div className="space-y-1.5">
                   {Object.entries(visitorStats.deviceCounts).map(([dev, cnt]) => (
-                    <div key={dev} className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                    <div key={dev} className="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
                       <span className="capitalize font-medium">{dev}</span>
                       <span className="font-mono font-bold tabular-nums">{cnt}</span>
                     </div>
@@ -466,8 +466,8 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             </div>
 
             {/* Traffic Sources */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2">
-              <div className="font-bold text-sm text-slate-950 dark:text-white">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+              <div className="font-bold text-sm text-slate-950">
                 {ar ? 'مصادر الوصول' : 'Traffic Sources'}
               </div>
               {Object.keys(visitorStats.sourceCounts).length === 0 ? (
@@ -475,7 +475,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
               ) : (
                 <div className="space-y-1.5">
                   {Object.entries(visitorStats.sourceCounts).map(([src, cnt]) => (
-                    <div key={src} className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                    <div key={src} className="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
                       <span className="truncate font-mono">{src}</span>
                       <span className="font-mono font-bold tabular-nums">{cnt}</span>
                     </div>
@@ -485,8 +485,8 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             </div>
 
             {/* Visits by Day */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2">
-              <div className="font-bold text-sm text-slate-950 dark:text-white">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+              <div className="font-bold text-sm text-slate-950">
                 {ar ? 'الزيارات حسب اليوم' : 'Visits by Day'}
               </div>
               {visitorStats.visitsByDay.length === 0 ? (
@@ -494,7 +494,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
               ) : (
                 <div className="space-y-1.5 max-h-40 overflow-y-auto">
                   {visitorStats.visitsByDay.map((row) => (
-                    <div key={row.day} className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                    <div key={row.day} className="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
                       <span className="font-mono">{row.day}</span>
                       <span className="font-mono tabular-nums">
                         <strong>{row.visits}</strong> {ar ? 'زيارة' : 'visits'} ({row.uniqueVisitors} {ar ? 'زائر' : 'uniq'})
@@ -507,8 +507,8 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
           </div>
 
           {/* Visitor Profiles Table */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 font-bold text-sm">
+          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-100 font-bold text-sm">
               {ar ? 'ملفات الزوار المسجلين (بموافقة صريحة)' : 'Registered Visitor Profiles'}
             </div>
             {visitorProfiles.length === 0 ? (
@@ -518,7 +518,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-start text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-900/60 text-slate-500">
+                  <thead className="bg-slate-50 text-slate-500">
                     <tr>
                       <th className="py-2.5 px-3 text-start">{ar ? 'معرف الزائر' : 'Visitor ID'}</th>
                       <th className="py-2.5 px-3 text-start">{ar ? 'البريد (عند التقديم)' : 'Email (Form-Linked)'}</th>
@@ -529,11 +529,11 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                       <th className="py-2.5 px-3 text-start">{ar ? 'حالة الموافقة' : 'Consent'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100">
                     {visitorProfiles.map((vp) => {
                       const badge = CONSENT_STATUS_BADGE[vp.consentStatus || 'rejected_non_essential'];
                       return (
-                        <tr key={vp.visitorId} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
+                        <tr key={vp.visitorId} className="hover:bg-slate-50/70">
                           <td className="py-2.5 px-3 font-mono text-[11px]">{vp.visitorId}</td>
                           <td className="py-2.5 px-3" dir="ltr">
                             {vp.email || <span className="text-slate-400">—</span>}
@@ -583,13 +583,13 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                     ? 'بحث بالاسم، الشركة، البريد، الهاتف، المدينة أو الوسوم...'
                     : 'Search name, company, email, phone, city, tags...'
                 }
-                className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+                className="w-full ps-9 pe-3 py-2 rounded-lg border border-slate-200 bg-white"
               />
             </div>
             <select
               value={segmentFilter}
               onChange={(e) => setSegmentFilter(e.target.value as 'all' | CrmSegment)}
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+              className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
             >
               <option value="all">{ar ? 'كل التصنيفات' : 'All Segments'}</option>
               {(Object.keys(SEGMENT_LABELS) as CrmSegment[]).map((s) => (
@@ -601,7 +601,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             <select
               value={pushFilter}
               onChange={(e) => setPushFilter(e.target.value as typeof pushFilter)}
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+              className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
             >
               <option value="all">{ar ? 'الإشعارات: الكل' : 'Push: All'}</option>
               <option value="subscribed">{ar ? 'مشترك بالإشعارات' : 'Push Subscribed'}</option>
@@ -610,7 +610,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             <select
               value={countryFilter}
               onChange={(e) => setCountryFilter(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
+              className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
             >
               <option value="all">{ar ? 'كل الدول' : 'All Countries'}</option>
               {countries.map((co) => (
@@ -622,7 +622,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
           </div>
 
           {filteredClients.length === 0 ? (
-            <div className="p-10 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-white dark:bg-[#111726]">
+            <div className="p-10 text-center rounded-xl border border-slate-200 text-xs text-slate-500 bg-white">
               {ar ? 'لا يوجد عملاء مسجلون بعد. يُنشأ سجل العميل تلقائياً عند إرسال أي طلب عبر الموقع.' : 'No CRM customer records found.'}
             </div>
           ) : (
@@ -642,14 +642,14 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         setConfirmDeleteId(null);
                       }}
                       className={`w-full text-start p-4 rounded-xl border transition-colors ${
-                        selected?.id === c.id
-                          ? 'border-[#0F4C81] dark:border-blue-500 bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] hover:bg-slate-50 dark:hover:bg-slate-900'
-                      }`}
+ selected?.id === c.id
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 bg-white hover:bg-slate-50 '
+ }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-bold text-sm text-slate-950 dark:text-white truncate">
+                          <div className="font-bold text-sm text-slate-950 truncate">
                             {c.fullName}
                             {c.companyName ? ` · ${c.companyName}` : ''}
                           </div>
@@ -661,7 +661,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                           </div>
                         </div>
                         <div className="flex flex-col items-end gap-1 shrink-0 text-[10px]">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">
+                          <span className="px-2 py-0.5 rounded bg-slate-100 font-semibold">
                             {ar ? SEGMENT_LABELS[c.segment || 'lead'].ar : SEGMENT_LABELS[c.segment || 'lead'].en}
                           </span>
                           <span className="text-slate-500 tabular-nums font-mono">
@@ -679,24 +679,24 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
 
               {/* Selected CRM Dossier */}
               {selected && (
-                <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-5 text-xs">
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl border border-slate-200 bg-white space-y-5 text-xs">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-bold text-slate-950 dark:text-white">{selected.fullName}</h3>
+                        <h3 className="text-lg font-bold text-slate-950">{selected.fullName}</h3>
                         {selected.emailVerified ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
                             <ShieldCheck className="w-3.5 h-3.5" />
                             <span>{ar ? 'موثق' : 'Verified'}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">
                             <AlertCircle className="w-3.5 h-3.5" />
                             <span>{ar ? 'بريد مرسل عبر نموذج' : 'Form Lead'}</span>
                           </span>
                         )}
                         {selected.pushSubscribed && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">
                             <Bell className="w-3.5 h-3.5" />
                             <span>{ar ? 'مشترك بالإشعارات' : 'Push Active'}</span>
                           </span>
@@ -720,7 +720,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700"
+                            className="px-2 py-1.5 rounded-lg border border-slate-200"
                           >
                             {ar ? 'إلغاء' : 'Cancel'}
                           </button>
@@ -729,7 +729,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(selected.id)}
-                          className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600"
+                          className="p-1.5 rounded-lg border border-rose-200 text-rose-600"
                           title={ar ? 'حذف العميل' : 'Delete Client'}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -740,7 +740,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
 
                   {/* Technical & Attribution Metadata */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 space-y-1">
+                    <div className="p-3 rounded-lg bg-slate-50 space-y-1">
                       <div className="text-slate-400 flex items-center gap-1">
                         <Laptop className="w-3.5 h-3.5" />
                         <span>{ar ? 'الجهاز والنظام والمتصفح' : 'Device / OS / Browser'}</span>
@@ -749,7 +749,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         {[selected.deviceType, selected.osName, selected.browserName].filter(Boolean).join(' · ') || '—'}
                       </div>
                     </div>
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 space-y-1">
+                    <div className="p-3 rounded-lg bg-slate-50 space-y-1">
                       <div className="text-slate-400 flex items-center gap-1">
                         <Globe className="w-3.5 h-3.5" />
                         <span>{ar ? 'مصدر الوصول وآخر تواصل' : 'Traffic Source & Last Contact'}</span>
@@ -759,7 +759,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         {selected.lastVisitAt ? selected.lastVisitAt.slice(0, 10) : selected.createdAt.slice(0, 10)}
                       </div>
                     </div>
-                    <div className="sm:col-span-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
+                    <div className="sm:col-span-2 p-3 rounded-lg bg-slate-50 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="text-slate-400 flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5" />
@@ -779,7 +779,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                           type="button"
                           disabled={saving}
                           onClick={() => wipeLocation(selected.id)}
-                          className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 font-semibold"
+                          className="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 font-semibold"
                         >
                           {ar ? 'مسح الموقع' : 'Wipe Location'}
                         </button>
@@ -788,15 +788,15 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   </div>
 
                   {/* Editable CRM Details Form */}
-                  <form onSubmit={handleSaveEditDraft} className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <form onSubmit={handleSaveEditDraft} className="space-y-3 pt-2 border-t border-slate-100">
                     <div className="flex items-center justify-between">
-                      <div className="font-bold text-slate-900 dark:text-white">
+                      <div className="font-bold text-slate-900">
                         {ar ? 'تعديل بيانات وتصنيف العميل' : 'Edit CRM Profile & Classification'}
                       </div>
                       <button
                         type="submit"
                         disabled={saving}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] text-white font-semibold"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span>{saving ? '...' : ar ? 'حفظ التعديل' : 'Save CRM'}</span>
@@ -807,25 +807,25 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         placeholder={ar ? 'الاسم الكامل' : 'Full Name'}
                         value={editDraft.fullName}
                         onChange={(e) => setEditDraft((d) => ({ ...d, fullName: e.target.value }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'الشركة / الجهة' : 'Company'}
                         value={editDraft.companyName}
                         onChange={(e) => setEditDraft((d) => ({ ...d, companyName: e.target.value }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <input
                         dir="ltr"
                         placeholder={ar ? 'الهاتف' : 'Phone'}
                         value={editDraft.phone}
                         onChange={(e) => setEditDraft((d) => ({ ...d, phone: e.target.value }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <select
                         value={editDraft.segment}
                         onChange={(e) => setEditDraft((d) => ({ ...d, segment: e.target.value as CrmSegment }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
                       >
                         {(Object.keys(SEGMENT_LABELS) as CrmSegment[]).map((s) => (
                           <option key={s} value={s}>
@@ -837,26 +837,26 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         placeholder={ar ? 'الدولة' : 'Country'}
                         value={editDraft.country}
                         onChange={(e) => setEditDraft((d) => ({ ...d, country: e.target.value }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'المدينة' : 'City'}
                         value={editDraft.city}
                         onChange={(e) => setEditDraft((d) => ({ ...d, city: e.target.value }))}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <input
                         placeholder={ar ? 'وسوم مفصولة بفاصلة' : 'Tags (comma separated)'}
                         value={editDraft.tagsText}
                         onChange={(e) => setEditDraft((d) => ({ ...d, tagsText: e.target.value }))}
-                        className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                       <textarea
                         rows={2}
                         placeholder={ar ? 'ملاحظات الإدارة على العميل' : 'Internal Admin Notes'}
                         value={editDraft.adminNotes}
                         onChange={(e) => setEditDraft((d) => ({ ...d, adminNotes: e.target.value }))}
-                        className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                       />
                     </div>
                   </form>
@@ -880,8 +880,8 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   </div>
 
                   {/* Linked Requests */}
-                  <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <div className="space-y-2 pt-2 border-t border-slate-100">
+                    <div className="font-bold text-slate-800">
                       {ar
                         ? `سجل الطلبات والمعاملات (${selectedSiteRequests.length})`
                         : `Linked Requests (${selectedSiteRequests.length})`}
@@ -895,17 +895,17 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         {selectedSiteRequests.map((req) => (
                           <div
                             key={req.id}
-                            className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-2"
+                            className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2"
                           >
                             <div>
-                              <div className="font-mono text-[10px] text-[#0F4C81] dark:text-blue-400">
+                              <div className="font-mono text-[10px] text-[#0F4C81]">
                                 {req.requestNumber} · {req.requestType}
                               </div>
-                              <div className="font-bold text-slate-900 dark:text-white">{req.title}</div>
+                              <div className="font-bold text-slate-900">{req.title}</div>
                               <div className="text-[11px] text-slate-500">{req.createdAt.slice(0, 10)}</div>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold uppercase text-[10px]">
+                              <span className="px-2 py-0.5 rounded bg-white border border-slate-200 font-semibold uppercase text-[10px]">
                                 {req.status}
                               </span>
                             </div>
@@ -916,25 +916,25 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   </div>
 
                   {(selectedPushSubs.length > 0 || selectedVisits.length > 0) && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                       {selectedPushSubs.length > 0 && (
-                        <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50 space-y-1">
+                        <div className="p-3 rounded-lg bg-slate-50 space-y-1">
                           <div className="font-bold">{ar ? 'اشتراكات الإشعارات المرتبطة' : 'Push Subscriptions'}</div>
                           {selectedPushSubs.map((sub) => (
-                            <div key={sub.id} className="text-[11px] text-slate-600 dark:text-slate-300">
+                            <div key={sub.id} className="text-[11px] text-slate-600">
                               {sub.status} · {sub.deviceType}
                             </div>
                           ))}
                         </div>
                       )}
                       {selectedVisits.length > 0 && (
-                        <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50 space-y-1">
+                        <div className="p-3 rounded-lg bg-slate-50 space-y-1">
                           <div className="font-bold">
                             {ar ? `الزيارات المسجلة (${selectedVisits.length})` : `Logged Visits (${selectedVisits.length})`}
                           </div>
                           <div className="space-y-1 max-h-24 overflow-y-auto text-[11px]">
                             {selectedVisits.slice(0, 8).map((v) => (
-                              <div key={v.id} className="flex justify-between gap-2 text-slate-600 dark:text-slate-300">
+                              <div key={v.id} className="flex justify-between gap-2 text-slate-600">
                                 <span className="font-mono truncate">{v.pagePath}</span>
                                 <span>{v.visitedAt.slice(0, 10)}</span>
                               </div>
@@ -972,10 +972,10 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   type="button"
                   onClick={() => setConsentFilter(f.id)}
                   className={`px-3 py-1.5 rounded-lg border font-semibold ${
-                    consentFilter === f.id
-                      ? 'bg-[#0A0F1A] dark:bg-blue-600 text-white border-transparent'
-                      : 'bg-white dark:bg-[#111726] border-slate-200 dark:border-slate-800'
-                  }`}
+ consentFilter === f.id
+ ? 'bg-[#0A0F1A] text-white border-transparent'
+ : 'bg-white border-slate-200 '
+ }`}
                 >
                   {ar ? f.ar : f.en}
                 </button>
@@ -984,7 +984,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             <span className="text-slate-500 font-mono">{filteredConsents.length} records</span>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] overflow-hidden">
+          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
             {filteredConsents.length === 0 ? (
               <div className="p-8 text-center text-slate-400">
                 {ar ? 'لا توجد سجلات موافقة كوكيز مسجلة بعد.' : 'No cookie consent records logged yet.'}
@@ -992,7 +992,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-start">
-                  <thead className="bg-slate-50 dark:bg-slate-900/60 text-slate-500">
+                  <thead className="bg-slate-50 text-slate-500">
                     <tr>
                       <th className="py-2.5 px-3 text-start">{ar ? 'معرف الزائر' : 'Visitor ID'}</th>
                       <th className="py-2.5 px-3 text-start">{ar ? 'البريد (إن وُجد)' : 'Linked Email'}</th>
@@ -1003,7 +1003,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                       <th className="py-2.5 px-3 text-start">{ar ? 'آخر تحديث' : 'Last Updated'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100">
                     {filteredConsents.map((rec) => {
                       const status =
                         rec.consentStatus ||
@@ -1026,7 +1026,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                         rec.email || (rec.customerId ? clientEmailById.get(rec.customerId) : undefined);
 
                       return (
-                        <tr key={rec.visitorId} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
+                        <tr key={rec.visitorId} className="hover:bg-slate-50/70">
                           <td className="py-2.5 px-3 font-mono text-[11px]">{rec.visitorId}</td>
                           <td className="py-2.5 px-3" dir="ltr">
                             {linkedEmail || <span className="text-slate-400">—</span>}
@@ -1036,7 +1036,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                               {ar ? badge.ar : badge.en}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-medium">
+                          <td className="py-2.5 px-3 text-emerald-700 font-medium">
                             {accepted.join('، ')}
                           </td>
                           <td className="py-2.5 px-3 text-slate-500">
@@ -1078,10 +1078,10 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                   type="button"
                   onClick={() => setPushSubStatusFilter(f.id)}
                   className={`px-3 py-1.5 rounded-lg border font-semibold ${
-                    pushSubStatusFilter === f.id
-                      ? 'bg-[#0A0F1A] dark:bg-blue-600 text-white border-transparent'
-                      : 'bg-white dark:bg-[#111726] border-slate-200 dark:border-slate-800'
-                  }`}
+ pushSubStatusFilter === f.id
+ ? 'bg-[#0A0F1A] text-white border-transparent'
+ : 'bg-white border-slate-200 '
+ }`}
                 >
                   {ar ? f.ar : f.en}
                 </button>
@@ -1090,7 +1090,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             <span className="text-slate-500 font-mono">{filteredPushSubs.length} subscriptions</span>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] overflow-hidden">
+          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
             {filteredPushSubs.length === 0 ? (
               <div className="p-8 text-center text-slate-400">
                 {ar ? 'لا توجد اشتراكات إشعارات مسجلة بعد.' : 'No browser push notification subscriptions yet.'}
@@ -1098,7 +1098,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-start">
-                  <thead className="bg-slate-50 dark:bg-slate-900/60 text-slate-500">
+                  <thead className="bg-slate-50 text-slate-500">
                     <tr>
                       <th className="py-2.5 px-3 text-start">{ar ? 'معرف الاشتراك' : 'Subscription ID'}</th>
                       <th className="py-2.5 px-3 text-start">{ar ? 'البريد / الزائر' : 'Email / Visitor'}</th>
@@ -1108,7 +1108,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                       <th className="py-2.5 px-3 text-start">{ar ? 'تاريخ الاشتراك' : 'Subscribed At'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100">
                     {filteredPushSubs.map((sub) => {
                       const allowedCats: string[] = [];
                       if (sub.preferences?.orderStatus) allowedCats.push(ar ? 'حالة الطلب' : 'Order Status');
@@ -1118,7 +1118,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                       if (sub.preferences?.offersAndUpdates) allowedCats.push(ar ? 'العروض التسويقية' : 'Offers');
 
                       return (
-                        <tr key={sub.subscriptionId} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
+                        <tr key={sub.subscriptionId} className="hover:bg-slate-50/70">
                           <td className="py-2.5 px-3 font-mono text-[11px]">{sub.subscriptionId}</td>
                           <td className="py-2.5 px-3" dir="ltr">
                             {sub.email || sub.visitorId || '—'}
@@ -1129,10 +1129,10 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
                           <td className="py-2.5 px-3">
                             <span
                               className={`px-2 py-0.5 rounded font-semibold ${
-                                sub.status === 'active'
-                                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                              }`}
+ sub.status === 'active'
+ ? 'bg-emerald-50 text-emerald-700 '
+ : 'bg-slate-100 text-slate-600 '
+ }`}
                             >
                               {sub.status === 'active' ? (ar ? 'نشط' : 'Active') : ar ? 'متوقف' : 'Unsubscribed'}
                             </span>

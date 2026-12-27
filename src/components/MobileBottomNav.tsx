@@ -67,7 +67,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     <nav
       data-testid="mobile-bottom-nav"
       aria-label={ar ? 'شريط التنقل السريع' : 'Mobile Navigation'}
-      className="print:hidden lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 dark:border-white/12 bg-white/88 dark:bg-[#090E1A]/90 backdrop-blur-xl shadow-[0_-10px_32px_rgba(2,6,23,0.16)]"
+      className="print:hidden lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 bg-white/88 backdrop-blur-xl shadow-[0_-10px_32px_rgba(2,6,23,0.16)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="grid grid-cols-5 h-16 px-1">
@@ -80,13 +80,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               onClick={() => navigate(item.path)}
               aria-current={item.active ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-all active:scale-95 ${
-                item.active
-                  ? 'text-[#0F4C81] dark:text-blue-400 font-semibold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
+ item.active
+ ? 'text-[#0F4C81] font-semibold'
+ : 'text-slate-500 hover:text-slate-900 '
+ }`}
             >
               {item.active && (
-                <span className="absolute top-1 w-6 h-0.5 rounded-full bg-[#0F4C81] dark:bg-blue-400" />
+                <span className="absolute top-1 w-6 h-0.5 rounded-full bg-[#0F4C81]" />
               )}
               <Icon className={`w-5 h-5 ${item.active ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
               <span className="leading-none truncate max-w-full px-0.5">{item.label}</span>
@@ -99,13 +99,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           onClick={onOpenMore}
           aria-expanded={moreOpen}
           className={`relative flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-all active:scale-95 ${
-            isMoreRoute
-              ? 'text-[#0F4C81] dark:text-blue-400 font-semibold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-          }`}
+ isMoreRoute
+ ? 'text-[#0F4C81] font-semibold'
+ : 'text-slate-500 hover:text-slate-900 '
+ }`}
         >
           {isMoreRoute && (
-            <span className="absolute top-1 w-6 h-0.5 rounded-full bg-[#0F4C81] dark:bg-blue-400" />
+            <span className="absolute top-1 w-6 h-0.5 rounded-full bg-[#0F4C81]" />
           )}
           <MoreHorizontal className="w-5 h-5" />
           <span className="leading-none">{ar ? 'المزيد' : 'More'}</span>

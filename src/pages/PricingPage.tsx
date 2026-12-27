@@ -78,7 +78,7 @@ export const PricingPage: React.FC = () => {
       return (
         <div className="space-y-0.5 tabular-nums">
           <div className="text-xs line-through text-slate-400">{fmt(base)}</div>
-          <div className="text-2xl font-bold text-[#0F4C81] dark:text-blue-400">{fmt(promo)}</div>
+          <div className="text-2xl font-bold text-[#0F4C81]">{fmt(promo)}</div>
         </div>
       );
     }
@@ -152,13 +152,13 @@ export const PricingPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
       <RevealSection immediate className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
             {t(UI_TEXT.nav.pricing, lang)}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
             {ar ? 'باقات العمل والتسعير المرن' : 'Transparent & Configurable Packages'}
           </h1>
-          <p className="text-base text-slate-600 dark:text-slate-300">
+          <p className="text-base text-slate-600">
             {ar
               ? 'ندعم التسعير بالدينار العراقي (IQD) والدولار الأمريكي (USD)، مع إمكانية الدفع عبر ZainCash أو SuperQi QR أو طلب عرض سعر مخصص.'
               : 'Supports Iraqi Dinar (IQD) and USD, with direct ZainCash/SuperQi QR checkout or scoped custom quotations.'}
@@ -166,17 +166,17 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Currency Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#111726] border border-slate-200 dark:border-slate-800 w-fit">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 w-fit">
           {(['USD', 'IQD'] as const).map((curr) => (
             <button
               key={curr}
               type="button"
               onClick={() => setCurrency(curr)}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                currency === curr
-                  ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400'
-              }`}
+ currency === curr
+ ? 'bg-white text-slate-950 shadow-xs'
+ : 'text-slate-600 '
+ }`}
             >
               {curr}
             </button>
@@ -185,8 +185,8 @@ export const PricingPage: React.FC = () => {
       </RevealSection>
 
       {quoteCreatedNumber && (
-        <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-emerald-900 dark:text-emerald-200">
+        <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 font-semibold text-emerald-900">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>
               {ar
@@ -212,30 +212,30 @@ export const PricingPage: React.FC = () => {
             <StaggerCard
               key={pkg.id}
               className={`p-7 rounded-2xl border flex flex-col justify-between gap-6 ${
-                pkg.isHighlighted
-                  ? 'border-[#0F4C81] dark:border-blue-500 bg-white dark:bg-[#111726]'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]'
-              }`}
+ pkg.isHighlighted
+ ? 'border-[#0F4C81] bg-white '
+ : 'border-slate-200 bg-white '
+ }`}
             >
               <div className="space-y-4">
-                <div className="text-xs font-medium text-[#0F4C81] dark:text-blue-400">
+                <div className="text-xs font-medium text-[#0F4C81]">
                   {ar ? pkg.targetAudienceAr : pkg.targetAudienceEn}
                 </div>
-                <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+                <h2 className="text-xl font-bold text-slate-950">
                   {ar ? pkg.nameAr : pkg.nameEn}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {ar ? pkg.descriptionAr : pkg.descriptionEn}
                 </p>
 
-                <div className="py-4 border-y border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-white">
+                <div className="py-4 border-y border-slate-100 text-sm font-semibold text-slate-900">
                   {formatPackagePrice(pkg)}
                 </div>
 
                 <ul className="space-y-2.5">
                   {(ar ? pkg.featuresAr : pkg.featuresEn).map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                      <Check className="w-4 h-4 text-[#0F4C81] dark:text-blue-400 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <Check className="w-4 h-4 text-[#0F4C81] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -257,10 +257,10 @@ export const PricingPage: React.FC = () => {
                     setSelectedPkg(pkg);
                   }}
                   className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold transition-colors ${
-                    pkg.isHighlighted
-                      ? 'bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white'
-                      : 'border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
+ pkg.isHighlighted
+ ? 'bg-[#0A0F1A] hover:bg-[#0F4C81] text-white'
+ : 'border border-slate-300 text-slate-900 hover:bg-slate-100 '
+ }`}
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>
@@ -277,7 +277,7 @@ export const PricingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/request-service')}
-                  className="w-full text-center text-[11px] font-medium text-slate-500 hover:text-[#0F4C81] dark:hover:text-blue-400 py-1"
+                  className="w-full text-center text-[11px] font-medium text-slate-500 hover:text-[#0F4C81] py-1"
                 >
                   {ar ? 'أو افتح نموذج طلب الخدمة التفصيلي' : 'Or open detailed Service Request wizard'}
                 </button>
@@ -288,31 +288,31 @@ export const PricingPage: React.FC = () => {
       </StaggerGrid>
 
       {/* Comparison Matrix */}
-      <RevealSection className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] overflow-hidden">
-        <div className="p-6 border-b border-slate-200 dark:border-slate-800">
-          <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+      <RevealSection className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <div className="p-6 border-b border-slate-200">
+          <h2 className="text-lg font-bold text-slate-950">
             {ar ? 'جدول مقارنة النطاقات' : 'Scope & Deliverable Comparison'}
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-start">
-            <thead className="bg-slate-50 dark:bg-slate-900/60 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="py-3.5 px-6 text-start">{ar ? 'الباقة' : 'Package'}</th>
                 <th className="py-3.5 px-6 text-start">{ar ? 'نموذج التسعير' : 'Pricing Model'}</th>
                 <th className="py-3.5 px-6 text-start">{ar ? 'نطاق التسليم' : 'Deliverable Scope'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100">
               {pricingPackages.map((pkg) => (
-                <tr key={pkg.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                  <td className="py-4 px-6 font-semibold text-slate-950 dark:text-white">
+                <tr key={pkg.id} className="hover:bg-slate-50/70">
+                  <td className="py-4 px-6 font-semibold text-slate-950">
                     {ar ? pkg.nameAr : pkg.nameEn}
                   </td>
-                  <td className="py-4 px-6 text-slate-600 dark:text-slate-300">
+                  <td className="py-4 px-6 text-slate-600">
                     {pkg.pricingModel.replace('_', ' ')}
                   </td>
-                  <td className="py-4 px-6 text-slate-600 dark:text-slate-300">
+                  <td className="py-4 px-6 text-slate-600">
                     {pkg.limits?.[0]
                       ? ar
                         ? pkg.limits[0].valueAr
@@ -329,20 +329,20 @@ export const PricingPage: React.FC = () => {
       {/* Quick Package Order Modal */}
       {selectedPkg && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] shadow-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div>
-                <div className="text-xs font-semibold text-[#0F4C81] dark:text-blue-400">
+                <div className="text-xs font-semibold text-[#0F4C81]">
                   {ar ? 'تأكيد طلب الباقة' : 'Package Order Form'}
                 </div>
-                <h3 className="font-bold text-base text-slate-950 dark:text-white">
+                <h3 className="font-bold text-base text-slate-950">
                   {ar ? selectedPkg.nameAr : selectedPkg.nameEn}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedPkg(null)}
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -356,7 +356,7 @@ export const PricingPage: React.FC = () => {
                     required
                     value={orderForm.fullName}
                     onChange={(e) => setOrderForm((f) => ({ ...f, fullName: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                   />
                 </div>
                 <div>
@@ -366,7 +366,7 @@ export const PricingPage: React.FC = () => {
                     type="email"
                     value={orderForm.email}
                     onChange={(e) => setOrderForm((f) => ({ ...f, email: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                   />
                 </div>
                 <div>
@@ -375,7 +375,7 @@ export const PricingPage: React.FC = () => {
                     required
                     value={orderForm.phone}
                     onChange={(e) => setOrderForm((f) => ({ ...f, phone: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                   />
                 </div>
                 <div>
@@ -383,7 +383,7 @@ export const PricingPage: React.FC = () => {
                   <input
                     value={orderForm.companyName}
                     onChange={(e) => setOrderForm((f) => ({ ...f, companyName: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                   />
                 </div>
               </div>
@@ -393,21 +393,21 @@ export const PricingPage: React.FC = () => {
                   rows={2}
                   value={orderForm.notes}
                   onChange={(e) => setOrderForm((f) => ({ ...f, notes: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                 />
               </div>
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedPkg(null)}
-                  className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                  className="px-4 py-2 rounded-lg border border-slate-200 font-semibold"
                 >
                   {t(UI_TEXT.actions.cancel, lang)}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white font-semibold"
+                  className="px-5 py-2 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white font-semibold"
                 >
                   {submitting ? '...' : ar ? 'تأكيد وإرسال الطلب' : 'Confirm Order'}
                 </button>

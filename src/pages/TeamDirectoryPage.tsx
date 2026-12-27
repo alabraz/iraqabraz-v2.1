@@ -74,7 +74,7 @@ export const TeamDirectoryPage: React.FC = () => {
         <div className="max-w-2xl space-y-3">
           <div className="flex items-center gap-2.5">
             <BrandMark size="sm" framed />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
               {isNetworkMode
                 ? lang === 'ar'
                   ? 'فريق الأبرز والشبكة المهنية'
@@ -82,10 +82,10 @@ export const TeamDirectoryPage: React.FC = () => {
                 : t(UI_TEXT.nav.team, lang)}
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
             {lang === 'ar' ? 'القيادة والخبرات التخصصية في الأبرز' : 'Leadership & Specialized Network'}
           </h1>
-          <p className="text-base text-slate-600 dark:text-slate-300">
+          <p className="text-base text-slate-600">
             {lang === 'ar'
               ? 'ملفات مهنية متكاملة توثق التخصصات، والخبرات، والمساهمات، والروابط الرسمية لكل عضو.'
               : 'Comprehensive executive profiles documenting domain specializations, contributions, and verified professional links.'}
@@ -100,13 +100,13 @@ export const TeamDirectoryPage: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(UI_TEXT.actions.searchPlaceholder, lang)}
-              className="w-full ps-9 pe-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111726]"
+              className="w-full ps-9 pe-3 py-2 text-sm rounded-lg border border-slate-200 bg-white"
             />
           </div>
           <MagneticButton
             type="button"
             onClick={() => navigate('/join')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold hover:bg-[#0F4C81] whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold hover:bg-[#0F4C81] whitespace-nowrap"
           >
             <UserPlus className="w-4 h-4" />
             <span>{t(UI_TEXT.nav.join, lang)}</span>
@@ -118,13 +118,13 @@ export const TeamDirectoryPage: React.FC = () => {
 
       {/* Specialization / Department Filter */}
       {departments.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-[#111726] border border-slate-200 dark:border-slate-800 w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200 w-fit">
           <button
             type="button"
             onClick={() => setDept('all')}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              dept === 'all' ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
-            }`}
+ dept === 'all' ? 'bg-white text-slate-950 shadow-xs' : 'text-slate-600 '
+ }`}
           >
             {t(UI_TEXT.actions.all, lang)}
           </button>
@@ -134,8 +134,8 @@ export const TeamDirectoryPage: React.FC = () => {
               type="button"
               onClick={() => setDept(d)}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                dept === d ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
-              }`}
+ dept === d ? 'bg-white text-slate-950 shadow-xs' : 'text-slate-600 '
+ }`}
             >
               {deptLabel(d)}
             </button>
@@ -144,7 +144,7 @@ export const TeamDirectoryPage: React.FC = () => {
       )}
 
       {filtered.length === 0 && (
-        <div className="p-10 text-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
+        <div className="p-10 text-center rounded-2xl border border-slate-200 bg-white space-y-3">
           <p className="text-sm text-slate-500">
             {lang === 'ar' ? 'لا يوجد أعضاء مطابقون لهذا التخصص أو البحث حالياً.' : 'No team members match this filter.'}
           </p>
@@ -154,7 +154,7 @@ export const TeamDirectoryPage: React.FC = () => {
               setDept('all');
               setQuery('');
             }}
-            className="px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
           >
             {lang === 'ar' ? 'عرض جميع أعضاء الفريق' : 'Show All Members'}
           </button>
@@ -166,14 +166,14 @@ export const TeamDirectoryPage: React.FC = () => {
         <SpotlightCard
           key={`founder-${dept}-${query}`}
           immediate
-          className="p-6 sm:p-8 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111726] shadow-xs hover:shadow-md transition-shadow"
+          className="p-6 sm:p-8 rounded-2xl border border-slate-300 bg-white shadow-xs hover:shadow-md transition-shadow"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div
               onClick={() => navigate(`/team/${founder.slug}`)}
               className="lg:col-span-4 cursor-pointer"
             >
-              <ParallaxMediaFrame immediate parallaxDistance={12} className="aspect-square max-w-xs mx-auto lg:mx-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
+              <ParallaxMediaFrame immediate parallaxDistance={12} className="aspect-square max-w-xs mx-auto lg:mx-0 rounded-2xl border border-slate-200 bg-slate-100">
                 <MediaImage
                   src={founder.photoUrl}
                   alt={lang === 'ar' ? founder.nameAr : founder.nameEn}
@@ -182,23 +182,23 @@ export const TeamDirectoryPage: React.FC = () => {
               </ParallaxMediaFrame>
             </div>
             <div className="lg:col-span-8 space-y-4">
-              <div className="text-xs font-semibold text-[#0F4C81] dark:text-blue-400 flex items-center gap-2">
+              <div className="text-xs font-semibold text-[#0F4C81] flex items-center gap-2">
                 <span>{lang === 'ar' ? founder.titleAr : founder.titleEn}</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-slate-500 dark:text-slate-400">{deptLabel(founder.department)}</span>
+                <span className="text-slate-500">{deptLabel(founder.department)}</span>
               </div>
               <div
                 onClick={() => navigate(`/team/${founder.slug}`)}
                 className="cursor-pointer group"
               >
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-blue-400 transition-colors">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 group-hover:text-[#0F4C81] transition-colors">
                   {lang === 'ar' ? founder.nameAr : founder.nameEn}
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-sm text-slate-500 mt-0.5">
                   {lang === 'ar' ? founder.nameEn : founder.nameAr}
                 </p>
               </div>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {lang === 'ar'
                   ? founder.professionalBioAr || founder.shortDescAr
                   : founder.professionalBioEn || founder.shortDescEn}
@@ -207,7 +207,7 @@ export const TeamDirectoryPage: React.FC = () => {
               {/* Clean Unboxed Specializations */}
               <div
                 onClick={() => navigate(`/team/${founder.slug}`)}
-                className="cursor-pointer text-xs text-slate-500 dark:text-slate-400 hover:text-[#0F4C81] dark:hover:text-blue-400 leading-relaxed transition-colors"
+                className="cursor-pointer text-xs text-slate-500 hover:text-[#0F4C81] leading-relaxed transition-colors"
               >
                 {(lang === 'ar' ? founder.secondarySpecializationsAr : founder.secondarySpecializationsEn).join(' · ')}
               </div>
@@ -216,7 +216,7 @@ export const TeamDirectoryPage: React.FC = () => {
                 <MagneticButton
                   type="button"
                   onClick={() => navigate(`/team/${founder.slug}`)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
                 >
                   <span>{t(UI_TEXT.actions.viewProfile, lang)}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -230,7 +230,7 @@ export const TeamDirectoryPage: React.FC = () => {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F4C81]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0F4C81]"
                   >
                     <SocialPlatformIcon platform={soc.icon || soc.platform} className="w-4 h-4" />
                     <span>{soc.label || soc.platform}</span>
@@ -253,10 +253,10 @@ export const TeamDirectoryPage: React.FC = () => {
             <StaggerCard
               key={member.id}
               onClick={() => navigate(`/team/${member.slug}`)}
-              className="cursor-pointer p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] flex flex-col justify-between gap-5 hover:border-[#0F4C81]/60 dark:hover:border-blue-500/50 hover:shadow-md transition-all"
+              className="cursor-pointer p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-5 hover:border-[#0F4C81]/60 hover:shadow-md transition-all"
             >
               <div className="flex items-start gap-4">
-                <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-900">
+                <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-slate-100">
                   <MediaImage
                     src={member.photoUrl}
                     alt={lang === 'ar' ? member.nameAr : member.nameEn}
@@ -264,35 +264,35 @@ export const TeamDirectoryPage: React.FC = () => {
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500">
                     {collaborationLabel(member.collaborationType)} · {deptLabel(member.department)}
                   </div>
-                  <h3 className="text-xl font-bold text-slate-950 dark:text-white">
+                  <h3 className="text-xl font-bold text-slate-950">
                     {lang === 'ar' ? member.nameAr : member.nameEn}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     {lang === 'ar' ? member.nameEn : member.nameAr}
                   </p>
-                  <p className="text-sm font-medium text-[#0F4C81] dark:text-blue-400 hover:underline pt-1">
+                  <p className="text-sm font-medium text-[#0F4C81] hover:underline pt-1">
                     {lang === 'ar' ? member.specializationAr : member.specializationEn}
                   </p>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {lang === 'ar'
                   ? member.professionalBioAr || member.shortDescAr
                   : member.professionalBioEn || member.shortDescEn}
               </p>
 
               {member.skills.length > 0 && (
-                <div className="text-xs text-slate-500 dark:text-slate-400">
+                <div className="text-xs text-slate-500">
                   {member.skills.map((s) => (lang === 'ar' ? s.nameAr : s.nameEn)).join(' · ')}
                 </div>
               )}
 
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 dark:text-white hover:text-[#0F4C81] dark:hover:text-blue-400">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 hover:text-[#0F4C81]">
                   <span>{t(UI_TEXT.actions.viewProfile, lang)}</span>
                   <ArrowIcon className="w-4 h-4" />
                 </span>

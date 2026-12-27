@@ -7,22 +7,22 @@ const STATUS_LABELS: Record<ConsentStatus, { ar: string; en: string; cls: string
   accepted_all: {
     ar: 'مقبول بالكامل',
     en: 'Accepted All',
-    cls: 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
+    cls: 'bg-emerald-100 text-emerald-700 ',
   },
   rejected_non_essential: {
     ar: 'الضرورية فقط',
     en: 'Essential Only',
-    cls: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300',
+    cls: 'bg-amber-100 text-amber-800 ',
   },
   customized: {
     ar: 'تخصيص محدد',
     en: 'Customized',
-    cls: 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300',
+    cls: 'bg-blue-100 text-blue-700 ',
   },
   withdrawn: {
     ar: 'مسحوبة',
     en: 'Withdrawn',
-    cls: 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300',
+    cls: 'bg-rose-100 text-rose-700 ',
   },
 };
 
@@ -99,9 +99,9 @@ export const CookieConsentBanner: React.FC = () => {
         : cfg?.categoryDescriptions?.preferences?.titleEn || '3. Preferences Cookies',
       desc: ar
         ? cfg?.categoryDescriptions?.preferences?.descriptionAr ||
-          'تذكر اختيار اللغة (عربي/إنجليزي)، المظهر (ليلي/نهاري)، والعملة المفضلة (USD / IQD) بين الزيارات.'
+          'تذكر اختيار اللغة (عربي/إنجليزي) والعملة المفضلة (USD / IQD) بين الزيارات.'
         : cfg?.categoryDescriptions?.preferences?.descriptionEn ||
-          'Persists your preferred language, dark/light theme, and currency (USD / IQD) across sessions.',
+          'Persists your preferred language and currency (USD / IQD) across sessions.',
     },
     marketing: {
       title: ar
@@ -127,34 +127,34 @@ export const CookieConsentBanner: React.FC = () => {
         <div
           role="dialog"
           aria-label={bannerTitle}
-          className="print:hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:start-5 sm:max-w-xl z-40 rounded-2xl border border-slate-200 dark:border-cyan-500/25 bg-white/95 dark:bg-[#0D1323]/95 backdrop-blur-md shadow-2xl p-5 space-y-3.5"
+          className="print:hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:start-5 sm:max-w-xl z-40 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md shadow-2xl p-5 space-y-3.5"
         >
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-[#0F4C81] dark:text-cyan-400 shrink-0">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-[#0F4C81] shrink-0">
               <Cookie className="w-5 h-5" />
             </div>
             <div className="space-y-1.5 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-bold text-sm text-slate-950 dark:text-white">{bannerTitle}</h3>
+                <h3 className="font-bold text-sm text-slate-950">{bannerTitle}</h3>
                 {cfg?.policyVersion && (
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-500 dark:text-slate-300">
+                  <span className="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-500">
                     v{cfg.policyVersion}
                   </span>
                 )}
               </div>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{bannerBody}</p>
+              <p className="text-slate-600 leading-relaxed">{bannerBody}</p>
               <div className="flex flex-wrap gap-3 pt-0.5 text-[11px]">
                 <button
                   type="button"
                   onClick={() => navigate('/privacy')}
-                  className="text-[#0F4C81] dark:text-cyan-400 hover:underline font-semibold"
+                  className="text-[#0F4C81] hover:underline font-semibold"
                 >
                   {ar ? 'مركز الخصوصية وطلبات البيانات' : 'Privacy Center & Data Rights'}
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/cookies')}
-                  className="text-[#0F4C81] dark:text-cyan-400 hover:underline font-semibold"
+                  className="text-[#0F4C81] hover:underline font-semibold"
                 >
                   {ar ? 'سياسة ملفات الارتباط' : 'Cookie Policy'}
                 </button>
@@ -166,7 +166,7 @@ export const CookieConsentBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setCookieModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{customizeLabel}</span>
@@ -174,14 +174,14 @@ export const CookieConsentBanner: React.FC = () => {
             <button
               type="button"
               onClick={rejectNonEssentialCookies}
-              className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               {rejectLabel}
             </button>
             <button
               type="button"
               onClick={acceptAllCookies}
-              className="px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
             >
               {acceptAllLabel}
             </button>
@@ -192,12 +192,12 @@ export const CookieConsentBanner: React.FC = () => {
       {/* 4-Category Granular Preferences Modal */}
       {isCookieModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1323] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-[#0F4C81] dark:text-cyan-400 shrink-0" />
+                <ShieldCheck className="w-5 h-5 text-[#0F4C81] shrink-0" />
                 <div>
-                  <h2 className="font-bold text-base text-slate-950 dark:text-white">{bannerTitle}</h2>
+                  <h2 className="font-bold text-base text-slate-950">{bannerTitle}</h2>
                   {hasDecidedCookies && (
                     <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px]">
                       <span className={`px-2 py-0.5 rounded font-semibold ${currentStatus.cls}`}>
@@ -214,7 +214,7 @@ export const CookieConsentBanner: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCookieModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -223,21 +223,21 @@ export const CookieConsentBanner: React.FC = () => {
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs">
               {/* 1. Essential */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex items-start justify-between gap-4">
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-slate-950 dark:text-white">{catCopy.necessary.title}</div>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{catCopy.necessary.desc}</p>
+                  <div className="font-bold text-sm text-slate-950">{catCopy.necessary.title}</div>
+                  <p className="text-slate-600 leading-relaxed">{catCopy.necessary.desc}</p>
                 </div>
-                <span className="px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold shrink-0">
+                <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-700 font-semibold shrink-0">
                   {ar ? 'مفعّلة دائماً' : 'Always Active'}
                 </span>
               </div>
 
               {/* 2. Analytics */}
-              <label className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
+              <label className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-slate-950 dark:text-white">{catCopy.analytics.title}</div>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{catCopy.analytics.desc}</p>
+                  <div className="font-bold text-sm text-slate-950">{catCopy.analytics.title}</div>
+                  <p className="text-slate-600 leading-relaxed">{catCopy.analytics.desc}</p>
                 </div>
                 <input
                   type="checkbox"
@@ -248,10 +248,10 @@ export const CookieConsentBanner: React.FC = () => {
               </label>
 
               {/* 3. Preferences */}
-              <label className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
+              <label className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-slate-950 dark:text-white">{catCopy.preferences.title}</div>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{catCopy.preferences.desc}</p>
+                  <div className="font-bold text-sm text-slate-950">{catCopy.preferences.title}</div>
+                  <p className="text-slate-600 leading-relaxed">{catCopy.preferences.desc}</p>
                 </div>
                 <input
                   type="checkbox"
@@ -262,10 +262,10 @@ export const CookieConsentBanner: React.FC = () => {
               </label>
 
               {/* 4. Marketing */}
-              <label className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
+              <label className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4 cursor-pointer hover:border-[#0F4C81]/50">
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-slate-950 dark:text-white">{catCopy.marketing.title}</div>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{catCopy.marketing.desc}</p>
+                  <div className="font-bold text-sm text-slate-950">{catCopy.marketing.title}</div>
+                  <p className="text-slate-600 leading-relaxed">{catCopy.marketing.desc}</p>
                 </div>
                 <input
                   type="checkbox"
@@ -278,12 +278,12 @@ export const CookieConsentBanner: React.FC = () => {
               </label>
             </div>
 
-            <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={rejectNonEssentialCookies}
-                  className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
                 >
                   {rejectLabel}
                 </button>
@@ -291,7 +291,7 @@ export const CookieConsentBanner: React.FC = () => {
                   <button
                     type="button"
                     onClick={withdrawConsent}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>{ar ? 'سحب الموافقة' : 'Withdraw'}</span>
@@ -304,7 +304,7 @@ export const CookieConsentBanner: React.FC = () => {
                   await saveConsentPrefs(draft);
                   setCookieModalOpen(false);
                 }}
-                className="px-5 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 hover:bg-[#0F4C81] text-white text-xs font-semibold"
+                className="px-5 py-2 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold"
               >
                 {saveLabel}
               </button>

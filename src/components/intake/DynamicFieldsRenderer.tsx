@@ -32,7 +32,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
           return (
             <label
               key={field.id}
-              className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer"
+              className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer"
             >
               <input
                 type="checkbox"
@@ -53,7 +53,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
           const selected = Array.isArray(val) ? val : [];
           return (
             <div key={field.id} className="space-y-2">
-              <div className="text-xs font-medium text-slate-700 dark:text-slate-200">
+              <div className="text-xs font-medium text-slate-700">
                 {label}
                 {field.required ? ' *' : ''}
               </div>
@@ -71,10 +71,10 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
                         onChange(field.key, next);
                       }}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
-                        checked
-                          ? 'bg-cyan-600 text-white border-cyan-600'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500/40'
-                      }`}
+ checked
+ ? 'bg-cyan-600 text-white border-cyan-600'
+ : 'border-slate-200 text-slate-700 hover:border-cyan-500/40'
+ }`}
                     >
                       {ar ? opt.labelAr : opt.labelEn}
                     </button>
@@ -88,7 +88,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
         if (field.fieldType === 'select' && field.options && field.options.length > 0) {
           return (
             <div key={field.id}>
-              <label className="block text-xs font-medium mb-1 text-slate-700 dark:text-slate-200">
+              <label className="block text-xs font-medium mb-1 text-slate-700">
                 {label}
                 {field.required ? ' *' : ''}
               </label>
@@ -96,7 +96,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
                 required={field.required}
                 value={typeof val === 'string' ? val : ''}
                 onChange={(e) => onChange(field.key, e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-900"
               >
                 <option value="">{placeholder || (ar ? 'اختر...' : 'Select...')}</option>
                 {field.options.map((opt) => (
@@ -112,7 +112,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
         if (field.fieldType === 'textarea') {
           return (
             <div key={field.id}>
-              <label className="block text-xs font-medium mb-1 text-slate-700 dark:text-slate-200">
+              <label className="block text-xs font-medium mb-1 text-slate-700">
                 {label}
                 {field.required ? ' *' : ''}
               </label>
@@ -122,7 +122,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
                 value={typeof val === 'string' ? val : ''}
                 placeholder={placeholder}
                 onChange={(e) => onChange(field.key, e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent text-slate-900"
               />
             </div>
           );
@@ -137,7 +137,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
 
         return (
           <div key={field.id}>
-            <label className="block text-xs font-medium mb-1 text-slate-700 dark:text-slate-200">
+            <label className="block text-xs font-medium mb-1 text-slate-700">
               {label}
               {field.required ? ' *' : ''}
             </label>
@@ -147,7 +147,7 @@ export const DynamicFieldsRenderer: React.FC<DynamicFieldsRendererProps> = ({
               value={typeof val === 'string' ? val : ''}
               placeholder={placeholder}
               onChange={(e) => onChange(field.key, e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-slate-900 dark:text-white"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent text-slate-900"
             />
           </div>
         );

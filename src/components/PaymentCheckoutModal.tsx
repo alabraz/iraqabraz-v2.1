@@ -135,18 +135,18 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <div className="text-xs font-mono font-bold text-[#0F4C81] dark:text-blue-400">
+            <div className="text-xs font-mono font-bold text-[#0F4C81]">
               {requestNumber}
             </div>
-            <h3 className="font-bold text-base text-slate-950 dark:text-white">{title}</h3>
+            <h3 className="font-bold text-base text-slate-950">{title}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -156,10 +156,10 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
         {submitted ? (
           <div className="p-8 text-center space-y-4">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h4 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h4 className="text-lg font-bold text-slate-950">
               {ar ? 'تم استلام إشعار الدفع بنجاح' : 'Payment Proof Received'}
             </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
+            <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
               {ar
                 ? `رقم الطلب (${requestNumber}) أصبح بحالة "بانتظار التحقق اليدوي". سيقوم المشرف بمراجعة إثبات التحويل وتأكيد التفعيل.`
                 : `Order (${requestNumber}) is now marked as "Pending Verification". An administrator will manually verify your transfer receipt.`}
@@ -167,24 +167,24 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+              className="px-5 py-2.5 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
             >
               {ar ? 'حسناً' : 'Done'}
             </button>
           </div>
         ) : (
           <form onSubmit={handleConfirmPayment} className="p-6 space-y-5 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <span className="text-slate-600 dark:text-slate-300 font-medium">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span className="text-slate-600 font-medium">
                 {ar ? 'المبلغ المستحق للتحويل:' : 'Amount to Transfer:'}
               </span>
-              <span className="text-base font-bold text-slate-950 dark:text-white tabular-nums">
+              <span className="text-base font-bold text-slate-950 tabular-nums">
                 {formattedAmount}
               </span>
             </div>
 
             {enabledMethods.length === 0 ? (
-              <div className="p-5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 leading-relaxed">
+              <div className="p-5 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-900 leading-relaxed">
                 {ar
                   ? 'وسائل الدفع عبر QR غير مفعلة حالياً من الإدارة. تم تسجيل طلبك بنجاح وسيتواصل معك فريق الأبرز لإتمام الدفع.'
                   : 'QR payment wallets are not currently enabled. Your request has been logged and our team will coordinate payment directly.'}
@@ -192,7 +192,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
             ) : (
               <>
                 <div className="space-y-2">
-                  <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                  <label className="block font-semibold text-slate-800">
                     {ar ? 'اختر محفظة الدفع الإلكتروني:' : 'Select QR Payment Wallet:'}
                   </label>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -202,12 +202,12 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                         type="button"
                         onClick={() => setSelectedCode(m.code)}
                         className={`p-3 rounded-xl border text-start transition-colors ${
-                          activeMethod?.code === m.code
-                            ? 'border-[#0F4C81] dark:border-blue-500 bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                            : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
-                        }`}
+ activeMethod?.code === m.code
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 hover:bg-slate-50 '
+ }`}
                       >
-                        <div className="font-bold text-sm text-slate-950 dark:text-white">
+                        <div className="font-bold text-sm text-slate-950">
                           {ar ? m.titleAr : m.titleEn}
                         </div>
                         <div className="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -219,10 +219,10 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                 </div>
 
                 {activeMethod && (
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                     <div className="sm:col-span-5 flex flex-col items-center justify-center">
                       {activeMethod.qrImageUrl ? (
-                        <div className="w-40 h-40 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white p-1.5">
+                        <div className="w-40 h-40 rounded-xl overflow-hidden border border-slate-200 bg-white p-1.5">
                           <MediaImage
                             src={activeMethod.qrImageUrl}
                             alt={ar ? activeMethod.titleAr : activeMethod.titleEn}
@@ -230,7 +230,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                           />
                         </div>
                       ) : (
-                        <div className="w-40 h-40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-slate-400 gap-2 p-3 text-center">
+                        <div className="w-40 h-40 rounded-xl border border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 gap-2 p-3 text-center">
                           <QrCode className="w-8 h-8" />
                           <span>{ar ? 'امسح عبر الرقم' : 'Use Wallet Number'}</span>
                         </div>
@@ -243,7 +243,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                           <div className="text-[11px] text-slate-400">
                             {ar ? 'اسم صاحب المحفظة' : 'Account Holder'}
                           </div>
-                          <div className="font-bold text-slate-900 dark:text-white">
+                          <div className="font-bold text-slate-900">
                             {activeMethod.accountHolderName}
                           </div>
                         </div>
@@ -256,14 +256,14 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                           <div className="flex items-center gap-2 mt-0.5">
                             <span
                               dir="ltr"
-                              className="font-mono font-bold text-sm text-slate-950 dark:text-white"
+                              className="font-mono font-bold text-sm text-slate-950"
                             >
                               {activeMethod.walletNumber}
                             </span>
                             <button
                               type="button"
                               onClick={handleCopyWallet}
-                              className="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800"
+                              className="p-1 rounded border border-slate-200 text-slate-600 hover:bg-white"
                               aria-label="Copy wallet number"
                             >
                               {copiedWallet ? (
@@ -275,7 +275,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                           </div>
                         </div>
                       )}
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-slate-600 leading-relaxed">
                         {ar ? activeMethod.instructionsAr : activeMethod.instructionsEn}
                       </p>
                     </div>
@@ -292,18 +292,18 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                       value={senderReference}
                       onChange={(e) => setSenderReference(e.target.value)}
                       placeholder={ar ? 'مثال: 948271 أو آخر 4 أرقام من رقم المرسل' : 'e.g. TXN-948271 or sender phone'}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent text-sm"
                     />
                   </div>
 
-                  <div className="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2.5">
+                  <div className="p-4 rounded-xl border border-dashed border-slate-300 text-center space-y-2.5">
                     <Upload className="w-5 h-5 mx-auto text-slate-400" />
-                    <div className="font-semibold text-slate-800 dark:text-slate-200">
+                    <div className="font-semibold text-slate-800">
                       {ar
                         ? 'ارفع صورة وصل / إثبات التحويل *'
                         : 'Upload Transfer Receipt / Screenshot *'}
                     </div>
-                    <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-semibold">
+                    <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 cursor-pointer font-semibold">
                       <Upload className="w-3.5 h-3.5" />
                       <span>
                         {uploading
@@ -333,7 +333,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                className="px-4 py-2 rounded-lg border border-slate-200 font-semibold"
               >
                 {ar ? 'إكمال لاحقاً' : 'Pay Later'}
               </button>
@@ -341,7 +341,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({
                 <button
                   type="submit"
                   disabled={submitting || !receiptUrl}
-                  className="px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white font-semibold disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white font-semibold disabled:opacity-50"
                 >
                   {submitting
                     ? '...'

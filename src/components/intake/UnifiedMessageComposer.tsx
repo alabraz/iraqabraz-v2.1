@@ -149,7 +149,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
     <div className="space-y-4">
       {!hideNotesBox && (
         <div>
-          <label className="block text-xs font-medium mb-1 text-slate-700 dark:text-slate-200">
+          <label className="block text-xs font-medium mb-1 text-slate-700">
             {notesLabel || (ar ? 'الرسالة والملاحظات *' : 'Message & Notes *')}
           </label>
           <textarea
@@ -163,7 +163,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
                 ? 'اكتب رسالتك أو تفاصيل طلبك بوضوح...'
                 : 'Write your message or project details clearly...')
             }
-            className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-slate-900 dark:text-white"
+            className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-transparent text-slate-900"
           />
         </div>
       )}
@@ -181,7 +181,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
       />
 
       {/* Voice Message Pill */}
-      <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1322]/80 space-y-3">
+      <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
         <VoicePill
           lang={lang}
           reactive="mic"
@@ -190,7 +190,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
         />
 
         {uploadingVoice && (
-          <div className="text-xs text-cyan-600 dark:text-cyan-400 font-medium">
+          <div className="text-xs text-cyan-600 font-medium">
             {ar ? 'جاري حفظ الرسالة الصوتية وتوليد رابط المشاركة الآمن...' : 'Saving voice note and generating secure link...'}
           </div>
         )}
@@ -203,7 +203,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
             {voiceMessages.map((v, idx) => (
               <div
                 key={v.id}
-                className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D18]"
+                className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-white"
               >
                 <audio controls src={v.shareUrl || v.url} className="h-8 flex-1 min-w-[200px]" />
                 <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono tabular-nums">
@@ -225,13 +225,13 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
       </div>
 
       {/* Multi-Channel Dispatch Bar */}
-      <div className="p-4 rounded-xl border border-cyan-500/25 bg-gradient-to-br from-slate-950/[0.03] to-cyan-500/[0.05] dark:from-[#0D1322] dark:to-[#0F172A] space-y-3">
+      <div className="p-4 rounded-xl border border-cyan-500/25 bg-gradient-to-br from-slate-950/[0.03] to-cyan-500/[0.05] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <div className="text-xs font-bold text-slate-900 dark:text-white">
+            <div className="text-xs font-bold text-slate-900">
               {ar ? 'الإرسال عبر منصة الأبرز+' : 'Submit Directly to ABRAZ+'}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] text-slate-500">
               {ar
                 ? 'اسحب زر الإرسال أو اضغط عليه لتأكيد الحفظ والتسجيل الفوري، أو اختر الإرسال عبر القنوات المباشرة.'
                 : 'Pull or tap the launch button to save directly into our CRM, or dispatch via WhatsApp / Email.'}
@@ -266,7 +266,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
           <a
             href={whatsappHref}
             target="_blank"
@@ -279,7 +279,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
 
           <a
             href={emailHref}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>{ar ? 'إرسال عبر البريد' : 'Send via Email'}</span>
@@ -288,7 +288,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
           <button
             type="button"
             onClick={handleCopySummary}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
           >
             <Copy className="w-3.5 h-3.5" />
             <span>{ar ? 'نسخ الملخص' : 'Copy Summary'}</span>
@@ -298,7 +298,7 @@ export const UnifiedMessageComposer: React.FC<UnifiedMessageComposerProps> = ({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-600 hover:bg-cyan-500/10 text-xs font-semibold transition-colors"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>{ar ? 'مشاركة' : 'Share'}</span>

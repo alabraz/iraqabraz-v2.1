@@ -280,10 +280,10 @@ export const JoinUsPage: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-5">
         <BrandMark size="xl" framed className="mx-auto" />
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-        <h1 className="text-2xl font-bold text-slate-950 dark:text-white">
+        <h1 className="text-2xl font-bold text-slate-950">
           {lang === 'ar' ? 'تم تسجيل طلب انضمامك بنجاح' : 'Your Application Has Been Received'}
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-sm text-slate-600 leading-relaxed">
           {CUSTOMER_MESSAGES[lang].success}
         </p>
         <div className="text-xs font-mono text-slate-400">Reference ID: {submittedId}</div>
@@ -316,14 +316,14 @@ export const JoinUsPage: React.FC = () => {
       <RevealSection immediate className="space-y-4">
         <div className="flex items-center gap-3">
           <BrandMark size="md" framed />
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
             {lang === 'ar' ? 'الانضمام إلى فريق الأبرز' : 'Join ABRAZ'}
           </span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white text-balance">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 text-balance">
           {lang === 'ar' ? 'شاركنا بناء الحلول وصناعة القيمة' : 'Build Value With the ABRAZ Network'}
         </h1>
-        <blockquote className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        <blockquote className="p-5 rounded-xl border border-slate-200 bg-white text-sm sm:text-base text-slate-700 leading-relaxed">
           {lang === 'ar'
             ? '"في الأبرز، لا نبحث فقط عن موظفين، بل عن عقول وأشخاص قادرين على صناعة قيمة، تطوير الأفكار، وبناء حلول تحدث فرقاً. إذا كنت ترى أن لديك ما تضيفه، فإن الباب مفتوح."'
             : '"We are not simply looking for employees. We are looking for talented minds, ambitious individuals, and professionals who can create value, develop ideas, and build solutions that make a difference. If you believe you have something meaningful to contribute, our door is open."'}
@@ -338,18 +338,18 @@ export const JoinUsPage: React.FC = () => {
             type="button"
             onClick={() => goToStep(s.num)}
             className={`p-2.5 rounded-lg border text-start transition-colors ${
-              step === s.num
-                ? 'border-[#0F4C81] dark:border-blue-500 bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                : step > s.num
-                ? 'border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]'
-            }`}
+ step === s.num
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : step > s.num
+ ? 'border-emerald-500/40 bg-emerald-50/40 '
+ : 'border-slate-200 bg-white '
+ }`}
           >
             <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 tabular-nums">
               <span>0{s.num}</span>
-              {step > s.num && <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />}
+              {step > s.num && <Check className="w-3 h-3 text-emerald-600" />}
             </div>
-            <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+            <div className="text-xs font-semibold text-slate-900 truncate">
               {lang === 'ar' ? s.ar : s.en}
             </div>
           </button>
@@ -357,41 +357,41 @@ export const JoinUsPage: React.FC = () => {
       </div>
 
       {/* Form Card */}
-      <RevealSection immediate className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-6 shadow-xs">
+      <RevealSection immediate className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white space-y-6 shadow-xs">
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? '1. المعلومات الشخصية والتواصل' : '1. Personal & Contact Details'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'الاسم الكامل (عربي)' : 'Full Name (Arabic)'}</label>
-                <input value={form.fullNameAr} onChange={(e) => setForm({ ...form, fullNameAr: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.fullNameAr} onChange={(e) => setForm({ ...form, fullNameAr: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'الاسم الكامل (إنجليزي) *' : 'Full Name (English) *'}</label>
-                <input value={form.fullNameEn} onChange={(e) => setForm({ ...form, fullNameEn: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.fullNameEn} onChange={(e) => setForm({ ...form, fullNameEn: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'البريد الإلكتروني *' : 'Email *'}</label>
-                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'رقم الهاتف *' : 'Phone *'}</label>
-                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'واتساب' : 'WhatsApp'}</label>
-                <input value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'الدولة' : 'Country'}</label>
-                  <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'المدينة' : 'City'}</label>
-                  <input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
               </div>
               <div>
@@ -399,7 +399,7 @@ export const JoinUsPage: React.FC = () => {
                 <select
                   value={form.maritalStatus}
                   onChange={(e) => setForm({ ...form, maritalStatus: e.target.value })}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111726]"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white"
                 >
                   <option value="">{lang === 'ar' ? 'اختر الحالة الاجتماعية...' : 'Select marital status...'}</option>
                   <option value="Single">{lang === 'ar' ? 'أعزب / عزباء' : 'Single'}</option>
@@ -415,7 +415,7 @@ export const JoinUsPage: React.FC = () => {
                   value={form.languagesProficiency}
                   onChange={(e) => setForm({ ...form, languagesProficiency: e.target.value })}
                   placeholder={lang === 'ar' ? 'العربية (أم)، الإنجليزية (متقدم)...' : 'Arabic (Native), English (Fluent)...'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -425,7 +425,7 @@ export const JoinUsPage: React.FC = () => {
                 <select
                   value={form.referralSource}
                   onChange={(e) => setForm({ ...form, referralSource: e.target.value })}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111726]"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white"
                 >
                   <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
                   <option value="LinkedIn">LinkedIn</option>
@@ -442,21 +442,21 @@ export const JoinUsPage: React.FC = () => {
 
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? '2. الخلفية المهنية والأدوات العملية' : '2. Professional Background & Tools'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'المسمى الوظيفي الحالي' : 'Current Job Title'}</label>
-                <input value={form.currentJobTitle} onChange={(e) => setForm({ ...form, currentJobTitle: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.currentJobTitle} onChange={(e) => setForm({ ...form, currentJobTitle: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'التخصص الرئيسي' : 'Main Specialization'}</label>
-                <input value={form.mainSpecialization} onChange={(e) => setForm({ ...form, mainSpecialization: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.mainSpecialization} onChange={(e) => setForm({ ...form, mainSpecialization: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'المستوى المهني' : 'Professional Level'}</label>
-                <select value={form.professionalLevel} onChange={(e) => setForm({ ...form, professionalLevel: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111726]">
+                <select value={form.professionalLevel} onChange={(e) => setForm({ ...form, professionalLevel: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white">
                   <option value="Junior">Junior / Entry</option>
                   <option value="Mid-Senior">Mid-Level / Specialist</option>
                   <option value="Senior">Senior / Lead</option>
@@ -465,15 +465,15 @@ export const JoinUsPage: React.FC = () => {
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'سنوات الخبرة' : 'Years of Experience'}</label>
-                <input type="number" min={0} max={50} value={form.yearsOfExperience} onChange={(e) => setForm({ ...form, yearsOfExperience: Number(e.target.value) })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent tabular-nums" />
+                <input type="number" min={0} max={50} value={form.yearsOfExperience} onChange={(e) => setForm({ ...form, yearsOfExperience: Number(e.target.value) })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent tabular-nums" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'التعليم والمؤهل الأكاديمي' : 'Education & Degree'}</label>
-                <input value={form.educationSummary} onChange={(e) => setForm({ ...form, educationSummary: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.educationSummary} onChange={(e) => setForm({ ...form, educationSummary: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'الشهادات المهنية والدورات المعتمدة' : 'Certifications & Licenses'}</label>
-                <input value={form.certificationsSummary} onChange={(e) => setForm({ ...form, certificationsSummary: e.target.value })} placeholder="PMP, CPA, CMA, AWS..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.certificationsSummary} onChange={(e) => setForm({ ...form, certificationsSummary: e.target.value })} placeholder="PMP, CPA, CMA, AWS..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium mb-1.5">
@@ -483,12 +483,12 @@ export const JoinUsPage: React.FC = () => {
                   value={form.toolsAndSoftware}
                   onChange={(e) => setForm({ ...form, toolsAndSoftware: e.target.value })}
                   placeholder={lang === 'ar' ? 'مثل: Excel متقدم، Power BI، Odoo، Figma، React، Notion...' : 'e.g. Advanced Excel, Power BI, Odoo, Figma, React, Notion'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'نبذة مهنية موجزة' : 'Professional Biography'}</label>
-                <textarea rows={3} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <textarea rows={3} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium mb-1.5">
@@ -499,7 +499,7 @@ export const JoinUsPage: React.FC = () => {
                   value={form.previousWorkSummary}
                   onChange={(e) => setForm({ ...form, previousWorkSummary: e.target.value })}
                   placeholder={lang === 'ar' ? 'اذكر المشاريع، الأنظمة، الدراسات، أو المهام التي أنجزتها سابقاً...' : 'Summarize previous companies, systems, deliverables, or client projects...'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -508,7 +508,7 @@ export const JoinUsPage: React.FC = () => {
 
         {step === 3 && (
           <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? '3. التخصصات والمهارات والأهداف' : '3. Specializations, Skills & Direction'}
             </h2>
             <div>
@@ -517,7 +517,7 @@ export const JoinUsPage: React.FC = () => {
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {SPECIALIZATIONS.map((spec) => (
-                  <label key={spec} className="flex items-center gap-2 text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-[#0F4C81]/60 transition-colors">
+                  <label key={spec} className="flex items-center gap-2 text-xs p-2 rounded-lg border border-slate-200 cursor-pointer hover:border-[#0F4C81]/60 transition-colors">
                     <input
                       type="checkbox"
                       checked={form.specializationsSelected.includes(spec)}
@@ -532,7 +532,7 @@ export const JoinUsPage: React.FC = () => {
               <label className="block text-xs font-medium mb-1.5">
                 {lang === 'ar' ? 'المهارات الرئيسية (مفصولة بفاصلة)' : 'Core Skills (comma-separated)'}
               </label>
-              <input value={form.skillsText} onChange={(e) => setForm({ ...form, skillsText: e.target.value })} placeholder="Financial Modeling, Excel, React, Project Management" className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+              <input value={form.skillsText} onChange={(e) => setForm({ ...form, skillsText: e.target.value })} placeholder="Financial Modeling, Excel, React, Project Management" className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -544,7 +544,7 @@ export const JoinUsPage: React.FC = () => {
                   value={form.desiredProjects}
                   onChange={(e) => setForm({ ...form, desiredProjects: e.target.value })}
                   placeholder={lang === 'ar' ? 'مشاريع التحول الرقمي، إعادة الهيكلة، بناء أنظمة...' : 'Digital transformation, feasibility studies, ERP systems...'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -556,7 +556,7 @@ export const JoinUsPage: React.FC = () => {
                   value={form.professionalGoals}
                   onChange={(e) => setForm({ ...form, professionalGoals: e.target.value })}
                   placeholder={lang === 'ar' ? 'القيادة التخصصية، بناء مشاريع استراتيجية، التطوير...' : 'Leading projects, expanding technical/advisory impact...'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -565,14 +565,14 @@ export const JoinUsPage: React.FC = () => {
 
         {step === 4 && (
           <div className="space-y-6">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? '4. تفضيلات التعاون وأسئلة التقييم المهني' : '4. Collaboration & Candidate Assessment'}
             </h2>
             <div>
               <label className="block text-xs font-semibold mb-2">{lang === 'ar' ? 'صيغة التعاون المفضلة' : 'Collaboration Types'}</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {WORK_TYPES.map((wt) => (
-                  <label key={wt} className="flex items-center gap-2 text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-[#0F4C81]/60 transition-colors">
+                  <label key={wt} className="flex items-center gap-2 text-xs p-2 rounded-lg border border-slate-200 cursor-pointer hover:border-[#0F4C81]/60 transition-colors">
                     <input
                       type="checkbox"
                       checked={form.workTypes.includes(wt)}
@@ -587,7 +587,7 @@ export const JoinUsPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'موقع العمل' : 'Work Mode'}</label>
-                <select value={form.workLocationPreference} onChange={(e) => setForm({ ...form, workLocationPreference: e.target.value as 'remote' | 'onsite' | 'hybrid' })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111726]">
+                <select value={form.workLocationPreference} onChange={(e) => setForm({ ...form, workLocationPreference: e.target.value as 'remote' | 'onsite' | 'hybrid' })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white">
                   <option value="remote">Remote</option>
                   <option value="onsite">Onsite</option>
                   <option value="hybrid">Hybrid</option>
@@ -595,7 +595,7 @@ export const JoinUsPage: React.FC = () => {
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'وقت التفرغ والبدء' : 'Availability'}</label>
-                <input value={form.availability} onChange={(e) => setForm({ ...form, availability: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.availability} onChange={(e) => setForm({ ...form, availability: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'الساعات المتاحة أسبوعياً' : 'Weekly Hours Available'}</label>
@@ -603,21 +603,21 @@ export const JoinUsPage: React.FC = () => {
                   value={form.weeklyHoursAvailable}
                   onChange={(e) => setForm({ ...form, weeklyHoursAvailable: e.target.value })}
                   placeholder={lang === 'ar' ? 'مثلاً: 15 - 40 ساعة' : 'e.g. 15 - 40 hrs/week'}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? 'التعويض المتوقع (اختياري)' : 'Expected Compensation'}</label>
-                <input value={form.expectedCompensation} onChange={(e) => setForm({ ...form, expectedCompensation: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.expectedCompensation} onChange={(e) => setForm({ ...form, expectedCompensation: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="pt-4 border-t border-slate-100 space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900">
                   {lang === 'ar' ? 'أسئلة المقابلة المبدئية' : 'Initial Assessment Questions'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500">
                   {lang === 'ar'
                     ? 'تساعدنا إجاباتك الصريحة على تقييم طريقة تفكيرك وإيجاد المساحة الأنسب لك داخل الأبرز.'
                     : 'Thoughtful answers help our leadership understand your mindset and match you with meaningful engagements.'}
@@ -627,40 +627,40 @@ export const JoinUsPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? '1. لماذا ترغب بالانضمام إلى الأبرز؟' : '1. Why do you want to join ABRAZ?'}</label>
-                  <textarea rows={2} value={form.whyJoin} onChange={(e) => setForm({ ...form, whyJoin: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.whyJoin} onChange={(e) => setForm({ ...form, whyJoin: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">{lang === 'ar' ? '2. ما القيمة العملية التي يمكنك إضافتها؟' : '2. What practical value can you contribute?'}</label>
-                  <textarea rows={2} value={form.valueContribution} onChange={(e) => setForm({ ...form, valueContribution: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.valueContribution} onChange={(e) => setForm({ ...form, valueContribution: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">
                     {lang === 'ar' ? '3. ما الذي يميز أسلوب عملك وخبرتك عن غيرك؟' : '3. What differentiates your work ethic & expertise?'}
                   </label>
-                  <textarea rows={2} value={form.differentiator} onChange={(e) => setForm({ ...form, differentiator: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.differentiator} onChange={(e) => setForm({ ...form, differentiator: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">
                     {lang === 'ar' ? '4. ما أبرز إنجاز أو مشروع تفتخر به وما كانت نتيجته؟' : '4. What is your proudest professional achievement & result?'}
                   </label>
-                  <textarea rows={2} value={form.proudestAchievement} onChange={(e) => setForm({ ...form, proudestAchievement: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.proudestAchievement} onChange={(e) => setForm({ ...form, proudestAchievement: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">
                     {lang === 'ar' ? '5. صف تحدياً عملياً صعباً واجهته وكيف حللته؟' : '5. Describe a complex problem you faced and how you solved it'}
                   </label>
-                  <textarea rows={2} value={form.problemSolvingExample} onChange={(e) => setForm({ ...form, problemSolvingExample: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.problemSolvingExample} onChange={(e) => setForm({ ...form, problemSolvingExample: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">
                     {lang === 'ar' ? '6. كيف تتعامل مع العمل الجماعي وضغط المواعيد؟' : '6. How do you handle team collaboration & tight deadlines?'}
                   </label>
-                  <textarea rows={2} value={form.teamworkStyle} onChange={(e) => setForm({ ...form, teamworkStyle: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <textarea rows={2} value={form.teamworkStyle} onChange={(e) => setForm({ ...form, teamworkStyle: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
               </div>
 
               {(data?.dynamicForms?.join_us?.fields?.length ?? 0) > 0 && (
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div className="pt-4 border-t border-slate-100">
                   <DynamicFieldsRenderer
                     lang={lang}
                     fields={data?.dynamicForms?.join_us?.fields}
@@ -675,52 +675,52 @@ export const JoinUsPage: React.FC = () => {
 
         {step === 5 && (
           <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? '5. الروابط المهنية والسيرة الذاتية والمرفقات' : '5. Professional Links, CV & Attachments'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium mb-1.5">LinkedIn URL</label>
-                <input value={form.linkedin} onChange={(e) => setForm({ ...form, linkedin: e.target.value })} placeholder="https://www.linkedin.com/in/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.linkedin} onChange={(e) => setForm({ ...form, linkedin: e.target.value })} placeholder="https://www.linkedin.com/in/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">
                   {lang === 'ar' ? 'صفحة الانستا (Instagram)' : 'Instagram Profile URL / @handle'}
                 </label>
-                <input value={form.instagram} onChange={(e) => setForm({ ...form, instagram: e.target.value })} placeholder="https://instagram.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.instagram} onChange={(e) => setForm({ ...form, instagram: e.target.value })} placeholder="https://instagram.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">
                   {lang === 'ar' ? 'صفحة GitHub (إن وجدت)' : 'GitHub Profile URL (if available)'}
                 </label>
-                <input value={form.github} onChange={(e) => setForm({ ...form, github: e.target.value })} placeholder="https://github.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.github} onChange={(e) => setForm({ ...form, github: e.target.value })} placeholder="https://github.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">
                   {lang === 'ar' ? 'معرض الأعمال / Behance' : 'Portfolio / Behance URL'}
                 </label>
-                <input value={form.portfolio} onChange={(e) => setForm({ ...form, portfolio: e.target.value })} placeholder="https://..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.portfolio} onChange={(e) => setForm({ ...form, portfolio: e.target.value })} placeholder="https://..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">
                   {lang === 'ar' ? 'الموقع الإلكتروني الشخصي (إن وجد)' : 'Personal Website (if available)'}
                 </label>
-                <input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="https://..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="https://..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1.5">
                   {lang === 'ar' ? 'حساب منصة X (إن وجد)' : 'X Profile (if available)'}
                 </label>
-                <input value={form.x} onChange={(e) => setForm({ ...form, x: e.target.value })} placeholder="https://x.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={form.x} onChange={(e) => setForm({ ...form, x: e.target.value })} placeholder="https://x.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
               </div>
             </div>
 
-            <div className="p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+            <div className="p-6 rounded-xl border border-dashed border-slate-300 text-center space-y-3">
               <Upload className="w-6 h-6 mx-auto text-cyan-500" />
-              <div className="text-sm font-medium text-slate-900 dark:text-white">
+              <div className="text-sm font-medium text-slate-900">
                 {lang === 'ar' ? 'رفع السيرة الذاتية (PDF / DOCX — بحد أقصى 25MB، تُحفظ بسرية للإدارة فقط)' : 'Upload CV (PDF / DOCX — Max 25MB, stored privately)'}
               </div>
-              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer">
+              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{uploadingCv ? (lang === 'ar' ? 'جاري الرفع...' : 'Uploading...') : lang === 'ar' ? 'اختيار ملف السيرة الذاتية' : 'Select CV File'}</span>
                 <input type="file" accept=".pdf,.doc,.docx" onChange={handleCvUpload} className="hidden" />
@@ -757,8 +757,8 @@ export const JoinUsPage: React.FC = () => {
               />
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1322]/80 space-y-3">
-              <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+              <div className="text-xs font-semibold text-slate-700">
                 {lang === 'ar' ? 'تعريف صوتي مختصر (اختياري — يُحفظ بسرية لفريق التوظيف)' : 'Optional Voice Introduction (Private for HR Review)'}
               </div>
               <VoicePill
@@ -770,7 +770,7 @@ export const JoinUsPage: React.FC = () => {
               {voiceMessages.map((v, idx) => (
                 <div
                   key={v.id}
-                  className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D18]"
+                  className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-white"
                 >
                   <audio controls src={v.url} className="h-8 flex-1 min-w-[180px]" />
                   <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
@@ -793,10 +793,10 @@ export const JoinUsPage: React.FC = () => {
 
         {step === 6 && (
           <div className="space-y-4 text-sm">
-            <h2 className="font-bold text-slate-950 dark:text-white">
+            <h2 className="font-bold text-slate-950">
               {lang === 'ar' ? '6. مراجعة الطلب قبل الإرسال' : '6. Review Application Summary'}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div><span className="text-slate-400">{lang === 'ar' ? 'الاسم:' : 'Name:'}</span> {form.fullNameEn || form.fullNameAr}</div>
               <div><span className="text-slate-400">{lang === 'ar' ? 'البريد:' : 'Email:'}</span> {form.email}</div>
               <div><span className="text-slate-400">{lang === 'ar' ? 'الهاتف:' : 'Phone:'}</span> {form.phone}</div>
@@ -832,12 +832,12 @@ export const JoinUsPage: React.FC = () => {
         )}
 
         {/* Navigation Controls */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
           <button
             type="button"
             disabled={step === 1}
             onClick={() => goToStep(Math.max(1, step - 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40"
           >
             <PrevIcon className="w-4 h-4" />
             <span>{lang === 'ar' ? 'السابق' : 'Previous'}</span>
@@ -853,7 +853,7 @@ export const JoinUsPage: React.FC = () => {
                 }
                 goToStep(Math.min(6, step + 1));
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 hover:bg-[#0F4C81] text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold"
             >
               <span>{lang === 'ar' ? 'التالي' : 'Next Step'}</span>
               <NextIcon className="w-4 h-4" />

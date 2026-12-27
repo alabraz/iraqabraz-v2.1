@@ -201,6 +201,13 @@ const EXPECTED_BUCKETS = [
   'company-documents',
   'payment-qrs',
   'payment-receipts',
+  'portfolio-public',
+  'portfolio-internal',
+  'public-assets',
+  'project-previews',
+  'client-logos',
+  'brand-identities',
+  'internal-documents',
 ];
 
 /**
@@ -1594,7 +1601,9 @@ export async function uploadFileToSupabaseStorage(input: {
     | 'customer-attachments'
     | 'company-documents'
     | 'payment-qrs'
-    | 'payment-receipts';
+    | 'payment-receipts'
+    | 'portfolio-public'
+    | 'portfolio-internal';
   objectPath: string;
   mimeType: string;
   buffer: Buffer;

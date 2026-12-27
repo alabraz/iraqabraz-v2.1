@@ -33,6 +33,9 @@ import {
   type AuthenticatedRequest,
   type StoredClientAccount,
 } from './server/auth.ts';
+import { createGeocodeRouter } from './server/geocodeRoutes.ts';
+import { createTeamAuthRouter } from './server/teamAuthRoutes.ts';
+import { createQrAuthRouter } from './server/qrAuthRoutes.ts';
 import {
   ensureStorageDirectories,
   saveValidatedBase64Upload,
@@ -64,6 +67,9 @@ import {
 } from './server/supabase.ts';
 import { runSupabaseMigration } from './server/migrateJsonToSupabase.ts';
 import { registerBrandingAndDocumentRoutes } from './server/brandingDocumentsRoutes.ts';
+import { registerPortfolioSystemRoutes } from './server/portfolioSystemRoutes.ts';
+import { registerArchitectureRoutes } from './server/architectureRoutes.ts';
+import { normalizeCorporateExperience } from './src/utils/corporateExperience.ts';
 import type {
   AdminRole,
   ClientAccountPublic,
@@ -493,8 +499,12 @@ async function startServer() {
       '/team',
       '/join',
       '/services',
+      '/methodology',
       '/systems',
       '/portfolio',
+      '/partners',
+      '/brand-identities',
+      '/insights',
       '/courses',
       '/library',
       '/pricing',
@@ -503,17 +513,38 @@ async function startServer() {
       '/privacy',
       '/cookies',
     ];
+    const serviceUrls = (db.services || [])
+      .filter((s) => s.isVisible && (s.publicationStatus || 'published') === 'published' && s.slug)
+      .map((s) => `/services/${s.slug}`);
+    const articleUrls = (db.articles || [])
+      .filter((a) => a.status === 'published' && a.slug)
+      .map((a) => `/insights/${a.slug}`);
     const teamUrls = db.team
       .filter((m) => m.status === 'published')
       .map((m) => `/team/${m.slug}`);
     const portfolioUrls = db.portfolio
-      .filter((p) => p.isVisible)
+      .filter((p) => p.isVisible && !p.isArchived)
       .map((p) => `/portfolio/${p.slug}`);
+    const partnerUrls = (db.portfolioClients || [])
+      .filter((c) => c.isPublic && !c.isArchived)
+      .map((c) => `/partners/${c.slug}`);
+    const brandUrls = (db.brandIdentities || [])
+      .filter((b) => b.isPublic && !b.isArchived)
+      .map((b) => `/brand-identities/${b.slug}`);
     const libraryUrls = db.libraryItems
       .filter((i) => i.approvalStatus === 'approved' && i.accessLevel === 'public')
       .map((i) => `/library/${i.slug}`);
 
-    const allUrls = [...staticPaths, ...teamUrls, ...portfolioUrls, ...libraryUrls];
+    const allUrls = [
+      ...staticPaths,
+      ...serviceUrls,
+      ...articleUrls,
+      ...teamUrls,
+      ...portfolioUrls,
+      ...partnerUrls,
+      ...brandUrls,
+      ...libraryUrls,
+    ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls
       .map((u) => `  <url><loc>${base}${u}</loc></url>`)
       .join('\n')}\n</urlset>`;
@@ -2154,15 +2185,20 @@ async function startServer() {
     res.status(410).json({ error: 'Client portal sessions are disabled.' });
   });
 
-  // ================= TEAM PORTAL AUTH & WORKSPACE (PERMANENTLY DISABLED PER SINGLE-ADMIN POLICY) =================
+  // ================= SMART ADDRESS GEOCODING PROXY, TEAM ACCOUNTS & QR GOOGLE AUTH =================
+  app.use(createGeocodeRouter());
+  app.use(createTeamAuthRouter());
+  app.use(createQrAuthRouter());
+
+  // Legacy team-portal paths disabled; use /api/team/auth/* and /api/team/me instead.
   app.all('/api/team-auth/*', (_req, res) => {
-    res.status(410).json({ error: 'Team member portal logins are permanently disabled.' });
+    res.status(410).json({ error: 'Legacy team auth endpoint removed. Use /api/team/auth/*.' });
   });
   app.all('/api/team-portal/*', (_req, res) => {
-    res.status(410).json({ error: 'Team member portal access is permanently disabled.' });
+    res.status(410).json({ error: 'Legacy team portal endpoint removed. Use /api/team/me.' });
   });
   app.all('/api/team-portal', (_req, res) => {
-    res.status(410).json({ error: 'Team member portal access is permanently disabled.' });
+    res.status(410).json({ error: 'Legacy team portal endpoint removed. Use /api/team/me.' });
   });
 
   // ================= AUTH API (SUPABASE AUTH SINGLE SUPER_ADMIN) =================
@@ -2491,6 +2527,16 @@ async function startServer() {
       cookieBannerConfig: db.cookieBannerConfig,
       contactMessages: db.contactMessages,
       testimonials: db.testimonials,
+      portfolioClients: db.portfolioClients || [],
+      brandIdentities: db.brandIdentities || [],
+      portfolioAssets: db.portfolioAssets || [],
+      serviceCategories: db.serviceCategories || [],
+      methodologyStages: db.methodologyStages || [],
+      contentCategories: db.contentCategories || [],
+      articles: db.articles || [],
+      digitalProducts: db.digitalProducts || [],
+      dataAuditLogs: (db.dataAuditLogs || []).slice(0, 200),
+      corporateExperience: normalizeCorporateExperience(db.corporateExperience),
       adminUsers: await fetchSingleSuperAdminSummary(),
       activityLogs: db.activityLogs,
       notifications: db.notifications,
@@ -2501,6 +2547,12 @@ async function startServer() {
 
   // Register Branding & Identity + Document Management / PDF Export routes
   registerBrandingAndDocumentRoutes(app);
+
+  // Register Portfolio, Projects, Partners & Brand Identity Library CMS routes
+  registerPortfolioSystemRoutes(app);
+
+  // Register Business Data Architecture, Methodology, Rich Services, Insights & Governance routes
+  registerArchitectureRoutes(app);
 
   // Protected private file download/view (with HTTP Range audio/video support)
   app.get('/api/files/private/:filename', requireAuth(), (req: AuthenticatedRequest, res) => {

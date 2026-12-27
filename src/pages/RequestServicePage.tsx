@@ -27,6 +27,7 @@ import {
   sanitizeCustomerFacingError,
 } from '../utils/whatsapp';
 import { ContactChannelSelector } from '../components/intake/ContactChannelSelector';
+import { SmartAddressField, type StructuredAddress } from '../components/ui/SmartAddressField';
 
 const SERVICE_OPTIONS = [
   { id: 'websites', ar: 'موقع إلكتروني / منصة ويب', en: 'Website / Digital Platform' },
@@ -125,13 +126,34 @@ export const RequestServicePage: React.FC = () => {
   const [voiceMessages, setVoiceMessages] = useState<VoiceMessageAttachment[]>([]);
   const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
   const [customSummaryOverride, setCustomSummaryOverride] = useState('');
+  const [structuredAddress, setStructuredAddress] = useState<StructuredAddress | null>(null);
 
   useEffect(() => {
     if (preselectedService) {
       setServiceCategory(preselectedService);
       setPreselectedService('');
     }
-  }, [preselectedService, setPreselectedService]);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const qService = params.get('service');
+      const qProject = params.get('project');
+      if (qService && SERVICE_OPTIONS.some((opt) => opt.id === qService)) {
+        setServiceCategory(qService);
+      }
+      if (qProject) {
+        setDynamicDetails((prev) => {
+          if (typeof prev.projectNotes === 'string' && prev.projectNotes.trim()) return prev;
+          return {
+            ...prev,
+            projectNotes:
+              lang === 'ar'
+                ? `طلب خدمة مشابهة للمرجع: ${qProject}`
+                : `Inquiry for a service similar to reference: ${qProject}`,
+          };
+        });
+      }
+    }
+  }, [preselectedService, setPreselectedService, lang]);
 
   const goToStep = (next: number) => {
     setStep(next);
@@ -253,7 +275,14 @@ export const RequestServicePage: React.FC = () => {
           visitorId,
           customer,
           serviceCategory,
-          dynamicDetails,
+          dynamicDetails: structuredAddress
+            ? {
+                ...dynamicDetails,
+                verifiedAddress: structuredAddress.displayName,
+                addressCoordinates: `${structuredAddress.latitude},${structuredAddress.longitude}`,
+              }
+            : dynamicDetails,
+          structuredAddress: structuredAddress || undefined,
           attachments: uploadedFiles,
           attachmentUrls: uploadedFiles.map((f) => f.url),
           voiceMessages,
@@ -294,14 +323,14 @@ export const RequestServicePage: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex items-center gap-3">
             <BrandMark size="md" framed />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
               {t(UI_TEXT.nav.request, lang)}
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white text-balance">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 text-balance">
             {lang === 'ar' ? 'بوابة طلب الخدمة الذكية' : 'Adaptive Service Request'}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
             {lang === 'ar'
               ? 'تتكيف الحقول والاستفسارات تلقائياً حسب نوع الخدمة وطبيعة عملكم لتجهيز عرض فني ومالي دقيق.'
               : 'Questions adapt dynamically based on your selected service discipline and company stage to prepare a precise technical & financial proposal.'}
@@ -322,26 +351,26 @@ export const RequestServicePage: React.FC = () => {
             type="button"
             onClick={() => s.n < step && goToStep(s.n)}
             className={`p-3 rounded-xl border text-start transition-colors ${
-              step === s.n
-                ? 'border-[#0F4C81] dark:border-blue-500 bg-[#0F4C81]/5 dark:bg-blue-500/10 text-slate-950 dark:text-white font-semibold'
-                : step > s.n
-                ? 'border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20'
-                : 'border-slate-200 dark:border-slate-800 text-slate-400 cursor-default'
-            }`}
+ step === s.n
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 text-slate-950 font-semibold'
+ : step > s.n
+ ? 'border-emerald-300 text-emerald-700 cursor-pointer hover:bg-emerald-50/40 '
+ : 'border-slate-200 text-slate-400 cursor-default'
+ }`}
           >
             <div className="flex items-center justify-between font-mono text-[11px] tabular-nums mb-0.5">
               <span>0{s.n}</span>
-              {step > s.n && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
+              {step > s.n && <Check className="w-3.5 h-3.5 text-emerald-600" />}
             </div>
             <div className="truncate">{lang === 'ar' ? s.ar : s.en}</div>
           </button>
         ))}
       </div>
 
-      <RevealSection immediate className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-6 shadow-xs">
+      <RevealSection immediate className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white space-y-6 shadow-xs">
         {step === 1 && (
           <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? 'أولاً: معلومات التواصل الأساسية' : '1. Primary Client Details'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -352,7 +381,7 @@ export const RequestServicePage: React.FC = () => {
                   type="text"
                   value={customer.fullName}
                   onChange={(e) => setCustomer((p) => ({ ...p, fullName: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -363,7 +392,7 @@ export const RequestServicePage: React.FC = () => {
                   type="text"
                   value={customer.companyName}
                   onChange={(e) => setCustomer((p) => ({ ...p, companyName: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -373,7 +402,7 @@ export const RequestServicePage: React.FC = () => {
                   type="tel"
                   value={customer.phone}
                   onChange={(e) => setCustomer((p) => ({ ...p, phone: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -382,7 +411,7 @@ export const RequestServicePage: React.FC = () => {
                   type="tel"
                   value={customer.whatsapp}
                   onChange={(e) => setCustomer((p) => ({ ...p, whatsapp: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -392,7 +421,7 @@ export const RequestServicePage: React.FC = () => {
                   type="email"
                   value={customer.email}
                   onChange={(e) => setCustomer((p) => ({ ...p, email: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -404,7 +433,7 @@ export const RequestServicePage: React.FC = () => {
                   onChange={(e) =>
                     setCustomer((p) => ({ ...p, preferredContact: e.target.value as 'whatsapp' | 'email' | 'phone' }))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 >
                   <option value="whatsapp">WhatsApp</option>
                   <option value="email">Email</option>
@@ -417,7 +446,7 @@ export const RequestServicePage: React.FC = () => {
                   type="text"
                   value={customer.country}
                   onChange={(e) => setCustomer((p) => ({ ...p, country: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div>
@@ -426,32 +455,47 @@ export const RequestServicePage: React.FC = () => {
                   type="text"
                   value={customer.city}
                   onChange={(e) => setCustomer((p) => ({ ...p, city: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium mb-1">
-                  {lang === 'ar' ? 'العنوان (اختياري)' : 'Street Address (Optional)'}
-                </label>
-                <input
-                  type="text"
+                <SmartAddressField
                   value={customer.address}
-                  onChange={(e) => setCustomer((p) => ({ ...p, address: e.target.value }))}
-                  placeholder={lang === 'ar' ? 'المحافظة، المنطقة، الشارع أو أقرب نقطة دالة' : 'City, district, street address'}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  selectedAddress={structuredAddress}
+                  onChange={(nextText, nextAddr) => {
+                    setStructuredAddress(nextAddr);
+                    setCustomer((p) => ({
+                      ...p,
+                      address: nextText,
+                      ...(nextAddr
+                        ? {
+                            country: nextAddr.country || p.country,
+                            city: nextAddr.city || p.city,
+                          }
+                        : {}),
+                    }));
+                  }}
+                  lang={lang}
+                  label={lang === 'ar' ? 'العنوان الذكي (اختياري)' : 'Smart Street Address (Optional)'}
+                  placeholder={
+                    lang === 'ar'
+                      ? 'ابحث عن الشارع أو الحي أو المدينة (3 أحرف على الأقل)'
+                      : 'Search street, district, or city (min 3 characters)'
+                  }
+                  testId="request-smart-address"
                 />
               </div>
             </div>
 
             {/* Company / Client Website & Social Channels */}
-            <div className="pt-5 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="pt-5 border-t border-slate-100 space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900">
                   {lang === 'ar'
                     ? 'الموقع الإلكتروني وحسابات شركتكم أو مشروعكم (اختياري)'
                     : 'Your Company Website & Digital Channels (Optional)'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500">
                   {lang === 'ar'
                     ? 'تساعدنا هذه الروابط على دراسة موقعكم وحضوركم الرقمي قبل التواصل وتقديم المقترح.'
                     : 'Sharing your official website and channels helps us review your current digital footprint before our consultation.'}
@@ -460,7 +504,7 @@ export const RequestServicePage: React.FC = () => {
 
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-medium mb-1">
-                  <Globe className="w-3.5 h-3.5 text-[#0F4C81] dark:text-blue-400" />
+                  <Globe className="w-3.5 h-3.5 text-[#0F4C81]" />
                   <span>
                     {lang === 'ar'
                       ? 'الموقع الإلكتروني للشركة أو المشروع (إن وُجد)'
@@ -473,7 +517,7 @@ export const RequestServicePage: React.FC = () => {
                   value={customer.websiteUrl}
                   onChange={(e) => setCustomer((p) => ({ ...p, websiteUrl: e.target.value }))}
                   placeholder="https://example.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
 
@@ -489,7 +533,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.instagramUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, instagramUrl: e.target.value }))}
                     placeholder="https://instagram.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -501,7 +545,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.xUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, xUrl: e.target.value }))}
                     placeholder="https://x.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -513,7 +557,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.facebookUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, facebookUrl: e.target.value }))}
                     placeholder="https://facebook.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -525,7 +569,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.whatsappChannelUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, whatsappChannelUrl: e.target.value }))}
                     placeholder="https://whatsapp.com/channel/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -537,7 +581,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.tiktokUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, tiktokUrl: e.target.value }))}
                     placeholder="https://tiktok.com/@..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -549,7 +593,7 @@ export const RequestServicePage: React.FC = () => {
                     value={customer.linkedinUrl}
                     onChange={(e) => setCustomer((p) => ({ ...p, linkedinUrl: e.target.value }))}
                     placeholder="https://linkedin.com/company/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
@@ -559,19 +603,19 @@ export const RequestServicePage: React.FC = () => {
 
         {step === 2 && (
           <div className="space-y-6">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? 'ثانياً: أسئلة نطاق الخدمة والتحليل المبدئي' : '2. Service Scope & Strategic Discovery'}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="sm:col-span-1">
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                   {lang === 'ar' ? 'تصنيف الخدمة المطلوبة' : 'Service Category'}
                 </label>
                 <select
                   value={serviceCategory}
                   onChange={(e) => setServiceCategory(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm font-semibold"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -587,7 +631,7 @@ export const RequestServicePage: React.FC = () => {
                 <select
                   value={strDetail('businessStage')}
                   onChange={(e) => setField('businessStage', e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 >
                   <option value="">{lang === 'ar' ? 'اختر المرحلة...' : 'Select stage...'}</option>
                   <option value="Startup / New Idea">{lang === 'ar' ? 'فكرة أو مشروع ناشئ' : 'Startup / New Idea'}</option>
@@ -603,7 +647,7 @@ export const RequestServicePage: React.FC = () => {
                 <select
                   value={strDetail('urgencyLevel')}
                   onChange={(e) => setField('urgencyLevel', e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
                 >
                   <option value="">{lang === 'ar' ? 'اختر الأولوية...' : 'Select priority...'}</option>
                   <option value="Urgent (Immediate)">{lang === 'ar' ? 'عاجل — نحتاج البدء فوراً' : 'Urgent — Immediate Kickoff'}</option>
@@ -615,13 +659,13 @@ export const RequestServicePage: React.FC = () => {
 
             {/* Dynamic Adaptive Fields by Category */}
             {serviceCategory === 'websites' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div>
                   <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نوع الموقع المطلوب' : 'Website Type'}</label>
                   <select
                     value={strDetail('websiteType')}
                     onChange={(e) => setField('websiteType', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
                     <option value="Corporate">Corporate / Company</option>
@@ -637,7 +681,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('estimatedPages')}
                     onChange={(e) => setField('estimatedPages', e.target.value)}
                     placeholder="e.g. 5 - 12 pages"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -647,7 +691,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('languages')}
                     onChange={(e) => setField('languages', e.target.value)}
                     placeholder="Arabic + English"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -657,7 +701,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('hostingStatus')}
                     onChange={(e) => setField('hostingStatus', e.target.value)}
                     placeholder={lang === 'ar' ? 'أمتلك استضافة هوستنجر / أحتاج استشارة' : 'Own Hostinger / Need setup'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -669,21 +713,21 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('hasExistingContent')}
                     onChange={(e) => setField('hasExistingContent', e.target.value)}
                     placeholder={lang === 'ar' ? 'نعم جاهزة / نحتاج إعداد المحتوى والهوية' : 'Ready / Need copywriting & visual identity'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
             )}
 
             {(serviceCategory === 'erp_systems' || serviceCategory === 'digital') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div>
                   <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'طبيعة النشاط التجاري' : 'Business Industry'}</label>
                   <input
                     type="text"
                     value={strDetail('industry')}
                     onChange={(e) => setField('industry', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -692,7 +736,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('usersAndBranches')}
                     onChange={(e) => setField('usersAndBranches', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -701,7 +745,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('requiredModules')}
                     onChange={(e) => setField('requiredModules', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -710,7 +754,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('deploymentModel')}
                     onChange={(e) => setField('deploymentModel', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -721,21 +765,21 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('integrationNeeds')}
                     onChange={(e) => setField('integrationNeeds', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
             )}
 
             {(serviceCategory === 'feasibility_studies' || serviceCategory === 'financial') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div>
                   <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نوع المشروع الاستثماري' : 'Project Sector & Type'}</label>
                   <input
                     type="text"
                     value={strDetail('projectSector')}
                     onChange={(e) => setField('projectSector', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -743,7 +787,7 @@ export const RequestServicePage: React.FC = () => {
                   <select
                     value={strDetail('projectStage')}
                     onChange={(e) => setField('projectStage', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
                     <option value="Idea">{lang === 'ar' ? 'فكرة جديدة' : 'Concept / Pre-seed'}</option>
@@ -757,7 +801,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('estimatedCapital')}
                     onChange={(e) => setField('estimatedCapital', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -767,7 +811,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('studyScope')}
                     onChange={(e) => setField('studyScope', e.target.value)}
                     placeholder="Market + Financial + Technical"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -778,21 +822,21 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('financialObjective')}
                     onChange={(e) => setField('financialObjective', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
             )}
 
             {(serviceCategory === 'consulting' || serviceCategory === 'administrative' || serviceCategory === 'training') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div>
                   <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'التحدي الرئيسي أو الهدف' : 'Core Challenge / Objective'}</label>
                   <input
                     type="text"
                     value={strDetail('coreChallenge')}
                     onChange={(e) => setField('coreChallenge', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -801,7 +845,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('teamSize')}
                     onChange={(e) => setField('teamSize', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -812,14 +856,14 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('expectedOutcome')}
                     onChange={(e) => setField('expectedOutcome', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
             )}
 
             {serviceCategory === 'design_branding' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div>
                   <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نطاق التصميم المطلوب' : 'Design Deliverables Needed'}</label>
                   <input
@@ -827,7 +871,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('designScope')}
                     onChange={(e) => setField('designScope', e.target.value)}
                     placeholder="Logo, Brand Guidelines, UI/UX"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
@@ -836,7 +880,7 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('targetAudience')}
                     onChange={(e) => setField('targetAudience', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -847,19 +891,19 @@ export const RequestServicePage: React.FC = () => {
                     type="text"
                     value={strDetail('brandDirection')}
                     onChange={(e) => setField('brandDirection', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
             )}
 
             {/* Strategic Discovery Questions for Every Service Requester */}
-            <div className="pt-5 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="pt-5 border-t border-slate-100 space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900">
                   {lang === 'ar' ? 'أسئلة التشخيص وفهم الاحتياج' : 'Strategic Project Discovery Questions'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500">
                   {lang === 'ar'
                     ? 'إجاباتك تساعد فريق الأبرز على اقتراح الحل الأنسب زمنياً ومالياً دون إضاعة وقتك.'
                     : 'Your answers allow ABRAZ specialists to recommend the right solution scope and investment structure.'}
@@ -878,7 +922,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('primaryGoal')}
                     onChange={(e) => setField('primaryGoal', e.target.value)}
                     placeholder={lang === 'ar' ? 'مثال: تنظيم الحسابات، زيادة المبيعات، أتمتة الطلبات، إطلاق منصة...' : 'e.g. streamline accounting, scale sales, automate workflows, launch platform'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -893,7 +937,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('currentChallenges')}
                     onChange={(e) => setField('currentChallenges', e.target.value)}
                     placeholder={lang === 'ar' ? 'اشرح لنا التحديات التي تعيق العمل حالياً...' : 'Describe the pain points slowing down your current operations...'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -908,7 +952,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('targetMarket')}
                     onChange={(e) => setField('targetMarket', e.target.value)}
                     placeholder={lang === 'ar' ? 'شركات B2B / أفراد / بغداد / عموم العراق' : 'B2B, Retail consumers, Iraq, Regional'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -923,7 +967,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('currentTools')}
                     onChange={(e) => setField('currentTools', e.target.value)}
                     placeholder={lang === 'ar' ? 'Excel، نظام محاسبي، متجر إلكتروني، لا يوجد...' : 'Excel, QuickBooks, Shopify, manual tracking...'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -938,7 +982,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('successMetrics')}
                     onChange={(e) => setField('successMetrics', e.target.value)}
                     placeholder={lang === 'ar' ? 'مثال: تقليل الوقت بنسبة 50%، تقارير دقيقة...' : 'e.g. Faster reporting, higher conversion, clear KPIs'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -949,7 +993,7 @@ export const RequestServicePage: React.FC = () => {
                   <select
                     value={strDetail('decisionTimeline')}
                     onChange={(e) => setField('decisionTimeline', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
                     <option value="Immediate">{lang === 'ar' ? 'فوراً خلال هذا الأسبوع' : 'Immediately this week'}</option>
@@ -966,7 +1010,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('budgetRange')}
                     onChange={(e) => setField('budgetRange', e.target.value)}
                     placeholder={lang === 'ar' ? 'اختياري (بالدولار أو الدينار)' : 'Optional (USD or IQD)'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -977,7 +1021,7 @@ export const RequestServicePage: React.FC = () => {
                     value={strDetail('timeline')}
                     onChange={(e) => setField('timeline', e.target.value)}
                     placeholder="e.g. 3 - 6 weeks"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
 
@@ -988,7 +1032,7 @@ export const RequestServicePage: React.FC = () => {
                   <select
                     value={strDetail('referralSource')}
                     onChange={(e) => setField('referralSource', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر (اختياري)...' : 'Select (Optional)...'}</option>
                     <option value="Instagram">Instagram (@iqabraz)</option>
@@ -1010,13 +1054,13 @@ export const RequestServicePage: React.FC = () => {
                 rows={4}
                 value={strDetail('projectNotes')}
                 onChange={(e) => setField('projectNotes', e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
               />
             </div>
 
             {extraAdminFields.length > 0 && (
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+              <div className="pt-4 border-t border-slate-100 space-y-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-600">
                   {lang === 'ar' ? 'حقول إضافية مخصصة للطلب' : 'Additional Form Fields'}
                 </h3>
                 <DynamicFieldsRenderer
@@ -1032,7 +1076,7 @@ export const RequestServicePage: React.FC = () => {
 
         {step === 3 && (
           <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-950">
               {lang === 'ar' ? 'ثالثاً: المرفقات، الرسالة الصوتية، والموافقة' : '3. Reference Files, Voice Brief & Consent'}
             </h2>
 
@@ -1051,7 +1095,7 @@ export const RequestServicePage: React.FC = () => {
               }
             />
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1322]/80 space-y-3">
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
               <VoicePill
                 lang={lang}
                 reactive="mic"
@@ -1059,7 +1103,7 @@ export const RequestServicePage: React.FC = () => {
                 onRecorded={handleVoiceRecorded}
               />
               {uploadingVoice && (
-                <div className="text-xs text-cyan-600 dark:text-cyan-400">
+                <div className="text-xs text-cyan-600">
                   {lang === 'ar' ? 'جاري رفع التسجيل الصوتي...' : 'Uploading voice brief...'}
                 </div>
               )}
@@ -1068,7 +1112,7 @@ export const RequestServicePage: React.FC = () => {
                   {voiceMessages.map((v, idx) => (
                     <div
                       key={v.id}
-                      className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D18]"
+                      className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-white"
                     >
                       <audio controls src={v.shareUrl || v.url} className="h-8 flex-1 min-w-[180px]" />
                       <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
@@ -1109,7 +1153,7 @@ export const RequestServicePage: React.FC = () => {
         {step === 4 && (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+              <h2 className="text-lg font-bold text-slate-950">
                 {lang === 'ar' ? 'رابعاً: مراجعة ملخص الطلب والإرسال' : '4. Review Summary & Dispatch'}
               </h2>
               <div className="flex items-center gap-2">
@@ -1123,13 +1167,13 @@ export const RequestServicePage: React.FC = () => {
                       showToast(lang === 'ar' ? 'تعذر النسخ.' : 'Copy failed.', 'error');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
                 >
                   <Copy className="w-3.5 h-3.5 text-cyan-500" />
                   <span>{lang === 'ar' ? 'نسخ الملخص' : 'Copy Summary'}</span>
                 </button>
                 {savedRecordId && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{lang === 'ar' ? 'مسجل في النظام' : 'Saved'}</span>
                   </span>
@@ -1146,7 +1190,7 @@ export const RequestServicePage: React.FC = () => {
                 value={generatedMessage}
                 onChange={(e) => setCustomSummaryOverride(e.target.value)}
                 dir="auto"
-                className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-mono text-xs leading-relaxed"
+                className="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs leading-relaxed"
               />
             </div>
 
@@ -1209,18 +1253,18 @@ export const RequestServicePage: React.FC = () => {
               }}
             />
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               {lang === 'ar'
                 ? 'ملاحظة: عند اختيار واتساب أو البريد الإلكتروني، يتم تضمين روابط آمنة للمرفقات والتسجيلات الصوتية وفتح تطبيق المراسلة بالملخص المنظم.'
                 : 'Note: WhatsApp and Email dispatches include secure tokenized links for uploaded documents and voice notes alongside your structured brief.'}
             </p>
 
             {savedOrderMeta && (
-              <div className="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="space-y-4 pt-2 border-t border-slate-100">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div>
                     <div className="text-slate-400">{lang === 'ar' ? 'رقم الطلب الموحد:' : 'Order Reference:'}</div>
-                    <div className="font-mono font-bold text-sm text-[#0F4C81] dark:text-blue-400">
+                    <div className="font-mono font-bold text-sm text-[#0F4C81]">
                       {savedOrderMeta.requestNumber}
                     </div>
                   </div>
@@ -1228,7 +1272,7 @@ export const RequestServicePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowQrModal(true)}
-                      className="px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                      className="px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold"
                     >
                       {lang === 'ar' ? 'إرفاق إثبات دفع (ZainCash / SuperQi)' : 'Attach QR Transfer Receipt'}
                     </button>
@@ -1241,12 +1285,12 @@ export const RequestServicePage: React.FC = () => {
         )}
 
         {/* Navigation Footer */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
           <button
             type="button"
             disabled={step === 1}
             onClick={() => goToStep(Math.max(1, step - 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40"
           >
             <PrevIcon className="w-3.5 h-3.5" />
             <span>{t(UI_TEXT.actions.previous, lang)}</span>
@@ -1274,7 +1318,7 @@ export const RequestServicePage: React.FC = () => {
                 }
                 goToStep(Math.min(4, step + 1));
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold"
             >
               <span>{t(UI_TEXT.actions.next, lang)}</span>
               <NextIcon className="w-3.5 h-3.5" />

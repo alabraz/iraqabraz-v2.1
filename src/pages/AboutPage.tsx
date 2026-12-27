@@ -21,43 +21,43 @@ export const AboutPage: React.FC = () => {
       <RevealSection immediate className="max-w-3xl space-y-4">
         <div className="flex items-center gap-3">
           <BrandMark size="md" framed />
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
             {t(UI_TEXT.nav.about, lang)}
           </span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white text-balance">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 text-balance">
           {lang === 'ar' ? company.taglineAr : company.taglineEn}
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-base text-slate-600 leading-relaxed">
           {lang === 'ar' ? company.introAr : company.introEn}
         </p>
       </RevealSection>
 
       {/* Vision, Mission, Philosophy */}
       <StaggerGrid immediate className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <StaggerCard className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
-          <h2 className="text-sm font-semibold text-[#0F4C81] dark:text-blue-400 mb-3">
+        <StaggerCard className="p-6 rounded-xl border border-slate-200 bg-white">
+          <h2 className="text-sm font-semibold text-[#0F4C81] mb-3">
             {lang === 'ar' ? 'الرؤية' : 'Vision'}
           </h2>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-700 leading-relaxed">
             {lang === 'ar' ? company.visionAr : company.visionEn}
           </p>
         </StaggerCard>
 
-        <StaggerCard className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
-          <h2 className="text-sm font-semibold text-[#0F4C81] dark:text-blue-400 mb-3">
+        <StaggerCard className="p-6 rounded-xl border border-slate-200 bg-white">
+          <h2 className="text-sm font-semibold text-[#0F4C81] mb-3">
             {lang === 'ar' ? 'الرسالة' : 'Mission'}
           </h2>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-700 leading-relaxed">
             {lang === 'ar' ? company.missionAr : company.missionEn}
           </p>
         </StaggerCard>
 
-        <StaggerCard className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
-          <h2 className="text-sm font-semibold text-[#0F4C81] dark:text-blue-400 mb-3">
+        <StaggerCard className="p-6 rounded-xl border border-slate-200 bg-white">
+          <h2 className="text-sm font-semibold text-[#0F4C81] mb-3">
             {lang === 'ar' ? 'فلسفة العمل' : 'Business Philosophy'}
           </h2>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-700 leading-relaxed">
             {lang === 'ar' ? company.philosophyAr : company.philosophyEn}
           </p>
         </StaggerCard>
@@ -66,18 +66,18 @@ export const AboutPage: React.FC = () => {
       {/* Core Values */}
       <div>
         <RevealSection>
-          <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-6">
+          <h2 className="font-display text-2xl font-bold text-slate-950 mb-6">
             {lang === 'ar' ? 'القيم المؤسسية' : 'Core Values'}
           </h2>
         </RevealSection>
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {company.values.map((val, i) => (
-            <StaggerCard key={val.id} className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <StaggerCard key={val.id} className="p-5 rounded-xl border border-slate-200 bg-white">
               <div className="text-xs font-mono text-slate-400 mb-2 tabular-nums">0{i + 1}.</div>
-              <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-2">
+              <h3 className="text-base font-semibold text-slate-950 mb-2">
                 {lang === 'ar' ? val.titleAr : val.titleEn}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {lang === 'ar' ? val.descAr : val.descEn}
               </p>
             </StaggerCard>
@@ -86,20 +86,20 @@ export const AboutPage: React.FC = () => {
       </div>
 
       {/* Strategic Approach & Methodology */}
-      <RevealSection className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+      <RevealSection className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8 rounded-2xl border border-slate-200 bg-white">
         <div className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {lang === 'ar' ? 'النهج الاستراتيجي' : 'Strategic Approach'}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             {lang === 'ar' ? company.strategicApproachAr : company.strategicApproachEn}
           </p>
         </div>
         <div className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {lang === 'ar' ? 'منهجية التنفيذ' : 'Execution Methodology'}
           </h2>
-          <p className="text-sm font-medium text-[#0F4C81] dark:text-blue-400 leading-relaxed">
+          <p className="text-sm font-medium text-[#0F4C81] leading-relaxed">
             {lang === 'ar' ? company.methodologyAr : company.methodologyEn}
           </p>
         </div>
@@ -108,18 +108,18 @@ export const AboutPage: React.FC = () => {
       {/* Capabilities */}
       <div>
         <RevealSection>
-          <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-6">
+          <h2 className="font-display text-2xl font-bold text-slate-950 mb-6">
             {lang === 'ar' ? 'القدرات والخبرات التخصصية' : 'Capabilities & Core Expertise'}
           </h2>
         </RevealSection>
         <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {homepage.capabilities.map((cap) => (
-            <StaggerCard key={cap.id} className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+            <StaggerCard key={cap.id} className="p-6 rounded-xl border border-slate-200 bg-white">
               <div className="text-xs font-mono text-slate-400 mb-2">{cap.index}.</div>
-              <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-1.5">
+              <h3 className="text-base font-semibold text-slate-950 mb-1.5">
                 {lang === 'ar' ? cap.titleAr : cap.titleEn}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-slate-600">
                 {lang === 'ar' ? cap.descAr : cap.descEn}
               </p>
             </StaggerCard>

@@ -208,15 +208,15 @@ export const LibraryPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
       {/* Header */}
-      <RevealSection immediate className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-8">
+      <RevealSection immediate className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-8">
         <div className="max-w-2xl space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
             {t(UI_TEXT.nav.library, lang)}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
             {lang === 'ar' ? 'المكتبة الرقمية ومستودع المعرفة' : 'Digital Library & Knowledge Repository'}
           </h1>
-          <p className="text-base text-slate-600 dark:text-slate-300">
+          <p className="text-base text-slate-600">
             {lang === 'ar'
               ? 'دراسات الجدوى، الأطر الإدارية، النماذج المالية، والأبحاث التطبيقية من إعداد فريق الأبرز.'
               : 'Published research briefs, financial frameworks, structured templates, and case documentation from ABRAZ.'}
@@ -226,7 +226,7 @@ export const LibraryPage: React.FC = () => {
         <MagneticButton
           type="button"
           onClick={() => setShowSubmitModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors shrink-0 self-start lg:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors shrink-0 self-start lg:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{lang === 'ar' ? 'تقديم مساهمة معرفية' : 'Submit Contribution'}</span>
@@ -271,7 +271,7 @@ export const LibraryPage: React.FC = () => {
                   ? 'ابحث بالعنوان، المؤلف، الوسوم، أو الوصف...'
                   : 'Search title, author, tags, or summary...'
               }
-              className="w-full ps-10 pe-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+              className="w-full ps-10 pe-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
             />
           </div>
 
@@ -280,7 +280,7 @@ export const LibraryPage: React.FC = () => {
               value={selectedCat}
               onChange={(e) => setSelectedCat(e.target.value)}
               aria-label={lang === 'ar' ? 'التصنيف' : 'Category'}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-sm text-slate-800 dark:text-slate-200"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-800"
             >
               <option value="all">{lang === 'ar' ? 'جميع التصنيفات' : 'All Categories'}</option>
               {data.libraryCategories.map((c) => (
@@ -296,7 +296,7 @@ export const LibraryPage: React.FC = () => {
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               aria-label={lang === 'ar' ? 'نوع الملف' : 'File Type'}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-sm text-slate-800 dark:text-slate-200"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-800"
             >
               <option value="all">{lang === 'ar' ? 'كل الصيغ' : 'All Formats'}</option>
               <option value="pdf">PDF</option>
@@ -313,10 +313,10 @@ export const LibraryPage: React.FC = () => {
               onClick={() => setViewMode('grid')}
               aria-label="Grid View"
               className={`p-2.5 rounded-lg border transition-colors ${
-                viewMode === 'grid'
-                  ? 'bg-slate-900 dark:bg-blue-600 text-white border-transparent'
-                  : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
-              }`}
+ viewMode === 'grid'
+ ? 'bg-slate-900 text-white border-transparent'
+ : 'border-slate-200 text-slate-600 '
+ }`}
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -325,10 +325,10 @@ export const LibraryPage: React.FC = () => {
               onClick={() => setViewMode('list')}
               aria-label="List View"
               className={`p-2.5 rounded-lg border transition-colors ${
-                viewMode === 'list'
-                  ? 'bg-slate-900 dark:bg-blue-600 text-white border-transparent'
-                  : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
-              }`}
+ viewMode === 'list'
+ ? 'bg-slate-900 text-white border-transparent'
+ : 'border-slate-200 text-slate-600 '
+ }`}
             >
               <List className="w-4 h-4" />
             </button>
@@ -336,17 +336,17 @@ export const LibraryPage: React.FC = () => {
         </div>
 
         {/* Sort Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-[#111726] border border-slate-200 dark:border-slate-800 w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200 w-fit">
           {sortTabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setSortTab(tab.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                sortTab === tab.id
-                  ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-              }`}
+ sortTab === tab.id
+ ? 'bg-white text-slate-950 shadow-xs'
+ : 'text-slate-600 hover:text-slate-950 '
+ }`}
             >
               {lang === 'ar' ? tab.ar : tab.en}
             </button>
@@ -356,9 +356,9 @@ export const LibraryPage: React.FC = () => {
 
       {/* Results */}
       {filteredItems.length === 0 ? (
-        <div className="p-14 text-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2">
+        <div className="p-14 text-center rounded-xl border border-slate-200 bg-white space-y-2">
           <BookOpen className="w-8 h-8 text-slate-400 mx-auto" />
-          <p className="text-sm text-slate-500 dark:text-slate-400">{t(UI_TEXT.states.empty, lang)}</p>
+          <p className="text-sm text-slate-500">{t(UI_TEXT.states.empty, lang)}</p>
         </div>
       ) : viewMode === 'grid' ? (
         <StaggerGrid
@@ -371,13 +371,13 @@ export const LibraryPage: React.FC = () => {
             return (
               <StaggerCard
                 key={item.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] flex flex-col justify-between group"
+                className="rounded-xl border border-slate-200 bg-white flex flex-col justify-between group"
               >
                 <div>
                   <button
                     type="button"
                     onClick={() => navigate(`/library/${item.slug}`)}
-                    className="block w-full aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900 text-start"
+                    className="block w-full aspect-[16/9] overflow-hidden bg-slate-100 text-start"
                   >
                     <ParallaxMediaFrame className="w-full h-full">
                       <MediaImage
@@ -388,8 +388,8 @@ export const LibraryPage: React.FC = () => {
                     </ParallaxMediaFrame>
                   </button>
                   <div className="p-5 space-y-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#0F4C81] dark:text-blue-400">
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[#0F4C81]">
                         <FileIcon className="w-3.5 h-3.5" />
                         <span className="uppercase">{item.fileType}</span>
                         <span aria-hidden="true">·</span>
@@ -398,23 +398,23 @@ export const LibraryPage: React.FC = () => {
                       <span className="tabular-nums">{formatBytes(item.fileSizeBytes)}</span>
                     </div>
 
-                    <h2 className="text-base font-bold text-slate-950 dark:text-white leading-snug">
+                    <h2 className="text-base font-bold text-slate-950 leading-snug">
                       <button
                         type="button"
                         onClick={() => navigate(`/library/${item.slug}`)}
-                        className="text-start hover:text-[#0F4C81] dark:hover:text-blue-400 transition-colors"
+                        className="text-start hover:text-[#0F4C81] transition-colors"
                       >
                         {lang === 'ar' ? item.titleAr : item.titleEn}
                       </button>
                     </h2>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                       {lang === 'ar' ? item.shortDescAr : item.shortDescEn}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <div className="px-5 py-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-slate-500">
                   <div className="truncate">
                     <span>{lang === 'ar' ? item.authorNameAr : item.authorNameEn}</span>
                     <span className="mx-1.5" aria-hidden="true">·</span>
@@ -439,18 +439,18 @@ export const LibraryPage: React.FC = () => {
         <RevealSection
           key={`${selectedCat}-${selectedType}-${sortTab}-${search}-${viewMode}`}
           immediate
-          className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111726]"
+          className="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white"
         >
           {filteredItems.map((item) => {
             const FileIcon = getLibraryFileIcon(item.fileType);
             return (
               <div
                 key={item.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-900/40 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors"
               >
                 <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#0F4C81] dark:text-blue-400 uppercase">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#0F4C81] uppercase">
                       <FileIcon className="w-3.5 h-3.5" />
                       {item.fileType}
                     </span>
@@ -461,28 +461,28 @@ export const LibraryPage: React.FC = () => {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{formatBytes(item.fileSizeBytes)}</span>
                   </div>
-                  <h2 className="text-base font-bold text-slate-950 dark:text-white">
+                  <h2 className="text-base font-bold text-slate-950">
                     <button
                       type="button"
                       onClick={() => navigate(`/library/${item.slug}`)}
-                      className="text-start hover:text-[#0F4C81] dark:hover:text-blue-400"
+                      className="text-start hover:text-[#0F4C81]"
                     >
                       {lang === 'ar' ? item.titleAr : item.titleEn}
                     </button>
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-slate-600">
                     {lang === 'ar' ? item.shortDescAr : item.shortDescEn}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                  <span className="text-xs text-slate-500 tabular-nums">
                     {item.views} {lang === 'ar' ? 'مشاهدة' : 'views'}
                   </span>
                   <MagneticButton
                     type="button"
                     onClick={() => navigate(`/library/${item.slug}`)}
-                    className="px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+                    className="px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
                   >
                     {t(UI_TEXT.actions.viewDetails, lang)}
                   </MagneticButton>
@@ -496,13 +496,13 @@ export const LibraryPage: React.FC = () => {
       {/* Contribution Modal */}
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+                <h2 className="text-xl font-bold text-slate-950">
                   {lang === 'ar' ? 'تقديم مساهمة إلى مكتبة الأبرز' : 'Submit Contribution to ABRAZ Library'}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   {lang === 'ar'
                     ? 'تخضع كافة المساهمات لمراجعة الإدارة والتحقق قبل النشر العام.'
                     : 'All submitted materials remain private in review until approved by an administrator.'}
@@ -511,7 +511,7 @@ export const LibraryPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -520,7 +520,7 @@ export const LibraryPage: React.FC = () => {
             <form onSubmit={handleContributionSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'العنوان (عربي) *' : 'Title (Arabic) *'}
                   </label>
                   <input
@@ -528,25 +528,25 @@ export const LibraryPage: React.FC = () => {
                     type="text"
                     value={contrib.titleAr}
                     onChange={(e) => setContrib((p) => ({ ...p, titleAr: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'العنوان (إنجليزي)' : 'Title (English)'}
                   </label>
                   <input
                     type="text"
                     value={contrib.titleEn}
                     onChange={(e) => setContrib((p) => ({ ...p, titleEn: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'اسم المساهم / المؤلف *' : 'Contributor / Author Name *'}
                   </label>
                   <input
@@ -554,17 +554,17 @@ export const LibraryPage: React.FC = () => {
                     type="text"
                     value={contrib.authorName}
                     onChange={(e) => setContrib((p) => ({ ...p, authorName: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'ربط بعضو فريق (اختياري)' : 'Link to Team Profile (Optional)'}
                   </label>
                   <select
                     value={contrib.contributorMemberId}
                     onChange={(e) => setContrib((p) => ({ ...p, contributorMemberId: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'مساهم خارجي' : 'External Contributor'}</option>
                     {data.team.map((m) => (
@@ -578,13 +578,13 @@ export const LibraryPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'التصنيف' : 'Category'}
                   </label>
                   <select
                     value={contrib.categoryId}
                     onChange={(e) => setContrib((p) => ({ ...p, categoryId: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     {data.libraryCategories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -594,7 +594,7 @@ export const LibraryPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     {lang === 'ar' ? 'نوع المحتوى' : 'Content Type'}
                   </label>
                   <select
@@ -602,7 +602,7 @@ export const LibraryPage: React.FC = () => {
                     onChange={(e) =>
                       setContrib((p) => ({ ...p, contentType: e.target.value as LibraryItem['contentType'] }))
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                   >
                     <option value="research">{lang === 'ar' ? 'بحث / دراسة' : 'Research / Study'}</option>
                     <option value="report">{lang === 'ar' ? 'تقرير' : 'Report'}</option>
@@ -615,7 +615,7 @@ export const LibraryPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   {lang === 'ar' ? 'الملخص والوصف' : 'Summary & Description'}
                 </label>
                 <textarea
@@ -628,12 +628,12 @@ export const LibraryPage: React.FC = () => {
                         : { ...p, descriptionEn: e.target.value }
                     )
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   {lang === 'ar' ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma-separated)'}
                 </label>
                 <input
@@ -641,17 +641,17 @@ export const LibraryPage: React.FC = () => {
                   value={contrib.tagsText}
                   onChange={(e) => setContrib((p) => ({ ...p, tagsText: e.target.value }))}
                   placeholder="Feasibility, Financial Modeling, ERP"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
                 />
               </div>
 
-              <div className="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="p-4 rounded-xl border border-dashed border-slate-300 space-y-2">
+                <label className="block text-xs font-semibold text-slate-700">
                   {lang === 'ar'
                     ? 'رفع الملف (PDF, Word, Excel, PPT, CSV, TXT, الصور, ZIP/RAR/7Z — بحد 15MB)'
                     : 'Upload Document or Archive (Max 15MB)'}
                 </label>
-                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer">
+                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>
                     {uploadingFile
@@ -665,13 +665,13 @@ export const LibraryPage: React.FC = () => {
                   <input type="file" onChange={handleContribFile} className="hidden" />
                 </label>
                 {contrib.fileName && (
-                  <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                  <p className="text-xs text-emerald-600">
                     {contrib.fileName} ({formatBytes(contrib.fileSizeBytes)})
                   </p>
                 )}
               </div>
 
-              <div className="space-y-2 pt-1 text-xs text-slate-600 dark:text-slate-300">
+              <div className="space-y-2 pt-1 text-xs text-slate-600">
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input
                     required
@@ -706,14 +706,14 @@ export const LibraryPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowSubmitModal(false)}
-                  className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+                  className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold"
                 >
                   {t(UI_TEXT.actions.cancel, lang)}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || uploadingFile}
-                  className="px-5 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold disabled:opacity-60"
+                  className="px-5 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold disabled:opacity-60"
                 >
                   {submitting
                     ? lang === 'ar'

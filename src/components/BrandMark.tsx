@@ -27,15 +27,16 @@ const FRAME_PADDING: Record<NonNullable<BrandMarkProps['size']>, string> = {
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
   size = 'md',
-  tone = 'auto',
+  tone = 'light',
   framed = false,
   showWordmark = false,
   className = '',
 }) => {
-  const { theme, lang, data } = usePlatform();
+  const { lang, data } = usePlatform();
   const company = data?.company;
 
-  const isDarkSurface = tone === 'dark' || (tone === 'auto' && theme === 'dark');
+  // Platform is strictly Light Mode; use dark mark variant only when explicitly placed on dark navy cards.
+  const isDarkSurface = tone === 'dark';
   const brand = data?.brandSettings;
   const logoSrc = isDarkSurface
     ? brand?.darkLogoUrl || company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
@@ -56,12 +57,12 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   const badgeEl = framed ? (
     <span
       className={`inline-flex items-center justify-center shrink-0 border transition-all ${
-        FRAME_PADDING[size]
-      } ${
-        tone === 'dark'
-          ? 'bg-white/12 border-white/25 shadow-sm backdrop-blur-xs'
-          : 'bg-white dark:bg-[#141C2F] border-slate-200/90 dark:border-white/15 shadow-xs'
-      }`}
+ FRAME_PADDING[size]
+ } ${
+ tone === 'dark'
+ ? 'bg-white/12 border-white/25 shadow-sm backdrop-blur-xs'
+ : 'bg-white border-slate-200/90 shadow-[0_1px_2px_rgba(15,41,74,0.06)]'
+ }`}
     >
       {imgEl}
     </span>
@@ -78,8 +79,8 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {badgeEl}
       <span
         className={`font-display font-bold tracking-tight whitespace-nowrap ${
-          tone === 'dark' ? 'text-white' : 'text-slate-950 dark:text-white'
-        }`}
+ tone === 'dark' ? 'text-white' : 'text-[#0F294A]'
+ }`}
       >
         {lang === 'ar' ? brandNameAr : brandNameEn}
       </span>

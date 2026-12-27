@@ -19,6 +19,19 @@ export interface AdminUserSession {
   role: AdminRole;
 }
 
+export interface TeamUserSession {
+  id: string;
+  authUserId: string;
+  username: string;
+  email: string;
+  fullName: string;
+  avatarUrl?: string;
+  jobTitle?: string;
+  bio?: string;
+  status: string;
+  role: 'team_member';
+}
+
 export interface ToastItem {
   id: string;
   message: string;
@@ -32,7 +45,7 @@ const GEO_STORAGE_KEY = 'abraz_approx_location_v1';
 const PUSH_SUB_STORAGE_KEY = 'abraz_push_sub_v1';
 const BOOTSTRAP_CACHE_KEY = 'abraz_public_bootstrap_v1';
 const LANG_STORAGE_KEY = 'abraz_lang';
-const THEME_STORAGE_KEY = 'abraz_theme';
+const LEGACY_THEME_STORAGE_KEY = 'abraz_theme';
 const CURRENCY_STORAGE_KEY = 'abraz_currency';
 
 export const CONSENT_POLICY_VERSION = '2026.12';
@@ -184,7 +197,7 @@ function loadStoredConsent(visitorId: string): {
 function clearNonEssentialStorage(): void {
   try {
     localStorage.removeItem(LANG_STORAGE_KEY);
-    localStorage.removeItem(THEME_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
     localStorage.removeItem(CURRENCY_STORAGE_KEY);
     localStorage.removeItem(GEO_STORAGE_KEY);
   } catch {
@@ -196,8 +209,6 @@ interface PlatformContextValue {
   lang: Language;
   setLang: (lang: Language) => void;
   toggleLang: () => void;
-  theme: 'light' | 'dark';
-  toggleTheme: () => void;
   currency: Currency;
   setCurrency: (c: Currency) => void;
   route: string;
@@ -214,6 +225,13 @@ interface PlatformContextValue {
   sessionExpiresAt: string | null;
   setAuthSession: (token: string, user: AdminUserSession, expiresAt?: string) => void;
   logoutAdmin: () => Promise<void> | void;
+  // Team member session (strictly in memory; zero admin privilege)
+  teamToken: string | null;
+  teamUser: TeamUserSession | null;
+  teamSessionExpiresAt: string | null;
+  setTeamSession: (token: string, user: TeamUserSession, expiresAt?: string) => void;
+  updateTeamUserLocal: (partial: Partial<TeamUserSession>) => void;
+  logoutTeam: () => Promise<void> | void;
   // Consent, Analytics Gate, Approximate Geolocation & Push Notifications
   visitorId: string;
   consentPrefs: CookieConsentPreferences;
@@ -270,15 +288,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   });
 
-  const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
-    if (!initialConsent.current.prefs.preferences) return 'dark';
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      return saved === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
+  // Platform is strictly Light Mode Only; remove any legacy saved theme preference.
 
   const [currency, setCurrencyState] = useState<Currency>(() => {
     if (!initialConsent.current.prefs.preferences) return 'USD';
@@ -340,6 +350,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [adminUser, setAdminUser] = useState<AdminUserSession | null>(null);
   const [sessionExpiresAt, setSessionExpiresAt] = useState<string | null>(null);
+  const [teamToken, setTeamToken] = useState<string | null>(null);
+  const [teamUser, setTeamUser] = useState<TeamUserSession | null>(null);
+  const [teamSessionExpiresAt, setTeamSessionExpiresAt] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const showToast = useCallback((message: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -367,20 +380,6 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLang(lang === 'ar' ? 'en' : 'ar');
   }, [lang, setLang]);
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      if (consentPrefs.preferences) {
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, next);
-        } catch {
-          // ignore
-        }
-      }
-      return next;
-    });
-  }, [consentPrefs.preferences]);
-
   const setCurrency = useCallback(
     (nextCurrency: Currency) => {
       setCurrencyState(nextCurrency);
@@ -400,12 +399,13 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [lang]);
 
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    document.documentElement.classList.remove('dark');
+    try {
+      localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+    } catch {
+      // ignore
     }
-  }, [theme]);
+  }, []);
 
   const refreshPublicData = useCallback(async () => {
     try {
@@ -496,6 +496,19 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Dynamic SEO title & meta updates per route + language
   useEffect(() => {
     if (!data?.company) return;
+    if (
+      route.startsWith('/portfolio/') ||
+      route === '/partners' ||
+      route.startsWith('/partners/') ||
+      route === '/brand-identities' ||
+      route.startsWith('/brand-identities/') ||
+      route.startsWith('/services/') ||
+      route === '/methodology' ||
+      route === '/insights' ||
+      route.startsWith('/insights/')
+    ) {
+      return;
+    }
     const seoMap = data.company.seoByPage || {};
     const pageKey =
       route === '/'
@@ -531,6 +544,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (!consentGranted) return;
       if (
         targetPath.startsWith('/admin') ||
+        targetPath.startsWith('/team/dashboard') ||
+        targetPath.startsWith('/team/login') ||
+        targetPath.startsWith('/auth/qr') ||
         targetPath.startsWith('/client-portal') ||
         targetPath.startsWith('/client-login')
       ) {
@@ -647,7 +663,6 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (next.preferences) {
         try {
           localStorage.setItem(LANG_STORAGE_KEY, lang);
-          localStorage.setItem(THEME_STORAGE_KEY, theme);
           localStorage.setItem(CURRENCY_STORAGE_KEY, currency);
         } catch {
           // ignore
@@ -688,7 +703,6 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       lang,
       recordConsentVisit,
       route,
-      theme,
       visitorId,
     ]
   );
@@ -989,6 +1003,33 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [authToken]);
 
+  const setTeamSession = useCallback((token: string, user: TeamUserSession, expiresAt?: string) => {
+    setTeamToken(token);
+    setTeamUser(user);
+    setTeamSessionExpiresAt(expiresAt || null);
+  }, []);
+
+  const updateTeamUserLocal = useCallback((partial: Partial<TeamUserSession>) => {
+    setTeamUser((prev) => (prev ? { ...prev, ...partial } : prev));
+  }, []);
+
+  const logoutTeam = useCallback(async () => {
+    const activeToken = teamToken;
+    setTeamToken(null);
+    setTeamUser(null);
+    setTeamSessionExpiresAt(null);
+    if (activeToken) {
+      try {
+        await fetch('/api/team/auth/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${activeToken}` },
+        });
+      } catch {
+        // ignore network errors during sign-out
+      }
+    }
+  }, [teamToken]);
+
   // Monitor session expiration & live server verification while authenticated
   useEffect(() => {
     if (!authToken) return;
@@ -1035,8 +1076,6 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         lang,
         setLang,
         toggleLang,
-        theme,
-        toggleTheme,
         currency,
         setCurrency,
         route,
@@ -1052,6 +1091,12 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         sessionExpiresAt,
         setAuthSession,
         logoutAdmin,
+        teamToken,
+        teamUser,
+        teamSessionExpiresAt,
+        setTeamSession,
+        updateTeamUserLocal,
+        logoutTeam,
         visitorId,
         consentPrefs,
         hasDecidedCookies,

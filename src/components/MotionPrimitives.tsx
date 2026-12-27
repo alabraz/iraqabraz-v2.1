@@ -11,8 +11,9 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
+import { ABRAZ_EASE, ABRAZ_SPRING_MODAL } from '../lib/motionTokens';
 
-export const APPLE_EASE = [0.22, 1, 0.36, 1] as const;
+export const APPLE_EASE = ABRAZ_EASE;
 
 export const SAFE_VIEWPORT = {
   once: true,
@@ -307,8 +308,7 @@ export const StaggerCard: React.FC<StaggerCardProps> = ({
   const mouseY = useMotionValue(-999);
   const [hovered, setHovered] = useState(false);
 
-  const spotlightLight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(15, 76, 129, 0.10), transparent 70%)`;
-  const spotlightDark = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(59, 130, 246, 0.16), transparent 70%)`;
+  const spotlightLight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(15, 76, 129, 0.08), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!canHover) return;
@@ -344,22 +344,13 @@ export const StaggerCard: React.FC<StaggerCardProps> = ({
       className={`relative overflow-hidden ${className}`}
     >
       {canHover && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 dark:hidden"
-            style={{ background: spotlightLight }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.24, ease: APPLE_EASE }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 hidden dark:block"
-            style={{ background: spotlightDark }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.24, ease: APPLE_EASE }}
-          />
-        </>
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10"
+          style={{ background: spotlightLight }}
+          animate={{ opacity: hovered ? 1 : 0 }}
+          transition={{ duration: 0.24, ease: APPLE_EASE }}
+        />
       )}
       {children}
     </motion.div>
@@ -389,8 +380,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const mouseY = useMotionValue(-999);
   const [hovered, setHovered] = useState(false);
 
-  const spotlightLight = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, rgba(15, 76, 129, 0.10), transparent 70%)`;
-  const spotlightDark = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, rgba(59, 130, 246, 0.16), transparent 70%)`;
+  const spotlightLight = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, rgba(15, 76, 129, 0.08), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!canHover) return;
@@ -422,22 +412,13 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       className={`relative overflow-hidden ${className}`}
     >
       {canHover && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 dark:hidden"
-            style={{ background: spotlightLight }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.24, ease: APPLE_EASE }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 hidden dark:block"
-            style={{ background: spotlightDark }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.24, ease: APPLE_EASE }}
-          />
-        </>
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10"
+          style={{ background: spotlightLight }}
+          animate={{ opacity: hovered ? 1 : 0 }}
+          transition={{ duration: 0.24, ease: APPLE_EASE }}
+        />
       )}
       {children}
     </motion.div>
@@ -682,16 +663,16 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <RevealSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
               {sectionLabel}
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mt-1">
               {sectionHeading}
             </h2>
           </div>
           <MagneticButton
             onClick={onExplore}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-[#0F4C81]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#0F4C81]"
           >
             <span>{exploreLabel}</span>
             {arrowIcon}
@@ -703,22 +684,22 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
             <StaggerCard
               key={proj.id}
               onClick={onExplore}
-              className="cursor-pointer group rounded-xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#111726] flex flex-col"
+              className="cursor-pointer group rounded-xl border border-slate-200 bg-[#FAFBFD] flex flex-col"
             >
-              <ParallaxMediaFrame className="aspect-[4/3] bg-slate-100 dark:bg-slate-900">
+              <ParallaxMediaFrame className="aspect-[4/3] bg-slate-100">
                 {renderImage(proj)}
               </ParallaxMediaFrame>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2 tabular-nums">
+                  <div className="text-xs text-slate-500 mb-2 flex items-center gap-2 tabular-nums">
                     <span>{proj.categoryLabel}</span>
                     <span aria-hidden="true">·</span>
                     <span>{proj.date}</span>
                   </div>
-                  <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-2">
+                  <h3 className="text-base font-semibold text-slate-950 mb-2">
                     {proj.title}
                   </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+                  <p className="text-sm text-slate-600 line-clamp-2">
                     {proj.summary}
                   </p>
                 </div>
@@ -738,16 +719,16 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
           <RevealSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
                 {sectionLabel}
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mt-1">
                 {sectionHeading}
               </h2>
             </div>
             <MagneticButton
               onClick={onExplore}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-[#0F4C81] dark:hover:text-blue-400"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#0F4C81]"
             >
               <span>{exploreLabel}</span>
               {arrowIcon}
@@ -767,17 +748,17 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
                     transition={{ duration: 0.42, ease: APPLE_EASE }}
                     className="space-y-3"
                   >
-                    <div className="text-xs font-mono text-[#0F4C81] dark:text-blue-400 flex items-center gap-2 tabular-nums">
+                    <div className="text-xs font-mono text-[#0F4C81] flex items-center gap-2 tabular-nums">
                       <span>0{activeIdx + 1} / 0{items.length}</span>
                       <span aria-hidden="true">·</span>
                       <span>{activeItem.categoryLabel}</span>
                       <span aria-hidden="true">·</span>
                       <span>{activeItem.date}</span>
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-slate-950 dark:text-white leading-snug">
+                    <h3 className="font-display text-2xl font-bold text-slate-950 leading-snug">
                       {activeItem.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                       {activeItem.summary}
                     </p>
                   </motion.div>
@@ -785,7 +766,7 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
               </div>
 
               {/* Interactive Step Index */}
-              <div className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-5">
+              <div className="space-y-2 border-t border-slate-200 pt-5">
                 {items.map((item, idx) => {
                   const isCurrent = idx === activeIdx;
                   return (
@@ -794,10 +775,10 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
                       type="button"
                       onClick={() => setActiveIdx(idx)}
                       className={`w-full text-start px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${
-                        isCurrent
-                          ? 'border-[#0F4C81]/40 dark:border-blue-500/40 bg-[#FAFBFD] dark:bg-[#111726] text-slate-950 dark:text-white shadow-xs'
-                          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
+ isCurrent
+ ? 'border-[#0F4C81]/40 bg-[#FAFBFD] text-slate-950 shadow-xs'
+ : 'border-transparent text-slate-500 hover:text-slate-800 '
+ }`}
                     >
                       <span className="flex items-center gap-3 min-w-0">
                         <span className="text-xs font-mono tabular-nums shrink-0">0{idx + 1}</span>
@@ -812,7 +793,7 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
               <div className="pt-1">
                 <MagneticButton
                   onClick={onExplore}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
                 >
                   <span>{viewDetailsLabel}</span>
                   {arrowIcon}
@@ -824,9 +805,9 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
             <div className="lg:col-span-7">
               <div
                 onClick={onExplore}
-                className="cursor-pointer group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#111726] shadow-sm"
+                className="cursor-pointer group relative rounded-2xl overflow-hidden border border-slate-200 bg-[#FAFBFD] shadow-sm"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeItem.id}
@@ -840,14 +821,14 @@ export const PinnedPortfolioShowcase: React.FC<PinnedPortfolioShowcaseProps> = (
                     </motion.div>
                   </AnimatePresence>
                 </div>
-                <div className="p-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <div className="p-4 border-t border-slate-200/80 flex items-center justify-between gap-4 text-xs text-slate-500">
                   <span className="truncate">{activeItem.technologies.slice(0, 4).join(' · ')}</span>
                   <motion.div
-                    className="h-1 w-24 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0"
+                    className="h-1 w-24 rounded-full bg-slate-200 overflow-hidden shrink-0"
                     aria-hidden="true"
                   >
                     <motion.div
-                      className="h-full bg-[#0F4C81] dark:bg-blue-500 origin-left"
+                      className="h-full bg-[#0F4C81] origin-left"
                       style={{ scaleX: scrollYProgress }}
                     />
                   </motion.div>
@@ -890,3 +871,137 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ routeKey, childr
     </AnimatePresence>
   );
 };
+
+/**
+ * Smooth blur/fade heading transition whenever content or active grouping changes.
+ */
+interface BlurFadeHeadingProps {
+  changeKey: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const BlurFadeHeading: React.FC<BlurFadeHeadingProps> = ({
+  changeKey,
+  children,
+  className = '',
+}) => {
+  const prefersReduced = useReducedMotion();
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={changeKey}
+        initial={{ opacity: 0, y: 6, filter: 'blur(5px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        exit={{ opacity: 0, y: -4, filter: 'blur(4px)' }}
+        transition={{ duration: 0.24, ease: APPLE_EASE }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+/**
+ * Accessible animated modal shell with glass panel, Escape-key close, and backdrop blur.
+ */
+interface GlassModalProps {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  maxWidthClass?: string;
+  children: React.ReactNode;
+  testId?: string;
+}
+
+export const GlassModal: React.FC<GlassModalProps> = ({
+  open,
+  onClose,
+  title,
+  maxWidthClass = 'max-w-md',
+  children,
+  testId,
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          data-testid={testId}
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReduced ? 0.01 : 0.2 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-[#0F294A]/30 backdrop-blur-xs"
+          />
+          <motion.div
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 12 }}
+            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+            transition={prefersReduced ? { duration: 0.01 } : ABRAZ_SPRING_MODAL}
+            className={`relative z-10 w-full ${maxWidthClass} rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-[0_28px_60px_-20px_rgba(15,41,74,0.28)] overflow-hidden`}
+          >
+            {children}
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+/**
+ * Tactile press surface for cards/rows in dashboards and interactive lists.
+ */
+interface PressSurfaceProps {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+}
+
+export const PressSurface: React.FC<PressSurfaceProps> = ({
+  children,
+  className = '',
+  onClick,
+}) => {
+  const { prefersReduced, canHover } = useMotionCapabilities();
+  if (prefersReduced) {
+    return (
+      <div onClick={onClick} className={className}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <motion.div
+      onClick={onClick}
+      whileHover={canHover ? { y: -2 } : undefined}
+      whileTap={onClick ? { scale: 0.985 } : undefined}
+      transition={{ duration: 0.18, ease: APPLE_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+

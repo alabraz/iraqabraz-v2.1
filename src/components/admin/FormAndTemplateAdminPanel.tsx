@@ -149,10 +149,10 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
             type="button"
             onClick={() => setSubTab('forms')}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-semibold ${
-              subTab === 'forms'
-                ? 'bg-[#0A0F1A] dark:bg-cyan-600 text-white'
-                : 'bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-800'
-            }`}
+ subTab === 'forms'
+ ? 'bg-[#0A0F1A] text-white'
+ : 'bg-white border border-slate-200 '
+ }`}
           >
             <FileText className="w-3.5 h-3.5" />
             <span>{ar ? 'منشئ النماذج الديناميكية' : 'Dynamic Form Builder'}</span>
@@ -161,10 +161,10 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
             type="button"
             onClick={() => setSubTab('template')}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-semibold ${
-              subTab === 'template'
-                ? 'bg-[#0A0F1A] dark:bg-cyan-600 text-white'
-                : 'bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-800'
-            }`}
+ subTab === 'template'
+ ? 'bg-[#0A0F1A] text-white'
+ : 'bg-white border border-slate-200 '
+ }`}
           >
             <Printer className="w-3.5 h-3.5" />
             <span>{ar ? 'مصمم قوالب الطباعة A4' : 'A4 Print Template Designer'}</span>
@@ -173,7 +173,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
       </div>
 
       {subTab === 'forms' && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-5">
+        <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               {(['service_request', 'contact', 'join_us'] as DynamicFormId[]).map((fid) => (
@@ -182,10 +182,10 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                   type="button"
                   onClick={() => setActiveFormId(fid)}
                   className={`px-3 py-1.5 rounded-lg font-semibold ${
-                    activeFormId === fid
-                      ? 'bg-cyan-600 text-white'
-                      : 'border border-slate-200 dark:border-slate-700'
-                  }`}
+ activeFormId === fid
+ ? 'bg-cyan-600 text-white'
+ : 'border border-slate-200 '
+ }`}
                 >
                   {fid === 'service_request'
                     ? ar
@@ -200,7 +200,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                     : 'Join Us'}
                 </button>
               ))}
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">
+              <span className="px-2 py-1 rounded bg-slate-100 font-mono text-[11px]">
                 v{currentForm.schemaVersion || 1}
               </span>
             </div>
@@ -223,7 +223,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                     },
                   ])
                 }
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 font-semibold"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{ar ? 'إضافة حقل' : 'Add Field'}</span>
@@ -232,7 +232,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                 type="button"
                 disabled={savingForms}
                 onClick={handleSaveForms}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 text-white font-semibold disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold disabled:opacity-60"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{savingForms ? '...' : ar ? 'حفظ النماذج' : 'Save Schemas'}</span>
@@ -242,7 +242,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
 
           <div className="space-y-3">
             {currentForm.fields.length === 0 ? (
-              <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-500">
+              <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 text-slate-500">
                 {ar
                   ? 'لا توجد حقول إضافية مخصصة لهذا النموذج بعد. اضغط "إضافة حقل" للبدء.'
                   : 'No custom fields configured for this form yet. Click Add Field to create one.'}
@@ -251,7 +251,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
               currentForm.fields.map((field, idx) => (
                 <div
                   key={field.id}
-                  className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 space-y-2.5"
+                  className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2.5"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                     <div className="sm:col-span-2">
@@ -264,7 +264,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                           next[idx] = { ...field, key: e.target.value.replace(/[^a-zA-Z0-9_]/g, '') };
                           updateCurrentFields(next);
                         }}
-                        className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                        className="w-full px-2 py-1.5 rounded border border-slate-200 bg-transparent font-mono"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -276,7 +276,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                           next[idx] = { ...field, labelAr: e.target.value };
                           updateCurrentFields(next);
                         }}
-                        className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="w-full px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -288,7 +288,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                           next[idx] = { ...field, labelEn: e.target.value };
                           updateCurrentFields(next);
                         }}
-                        className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="w-full px-2 py-1.5 rounded border border-slate-200 bg-transparent"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -300,7 +300,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                           next[idx] = { ...field, fieldType: e.target.value as DynamicFormFieldType };
                           updateCurrentFields(next);
                         }}
-                        className="w-full px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                        className="w-full px-2 py-1.5 rounded border border-slate-200 bg-white"
                       >
                         {FIELD_TYPES.map((t) => (
                           <option key={t} value={t}>
@@ -310,10 +310,10 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                       </select>
                     </div>
                     <div className="sm:col-span-2 flex items-center justify-end gap-1.5 pt-3">
-                      <button type="button" onClick={() => moveField(idx, -1)} className="p-1 rounded border border-slate-200 dark:border-slate-700">
+                      <button type="button" onClick={() => moveField(idx, -1)} className="p-1 rounded border border-slate-200">
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
-                      <button type="button" onClick={() => moveField(idx, 1)} className="p-1 rounded border border-slate-200 dark:border-slate-700">
+                      <button type="button" onClick={() => moveField(idx, 1)} className="p-1 rounded border border-slate-200">
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
                       <button
@@ -374,7 +374,7 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
                             updateCurrentFields(next);
                           }}
                           placeholder="value|عربي|English, opt2|خيار 2|Option 2"
-                          className="w-full px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                          className="w-full px-2.5 py-1 rounded border border-slate-200 bg-transparent font-mono"
                         />
                       </div>
                     )}
@@ -388,16 +388,16 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
 
       {subTab === 'template' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
+          <div className="lg:col-span-5 p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+              <h3 className="font-bold text-sm text-slate-950">
                 {ar ? 'إعدادات وثيقة الطباعة A4' : 'A4 Document Branding Settings'}
               </h3>
               <button
                 type="button"
                 disabled={savingTpl}
                 onClick={handleSaveTemplate}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 text-white font-semibold disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A0F1A] text-white font-semibold disabled:opacity-60"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{savingTpl ? '...' : ar ? 'حفظ القالب' : 'Save Template'}</span>
@@ -407,28 +407,28 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
             <div className="space-y-3">
               <div>
                 <label className="block font-medium mb-1">{ar ? 'عنوان الترويسة (عربي)' : 'Header Title (AR)'}</label>
-                <input value={tpl.headerTitleAr} onChange={(e) => setTpl({ ...tpl, headerTitleAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.headerTitleAr} onChange={(e) => setTpl({ ...tpl, headerTitleAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'عنوان الترويسة (إنجليزي)' : 'Header Title (EN)'}</label>
-                <input value={tpl.headerTitleEn} onChange={(e) => setTpl({ ...tpl, headerTitleEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.headerTitleEn} onChange={(e) => setTpl({ ...tpl, headerTitleEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'العنوان الفرعي (عربي)' : 'Subtitle (AR)'}</label>
-                <input value={tpl.headerSubtitleAr} onChange={(e) => setTpl({ ...tpl, headerSubtitleAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.headerSubtitleAr} onChange={(e) => setTpl({ ...tpl, headerSubtitleAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'العنوان الفرعي (إنجليزي)' : 'Subtitle (EN)'}</label>
-                <input value={tpl.headerSubtitleEn} onChange={(e) => setTpl({ ...tpl, headerSubtitleEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.headerSubtitleEn} onChange={(e) => setTpl({ ...tpl, headerSubtitleEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium mb-1">{ar ? 'لون التمييز' : 'Accent Color'}</label>
-                  <input type="color" value={tpl.accentColorHex} onChange={(e) => setTpl({ ...tpl, accentColorHex: e.target.value })} className="w-full h-9 rounded border border-slate-200 dark:border-slate-700 cursor-pointer" />
+                  <input type="color" value={tpl.accentColorHex} onChange={(e) => setTpl({ ...tpl, accentColorHex: e.target.value })} className="w-full h-9 rounded border border-slate-200 cursor-pointer" />
                 </div>
                 <div>
                   <label className="block font-medium mb-1">{ar ? 'كثافة التنسيق' : 'Density'}</label>
-                  <select value={tpl.defaultDensity} onChange={(e) => setTpl({ ...tpl, defaultDensity: e.target.value as 'standard' | 'compact' })} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  <select value={tpl.defaultDensity} onChange={(e) => setTpl({ ...tpl, defaultDensity: e.target.value as 'standard' | 'compact' })} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white">
                     <option value="standard">Standard</option>
                     <option value="compact">Compact</option>
                   </select>
@@ -436,22 +436,22 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'تسمية التوقيع (عربي)' : 'Signature Label (AR)'}</label>
-                <input value={tpl.signatureLabelAr} onChange={(e) => setTpl({ ...tpl, signatureLabelAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.signatureLabelAr} onChange={(e) => setTpl({ ...tpl, signatureLabelAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'تسمية التوقيع (إنجليزي)' : 'Signature Label (EN)'}</label>
-                <input value={tpl.signatureLabelEn} onChange={(e) => setTpl({ ...tpl, signatureLabelEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.signatureLabelEn} onChange={(e) => setTpl({ ...tpl, signatureLabelEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'تذييل الصفحة (عربي)' : 'Footer Notice (AR)'}</label>
-                <input value={tpl.footerNoticeAr} onChange={(e) => setTpl({ ...tpl, footerNoticeAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.footerNoticeAr} onChange={(e) => setTpl({ ...tpl, footerNoticeAr: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
               <div>
                 <label className="block font-medium mb-1">{ar ? 'تذييل الصفحة (إنجليزي)' : 'Footer Notice (EN)'}</label>
-                <input value={tpl.footerNoticeEn} onChange={(e) => setTpl({ ...tpl, footerNoticeEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                <input value={tpl.footerNoticeEn} onChange={(e) => setTpl({ ...tpl, footerNoticeEn: e.target.value })} className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-transparent" />
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="space-y-2 pt-2 border-t border-slate-100">
                 <label className="flex items-center gap-2">
                   <input type="checkbox" checked={tpl.showLogo} onChange={(e) => setTpl({ ...tpl, showLogo: e.target.checked })} />
                   <span>{ar ? 'إظهار شعار الشركة في الترويسة' : 'Show Company Logo'}</span>
@@ -469,10 +469,10 @@ export const FormAndTemplateAdminPanel: React.FC<FormAndTemplateAdminPanelProps>
           </div>
 
           <div className="lg:col-span-7 space-y-2">
-            <div className="font-bold text-slate-600 dark:text-slate-300">
+            <div className="font-bold text-slate-600">
               {ar ? 'معاينة فورية لقالب الطباعة A4' : 'Live A4 Print Template Preview'}
             </div>
-            <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200">
               <AdminPrintView
                 lang={lang}
                 overview={{ ...overview, documentTemplate: tpl }}

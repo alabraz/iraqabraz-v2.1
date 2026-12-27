@@ -41,7 +41,7 @@ export const CrosshairZone: React.FC<{
 export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
   enabled: enabledProp = true,
 }) => {
-  const { theme, data } = usePlatform();
+  const { data } = usePlatform();
   const [deviceOk, setDeviceOk] = useState(false);
   const enabled = enabledProp && deviceOk;
 
@@ -51,9 +51,7 @@ export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
 
   const brand = data?.brandSettings;
   const logoSrc =
-    theme === 'dark'
-      ? brand?.darkLogoUrl || data?.company?.logoDarkUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-dark-v2.png'
-      : brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
+    brand?.lightLogoUrl || data?.company?.logoLightUrl || brand?.primaryLogoUrl || '/assets/brand/abraz-mark-light-v2.png';
 
   useEffect(() => {
     const check = () => {
@@ -139,19 +137,21 @@ export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
       ringY += (targetRingY - ringY) * 0.22;
 
       const isHovering = hoverKind === 'button' || hoverKind === 'link';
-      const ringScale = pressed ? 0.84 : isHovering ? (hoverKind === 'button' ? 1.42 : 1.24) : 1;
-      const dotScale = pressed ? 1.4 : isHovering ? 0.3 : 1;
+      const ringScale = pressed ? 0.88 : isHovering ? 1.16 : 1;
+      const dotScale = pressed ? 1.25 : isHovering ? 0.75 : 1;
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale})`;
         ringRef.current.dataset.state = hoverKind;
+        ringRef.current.style.borderColor = isHovering
+          ? 'rgba(15, 76, 129, 0.45)'
+          : 'rgba(15, 41, 74, 0.22)';
       }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
       }
       if (emblemRef.current) {
-        emblemRef.current.style.opacity = isHovering && !pressed ? '0.92' : '0';
-        emblemRef.current.style.transform = isHovering ? 'scale(1)' : 'scale(0.6)';
+        emblemRef.current.style.opacity = '0';
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -182,23 +182,17 @@ export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
       aria-hidden="true"
       className="print:hidden pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      {/* ABRAZ precision outer ring */}
+      {/* ABRAZ precision outer ring — subtle, zero occlusion over button labels */}
       <div
         ref={ringRef}
         data-testid="abraz-cursor-ring"
-        className="fixed top-0 left-0 opacity-0 w-9 h-9 rounded-full border border-slate-900/35 dark:border-white/40 bg-white/10 dark:bg-slate-950/20 backdrop-blur-[2px] flex items-center justify-center transition-[opacity,border-color,background-color] duration-150 will-change-transform"
-        style={{
-          boxShadow:
-            theme === 'dark'
-              ? '0 4px 18px rgba(59, 130, 246, 0.22)'
-              : '0 4px 14px rgba(15, 76, 129, 0.16)',
-        }}
+        className="fixed top-0 left-0 opacity-0 w-7 h-7 rounded-full border border-[#0F294A]/20 bg-transparent flex items-center justify-center transition-[opacity,border-color] duration-150 will-change-transform"
       >
         <img
           ref={emblemRef}
           src={logoSrc}
           alt=""
-          className="w-4 h-4 object-contain opacity-0 transition-[opacity,transform] duration-150 select-none"
+          className="hidden"
           referrerPolicy="no-referrer"
         />
       </div>
@@ -207,7 +201,7 @@ export const InteractiveCursors: React.FC<InteractiveCursorsProps> = ({
       <div
         ref={dotRef}
         data-testid="abraz-cursor-dot"
-        className="fixed top-0 left-0 opacity-0 w-2 h-2 rounded-full bg-[#0F4C81] dark:bg-blue-400 transition-opacity duration-150 will-change-transform"
+        className="fixed top-0 left-0 opacity-0 w-1.5 h-1.5 rounded-full bg-[#0F4C81] transition-opacity duration-150 will-change-transform"
       />
     </div>
   );

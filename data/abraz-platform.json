@@ -136,8 +136,8 @@
       }
     ],
     "brandAccentHex": "#0F4C81",
-    "logoLightUrl": "/assets/abraz-logo-black.png",
-    "logoDarkUrl": "/assets/abraz-logo-white.png",
+    "logoLightUrl": "/assets/brand/abraz-mark-light-v2.png",
+    "logoDarkUrl": "/assets/brand/abraz-mark-dark-v2.png",
     "defaultLanguage": "ar",
     "defaultCurrency": "USD",
     "teamTerminologyMode": "network",
@@ -191,7 +191,7 @@
     "heroHeadlineEn": "Empowering Projects, Enabling Growth.",
     "heroSubtitleAr": "توفر الأبرز حلولاً متكاملة في الإدارة والمالية والتقنية وتطوير الأعمال لمساعدة المشاريع والمؤسسات على العمل بذكاء أكبر، والنمو بثبات، وبناء مستقبل مستدام.",
     "heroSubtitleEn": "ABRAZ provides integrated administrative, financial, digital, technological, and business development solutions that help projects and organizations operate smarter, grow faster, and build a sustainable future.",
-    "heroImageUrl": "/assets/aistudio/img-u7533726663467722118-1-edited_dc4f9c61.jpg",
+    "heroImageUrl": "/assets/hero-abraz.jpg",
     "aboutHeadingAr": "هندسة الأعمال بين الانضباط المالي والتقنية الحديثة",
     "aboutHeadingEn": "Architecting organizations through financial discipline and purposeful technology.",
     "aboutBodyAr": "تأسست الأبرز لسد الفجوة بين الاستشارات الإدارية والمالية التقليدية وبين التنفيذ الرقمي الفعلي. نعمل مع رواد الأعمال، والشركات الناشئة، والمؤسسات القائمة على تنظيم الموارد، وتصميم الأنظمة التشغيلية، وبناء أدوات رقمية تدعم القرار والنمو.",
@@ -332,13 +332,74 @@
       "customQuoteAvailable": true,
       "relatedServiceIds": [
         "srv-finance",
-        "srv-dev"
+        "srv-digital"
       ],
       "ctaLabelAr": "اطلب تنظيم إداري",
       "ctaLabelEn": "Request Administrative Scope",
       "isVisible": true,
       "isFeatured": true,
-      "order": 1
+      "order": 1,
+      "strategicCategoryId": "financial_admin_consulting",
+      "publicationStatus": "published",
+      "businessProblemsAr": [
+        "تداخل الصلاحيات وغياب مرجع موحد للإجراءات",
+        "صعوبة الوصول إلى الوثائق والعقود القديمة"
+      ],
+      "businessProblemsEn": [
+        "Unclear role ownership and missing SOPs",
+        "Slow retrieval of historical contracts and records"
+      ],
+      "proposedSolutionsAr": [
+        "بناء دليل إجراءات قياسي (SOP) قابل للتطبيق",
+        "تصميم أرشيف رقمي مفهرس ومصنف بالصلاحيات"
+      ],
+      "proposedSolutionsEn": [
+        "Practical SOP governance manual",
+        "Role-indexed digital archive taxonomy"
+      ],
+      "targetAudienceAr": [
+        "الشركات المتوسطة والصغيرة",
+        "المكاتب الهندسية والقانونية",
+        "المؤسسات المتنامية"
+      ],
+      "targetAudienceEn": [
+        "Growing SMEs",
+        "Consulting & law offices",
+        "Multi-branch organizations"
+      ],
+      "requirementsAr": [
+        "توفير هيكل الأقسام الحالي",
+        "تسمية منسق داخلي للمقابلات"
+      ],
+      "requirementsEn": [
+        "Current org chart overview",
+        "Assigned internal point of contact"
+      ],
+      "technologies": [
+        "Digital Archiving",
+        "SOP Governance",
+        "Workflow Design"
+      ],
+      "implementationStageIds": [
+        "stg-01-discovery",
+        "stg-02-analysis",
+        "stg-04-design",
+        "stg-07-deployment"
+      ],
+      "faqs": [
+        {
+          "id": "faq-adm-1",
+          "questionAr": "هل يتم تدريب الفريق على الأرشيف الجديد؟",
+          "questionEn": "Is team onboarding included?",
+          "answerAr": "نعم، تتضمن الخدمة جلسة تدريب وتسليم دليل استخدام مبسط.",
+          "answerEn": "Yes, handover includes a practical onboarding session and guide."
+        }
+      ],
+      "seoTitleAr": "التنظيم الإداري وإدارة العمليات | الأبرز ABRAZ",
+      "seoTitleEn": "Administrative Organization & Operations | ABRAZ",
+      "seoDescriptionAr": "هيكلة الإجراءات التشغيلية (SOPs)، إدارة السجلات، والأرشفة الإلكترونية المنظمة.",
+      "seoDescriptionEn": "Operational workflow design (SOPs), records governance, and indexed digital archiving.",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
     },
     {
       "id": "srv-finance",
@@ -397,7 +458,68 @@
       "ctaLabelEn": "Request Financial Scope",
       "isVisible": true,
       "isFeatured": true,
-      "order": 2
+      "order": 2,
+      "strategicCategoryId": "financial_admin_consulting",
+      "publicationStatus": "published",
+      "businessProblemsAr": [
+        "غياب رؤية واضحة للتدفقات النقدية والربحية",
+        "اتخاذ قرارات استثمارية بدون نماذج حساسية ومخاطر"
+      ],
+      "businessProblemsEn": [
+        "Limited visibility into cash flow and unit margins",
+        "Investment decisions made without modeled risk analysis"
+      ],
+      "proposedSolutionsAr": [
+        "نماذج مالية ديناميكية ولوحات موازنة",
+        "دراسات جدوى اقتصادية متكاملة"
+      ],
+      "proposedSolutionsEn": [
+        "Dynamic financial models and budget trackers",
+        "Comprehensive feasibility studies"
+      ],
+      "targetAudienceAr": [
+        "رواد الأعمال والمستثمرون",
+        "الشركات الصناعية والتجارية",
+        "المشاريع الجديدة"
+      ],
+      "targetAudienceEn": [
+        "Founders & investors",
+        "Commercial & industrial firms",
+        "New ventures"
+      ],
+      "requirementsAr": [
+        "البيانات المالية أو التقديرات الأولية",
+        "نطاق المشروع المستهدف"
+      ],
+      "requirementsEn": [
+        "Historical or projected financials",
+        "Target project parameters"
+      ],
+      "technologies": [
+        "Financial Modeling",
+        "Excel Systems",
+        "KPI Reporting"
+      ],
+      "implementationStageIds": [
+        "stg-01-discovery",
+        "stg-02-analysis",
+        "stg-03-strategy",
+        "stg-07-deployment"
+      ],
+      "faqs": [
+        {
+          "id": "faq-fin-1",
+          "questionAr": "هل النموذج المالي قابل للتعديل مستقبلاً؟",
+          "questionEn": "Can we update assumptions later?",
+          "answerAr": "نعم، نبني النماذج بمدخلات ديناميكية واضحة تسهل التحديث.",
+          "answerEn": "Yes, all models separate assumptions from calculations for easy updates."
+        }
+      ],
+      "seoTitleAr": "الخدمات المالية والمحاسبية ودراسات الجدوى | الأبرز ABRAZ",
+      "seoTitleEn": "Financial Advisory, Accounting & Feasibility Studies | ABRAZ",
+      "seoDescriptionAr": "التحليل المالي، الموازنات، النماذج المالية، ودراسات الجدوى الاقتصادية للمشاريع.",
+      "seoDescriptionEn": "Financial analysis, budgeting, cash flow modeling, and comprehensive project feasibility studies.",
+      "updatedAt": "2026-12-27T19:39:38.428Z"
     },
     {
       "id": "srv-digital",
@@ -456,7 +578,72 @@
       "ctaLabelEn": "Request Digital Build",
       "isVisible": true,
       "isFeatured": true,
-      "order": 3
+      "order": 3,
+      "strategicCategoryId": "web_app_development",
+      "publicationStatus": "published",
+      "businessProblemsAr": [
+        "الاعتماد على جداول منفصلة وتكرار الإدخال يدوياً",
+        "موقع قديم لا يعكس هوية الشركة ولا يرتبط بلوحة إدارة"
+      ],
+      "businessProblemsEn": [
+        "Disconnected spreadsheets and manual data entry",
+        "Outdated website lacking structured CMS or mobile UX"
+      ],
+      "proposedSolutionsAr": [
+        "منصات ويب وأنظمة ERP/CRM مترابطة",
+        "لوحة إدارة موحدة مع حوكمة وصلاحيات"
+      ],
+      "proposedSolutionsEn": [
+        "Connected web platforms and custom ERP/CRM systems",
+        "Unified CMS with RBAC and audit logging"
+      ],
+      "targetAudienceAr": [
+        "الشركات والمؤسسات الساعية للتحول الرقمي",
+        "الجهات التي تحتاج أنظمة تشغيلية مخصصة"
+      ],
+      "targetAudienceEn": [
+        "Organizations undergoing digital transformation",
+        "Teams needing bespoke internal tools"
+      ],
+      "requirementsAr": [
+        "وصف مختصر للأهداف والعمليات",
+        "الأصول البصرية إن توفرت"
+      ],
+      "requirementsEn": [
+        "Brief overview of target workflows",
+        "Brand assets if available"
+      ],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "implementationStageIds": [
+        "stg-01-discovery",
+        "stg-02-analysis",
+        "stg-03-strategy",
+        "stg-04-design",
+        "stg-05-development",
+        "stg-06-qa",
+        "stg-07-deployment",
+        "stg-08-improvement"
+      ],
+      "faqs": [
+        {
+          "id": "faq-dig-1",
+          "questionAr": "هل أتمكن من تعديل المحتوى بنفسي بعد التسليم؟",
+          "questionEn": "Can our team manage content after launch?",
+          "answerAr": "نعم، جميع المنصات تأتي بلوحة إدارة ديناميكية كاملة.",
+          "answerEn": "Yes, every build includes a full database-backed admin panel."
+        }
+      ],
+      "seoTitleAr": "الحلول الرقمية وتطوير المنصات والأتمتة | الأبرز ABRAZ",
+      "seoTitleEn": "Web Platforms, Systems & Workflow Automation | ABRAZ",
+      "seoDescriptionAr": "تطوير المواقع وتطبيقات الويب، تصميم قواعد البيانات، لوحات القيادة، وأتمتة الأعمال.",
+      "seoDescriptionEn": "Web platforms, custom web applications, database architecture, executive dashboards, and automation.",
+      "updatedAt": "2026-12-27T19:39:38.428Z"
     },
     {
       "id": "srv-bizdev",
@@ -514,7 +701,25 @@
       "ctaLabelEn": "Request Strategy Scope",
       "isVisible": true,
       "isFeatured": true,
-      "order": 4
+      "order": 4,
+      "strategicCategoryId": "business_analysis_reporting",
+      "publicationStatus": "published",
+      "businessProblemsAr": [],
+      "businessProblemsEn": [],
+      "proposedSolutionsAr": [],
+      "proposedSolutionsEn": [],
+      "targetAudienceAr": [],
+      "targetAudienceEn": [],
+      "requirementsAr": [],
+      "requirementsEn": [],
+      "technologies": [],
+      "implementationStageIds": [],
+      "faqs": [],
+      "seoTitleAr": "تطوير الأعمال والتخطيط الاستراتيجي | الأبرز ABRAZ",
+      "seoTitleEn": "Business Development & Strategic Planning | ABRAZ",
+      "seoDescriptionAr": "تطوير نماذج الأعمال، خطط التوسع، أبحاث السوق، وتحسين الكفاءة التشغيلية.",
+      "seoDescriptionEn": "Business model architecture, growth planning, market research, and operational optimization.",
+      "updatedAt": "2026-12-27T19:39:38.428Z"
     },
     {
       "id": "srv-design",
@@ -572,7 +777,25 @@
       "ctaLabelEn": "Request Design Scope",
       "isVisible": true,
       "isFeatured": false,
-      "order": 5
+      "order": 5,
+      "strategicCategoryId": "digital_transformation",
+      "publicationStatus": "published",
+      "businessProblemsAr": [],
+      "businessProblemsEn": [],
+      "proposedSolutionsAr": [],
+      "proposedSolutionsEn": [],
+      "targetAudienceAr": [],
+      "targetAudienceEn": [],
+      "requirementsAr": [],
+      "requirementsEn": [],
+      "technologies": [],
+      "implementationStageIds": [],
+      "faqs": [],
+      "seoTitleAr": "التصميم والهوية البصرية وتجربة المستخدم | الأبرز ABRAZ",
+      "seoTitleEn": "Brand Identity & UI/UX Design | ABRAZ",
+      "seoDescriptionAr": "تصميم الهوية البصرية، واجهات الاستخدام، العروض التقديمية التنفيذية، والمحتوى الرقمي.",
+      "seoDescriptionEn": "Visual identity systems, product UI/UX, executive pitch decks, and digital design.",
+      "updatedAt": "2026-12-27T19:39:38.428Z"
     },
     {
       "id": "srv-training",
@@ -631,7 +854,25 @@
       "ctaLabelEn": "Request Training Program",
       "isVisible": true,
       "isFeatured": false,
-      "order": 6
+      "order": 6,
+      "strategicCategoryId": "training_digital_products",
+      "publicationStatus": "published",
+      "businessProblemsAr": [],
+      "businessProblemsEn": [],
+      "proposedSolutionsAr": [],
+      "proposedSolutionsEn": [],
+      "targetAudienceAr": [],
+      "targetAudienceEn": [],
+      "requirementsAr": [],
+      "requirementsEn": [],
+      "technologies": [],
+      "implementationStageIds": [],
+      "faqs": [],
+      "seoTitleAr": "التدريب وتطوير القدرات المهنية | الأبرز ABRAZ",
+      "seoTitleEn": "Executive & Corporate Training | ABRAZ",
+      "seoDescriptionAr": "برامج تطبيقية في Excel، التحليل المالي، سلاسل التوريد، والمهارات الإدارية والرقمية.",
+      "seoDescriptionEn": "Applied workshops in Excel modeling, financial analysis, supply chain, and administrative systems.",
+      "updatedAt": "2026-12-27T19:39:38.428Z"
     }
   ],
   "systems": [
@@ -977,7 +1218,35 @@
       "servicesProvided": [],
       "entityLinks": [],
       "pdfs": [],
-      "contributorRoles": []
+      "contributorRoles": [],
+      "partnerClientId": "cli-abraz-official",
+      "brandIdentityId": "brand-abraz-official",
+      "liveUrl": "https://iraqabraz.com/",
+      "businessActivityAr": "الاستشارات والحلول الرقمية والمؤسسية",
+      "businessActivityEn": "Enterprise Consulting & Digital Solutions",
+      "workStages": [
+        {
+          "id": "ws-1",
+          "titleAr": "التحليل والهيكلة",
+          "titleEn": "Discovery & Architecture",
+          "descAr": "تحديد متطلبات المنصة ونموذج البيانات وهوية الاستخدام ثنائية اللغة.",
+          "descEn": "Mapped platform requirements, data schema, and bilingual UX architecture."
+        },
+        {
+          "id": "ws-2",
+          "titleAr": "التصميم وتجربة المستخدم",
+          "titleEn": "UI/UX & Brand System",
+          "descAr": "بناء نظام تصميم فاتح متسق مع الهوية الرسمية للأبرز وحركات مدروسة.",
+          "descEn": "Built a cohesive light-mode design system aligned with ABRAZ brand identity."
+        },
+        {
+          "id": "ws-3",
+          "titleAr": "التطوير والأمان والنشر",
+          "titleEn": "Engineering, Security & Launch",
+          "descAr": "تنفيذ الواجهة والخادم وسياسات RLS وربط بوابة الإدارة والمكتبة.",
+          "descEn": "Implemented frontend, Express API, Supabase RLS, CMS, and digital library."
+        }
+      ]
     }
   ],
   "pricingPackages": [
@@ -1789,10 +2058,10 @@
       "shortDescEn": "Official monochrome ABRAZ diamond mark reference for light and dark surfaces.",
       "detailedDescAr": "مرجع بصري عالي الدقة للشعار الهندسي المعتمد لمنصة الأبرز (ABRAZ) لاستخدامه في الوثائق والعروض التنفيذية.",
       "detailedDescEn": "High-resolution monochrome reference of the official ABRAZ mark for executive reports and digital assets.",
-      "thumbnailUrl": "/assets/abraz-logo-black.png",
-      "coverUrl": "/assets/abraz-logo-black.png",
-      "fileUrl": "/assets/aistudio/___________2x_4bb7bfdd.png",
-      "fileName": "ABRAZ-Brand-Mark-Sheet.png",
+      "thumbnailUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "coverUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "fileUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "fileName": "ABRAZ-Official-Logo-v2.png",
       "fileType": "png",
       "mimeType": "image/png",
       "fileSizeBytes": 48200,
@@ -2099,7 +2368,7 @@
       "/team": 4,
       "/library": 4,
       "/library/abraz-cashflow-budget-structure-csv": 1,
-      "/": 12,
+      "/": 14,
       "/team/tamara-naseer": 1,
       "/request-service": 2,
       "/join": 2,
@@ -2111,7 +2380,7 @@
       "/about": 1,
       "/pricing": 1
     },
-    "totalSiteViews": 42,
+    "totalSiteViews": 44,
     "serviceRequestCountByCategory": {
       "websites": 2
     },
@@ -2356,6 +2625,30 @@
   "teamWorks": [],
   "consentRecords": [
     {
+      "visitorId": "vis-my69dn8u-33hjfd",
+      "necessary": true,
+      "analytics": false,
+      "preferences": false,
+      "notifications_marketing": false,
+      "geolocationOptIn": false,
+      "consentStatus": "rejected_non_essential",
+      "consentedAt": "2026-12-27T19:46:03.693Z",
+      "policyVersion": "2026.12",
+      "updatedAt": "2026-12-27T19:46:03.693Z"
+    },
+    {
+      "visitorId": "vis-mxz9u0tr-2yc0jd",
+      "necessary": true,
+      "analytics": false,
+      "preferences": false,
+      "notifications_marketing": false,
+      "geolocationOptIn": false,
+      "consentStatus": "rejected_non_essential",
+      "consentedAt": "2026-12-22T22:24:24.789Z",
+      "policyVersion": "2026.12",
+      "updatedAt": "2026-12-22T22:24:24.789Z"
+    },
+    {
       "visitorId": "vis-mxv90wsh-pbwy2x",
       "necessary": true,
       "analytics": true,
@@ -2443,6 +2736,36 @@
     }
   ],
   "consentHistory": [
+    {
+      "id": "ch-1798400763693-84de",
+      "visitorId": "vis-my69dn8u-33hjfd",
+      "previousStatus": null,
+      "newStatus": "rejected_non_essential",
+      "categories": {
+        "necessary": true,
+        "analytics": false,
+        "preferences": false,
+        "notifications_marketing": false,
+        "geolocationOptIn": false
+      },
+      "policyVersion": "2026.12",
+      "timestamp": "2026-12-27T19:46:03.693Z"
+    },
+    {
+      "id": "ch-1797978264789-6fed",
+      "visitorId": "vis-mxz9u0tr-2yc0jd",
+      "previousStatus": null,
+      "newStatus": "rejected_non_essential",
+      "categories": {
+        "necessary": true,
+        "analytics": false,
+        "preferences": false,
+        "notifications_marketing": false,
+        "geolocationOptIn": false
+      },
+      "policyVersion": "2026.12",
+      "timestamp": "2026-12-22T22:24:24.789Z"
+    },
     {
       "id": "ch-1797735149391-20c3",
       "visitorId": "vis-mxv938fd-8w0ry3",
@@ -3084,8 +3407,8 @@
     {
       "visitorId": "vis-mxl8ekk0-q7bozt",
       "firstVisitAt": "2026-12-20T02:37:59.952Z",
-      "lastVisitAt": "2026-12-20T02:52:32.922Z",
-      "visitCount": 14,
+      "lastVisitAt": "2026-12-27T19:46:17.527Z",
+      "visitCount": 16,
       "deviceType": "desktop",
       "osName": "Linux",
       "browserName": "Chrome",
@@ -3093,7 +3416,7 @@
       "approxLocation": null,
       "consentStatus": "accepted_all",
       "consentedAt": "2026-12-20T02:37:59.952Z",
-      "updatedAt": "2026-12-20T02:52:32.922Z"
+      "updatedAt": "2026-12-27T19:46:17.527Z"
     },
     {
       "visitorId": "vis-mxv8jq47-20r9yq",
@@ -3125,6 +3448,28 @@
     }
   ],
   "visitorLogs": [
+    {
+      "id": "v-1798400777527-11fc",
+      "visitorId": "vis-mxl8ekk0-q7bozt",
+      "pagePath": "/",
+      "trafficSource": "direct",
+      "deviceType": "desktop",
+      "osName": "Linux",
+      "browserName": "Chrome",
+      "consentGranted": true,
+      "visitedAt": "2026-12-27T19:46:17.527Z"
+    },
+    {
+      "id": "v-1798400770650-f7d8",
+      "visitorId": "vis-mxl8ekk0-q7bozt",
+      "pagePath": "/",
+      "trafficSource": "aistudio.google.com",
+      "deviceType": "desktop",
+      "osName": "Linux",
+      "browserName": "Chrome",
+      "consentGranted": true,
+      "visitedAt": "2026-12-27T19:46:10.650Z"
+    },
     {
       "id": "v-1797735152922-9703",
       "visitorId": "vis-mxl8ekk0-q7bozt",
@@ -3559,5 +3904,1455 @@
       "displayOrder": 2,
       "updatedAt": "2026-12-20T02:28:32.612Z"
     }
-  ]
+  ],
+  "brandSettings": {
+    "version": 2,
+    "primaryLogoUrl": "/assets/brand/abraz-mark-dark-v2.png",
+    "darkLogoUrl": "/assets/brand/abraz-mark-dark-v2.png",
+    "lightLogoUrl": "/assets/brand/abraz-mark-light-v2.png",
+    "faviconUrl": "/favicon-v2.png",
+    "pwaIconUrl": "/pwa-512x512-v2.png",
+    "ogImageUrl": "/assets/brand/og-abraz-v2.png",
+    "updatedAt": "2026-12-22T22:12:25.332Z",
+    "updatedBy": "system",
+    "history": [
+      {
+        "id": "brand-v2-official",
+        "slot": "dark",
+        "url": "/assets/brand/abraz-mark-dark-v2.png",
+        "fileName": "abraz-mark-dark-v2.png",
+        "mimeType": "image/png",
+        "sizeBytes": 18842,
+        "width": 512,
+        "height": 512,
+        "aspectRatio": 1,
+        "uploadedAt": "2026-12-19T00:00:00.000Z",
+        "uploadedBy": "system",
+        "note": "Official ABRAZ Logo (Dark Surface v2)"
+      },
+      {
+        "id": "brand-v2-official-light",
+        "slot": "light",
+        "url": "/assets/brand/abraz-mark-light-v2.png",
+        "fileName": "abraz-mark-light-v2.png",
+        "mimeType": "image/png",
+        "sizeBytes": 19488,
+        "width": 512,
+        "height": 512,
+        "aspectRatio": 1,
+        "uploadedAt": "2026-12-19T00:00:00.000Z",
+        "uploadedBy": "system",
+        "note": "Official ABRAZ Logo (Light Surface v2)"
+      }
+    ]
+  },
+  "documents": [],
+  "documentTemplates": [
+    {
+      "id": "tpl-official-letter",
+      "nameAr": "قالب كتاب رسمي — الأبرز",
+      "nameEn": "ABRAZ Official Letterhead",
+      "documentType": "official_letter",
+      "descriptionAr": "ترويسة رسمية قياسية للكتب والمخاطبات الإدارية المعتمدة.",
+      "descriptionEn": "Standard executive letterhead for formal correspondence.",
+      "isDefault": true,
+      "pageSettings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "direction": "rtl",
+        "marginTopMm": 16,
+        "marginRightMm": 16,
+        "marginBottomMm": 18,
+        "marginLeftMm": 16,
+        "fontSizePt": 10,
+        "fontFamily": "NotoSansArabic",
+        "accentColor": "#0F4C81",
+        "showLogo": true,
+        "showHeader": true,
+        "showFooter": true,
+        "showPageNumbers": true,
+        "headerTitle": "الأبرز | ABRAZ",
+        "headerSubtitle": "للحلول الإدارية والمالية والتقنية وتطوير الأعمال",
+        "footerText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673"
+      },
+      "issuerName": "الأبرز | ABRAZ",
+      "issuerDetails": "بغداد، العراق · admin@iraqabraz.com · 07809858673",
+      "defaultIntroText": "تحية طيبة وبعد،",
+      "defaultNotesTerms": "وتفضلوا بقبول فائق الاحترام والتقدير.",
+      "defaultSignatoryName": "محمد عمر الأبرز",
+      "defaultSignatoryRole": "المؤسس والمدير العام",
+      "enableFinancialByDefault": false,
+      "defaultCurrency": "IQD",
+      "createdAt": "2026-12-22T22:12:25.334Z",
+      "updatedAt": "2026-12-22T22:12:25.334Z"
+    },
+    {
+      "id": "tpl-quotation-iqd",
+      "nameAr": "قالب عرض سعر فني ومالي (IQD)",
+      "nameEn": "Quotation Template (IQD)",
+      "documentType": "quotation",
+      "descriptionAr": "عرض سعر مع جدول بنود مالية تلقائي الحساب ودعم الخصم والضريبة.",
+      "descriptionEn": "Financial quotation template with dynamic line-item table and IQD totals.",
+      "isDefault": true,
+      "pageSettings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "direction": "rtl",
+        "marginTopMm": 16,
+        "marginRightMm": 16,
+        "marginBottomMm": 18,
+        "marginLeftMm": 16,
+        "fontSizePt": 10,
+        "fontFamily": "NotoSansArabic",
+        "accentColor": "#0F4C81",
+        "showLogo": true,
+        "showHeader": true,
+        "showFooter": true,
+        "showPageNumbers": true,
+        "headerTitle": "الأبرز | ABRAZ",
+        "headerSubtitle": "للحلول الإدارية والمالية والتقنية وتطوير الأعمال",
+        "footerText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673"
+      },
+      "issuerName": "الأبرز | ABRAZ",
+      "issuerDetails": "بغداد، العراق · admin@iraqabraz.com · 07809858673",
+      "defaultIntroText": "يسر مؤسسة الأبرز تقديم عرض السعر الفني والمالي وفق المتطلبات الموضحة أدناه:",
+      "defaultNotesTerms": "صلاحية هذا العرض 30 يوماً من تاريخ الإصدار. تبدأ مدة التنفيذ بعد الموافقة الخطية وتأكيد الدفعة الأولى.",
+      "defaultSignatoryName": "محمد عمر الأبرز",
+      "defaultSignatoryRole": "المدير العام — الأبرز",
+      "enableFinancialByDefault": true,
+      "defaultCurrency": "IQD",
+      "createdAt": "2026-12-22T22:12:25.334Z",
+      "updatedAt": "2026-12-22T22:12:25.334Z"
+    },
+    {
+      "id": "tpl-invoice-standard",
+      "nameAr": "قالب فاتورة رسمية",
+      "nameEn": "Commercial Invoice Template",
+      "documentType": "invoice",
+      "descriptionAr": "فاتورة مالية احترافية قابلة للطباعة مع تفاصيل الدفع والملخص النهائي.",
+      "descriptionEn": "Structured invoice with itemized table, taxes, discounts, and signature.",
+      "isDefault": true,
+      "pageSettings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "direction": "rtl",
+        "marginTopMm": 16,
+        "marginRightMm": 16,
+        "marginBottomMm": 18,
+        "marginLeftMm": 16,
+        "fontSizePt": 10,
+        "fontFamily": "NotoSansArabic",
+        "accentColor": "#0A3358",
+        "showLogo": true,
+        "showHeader": true,
+        "showFooter": true,
+        "showPageNumbers": true,
+        "headerTitle": "الأبرز | ABRAZ",
+        "headerSubtitle": "للحلول الإدارية والمالية والتقنية وتطوير الأعمال",
+        "footerText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673"
+      },
+      "issuerName": "الأبرز | ABRAZ",
+      "issuerDetails": "بغداد، العراق · admin@iraqabraz.com · 07809858673",
+      "defaultIntroText": "تفاصيل الفاتورة المالية للخدمات والحلول المنفذة:",
+      "defaultNotesTerms": "يرجى تسوية قيمة الفاتورة عبر القنوات الرسمية المعتمدة وإرفاق إشعار التحويل.",
+      "defaultSignatoryName": "الإدارة المالية",
+      "defaultSignatoryRole": "الأبرز | ABRAZ",
+      "enableFinancialByDefault": true,
+      "defaultCurrency": "IQD",
+      "createdAt": "2026-12-22T22:12:25.334Z",
+      "updatedAt": "2026-12-22T22:12:25.334Z"
+    },
+    {
+      "id": "tpl-meeting-minutes",
+      "nameAr": "قالب محضر اجتماع تنفيذي",
+      "nameEn": "Executive Meeting Minutes",
+      "documentType": "meeting_minutes",
+      "descriptionAr": "تنسيق منظم لتوثيق جدول الأعمال والقرارات والتوصيات والمسؤوليات.",
+      "descriptionEn": "Clean layout for recording agendas, action items, and approvals.",
+      "isDefault": true,
+      "pageSettings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "direction": "rtl",
+        "marginTopMm": 16,
+        "marginRightMm": 16,
+        "marginBottomMm": 18,
+        "marginLeftMm": 16,
+        "fontSizePt": 10,
+        "fontFamily": "NotoSansArabic",
+        "accentColor": "#1E3A5F",
+        "showLogo": true,
+        "showHeader": true,
+        "showFooter": true,
+        "showPageNumbers": true,
+        "headerTitle": "الأبرز | ABRAZ",
+        "headerSubtitle": "للحلول الإدارية والمالية والتقنية وتطوير الأعمال",
+        "footerText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673"
+      },
+      "issuerName": "الأبرز | ABRAZ",
+      "issuerDetails": "بغداد، العراق · admin@iraqabraz.com",
+      "defaultIntroText": "تم عقد الاجتماع وفق جدول الأعمال والمحاور الموثقة في هذا المحضر:",
+      "defaultNotesTerms": "يرجى مراجعة البنود وإبداء الملاحظات خلال 48 ساعة من تاريخ التعميم.",
+      "defaultSignatoryName": "أمين سر الاجتماع",
+      "defaultSignatoryRole": "الأبرز | ABRAZ",
+      "enableFinancialByDefault": false,
+      "defaultCurrency": "IQD",
+      "createdAt": "2026-12-22T22:12:25.334Z",
+      "updatedAt": "2026-12-22T22:12:25.334Z"
+    }
+  ],
+  "documentRevisions": [],
+  "documentSettings": {
+    "numberPrefix": "ABRAZ",
+    "defaultCurrency": "IQD",
+    "defaultIssuerName": "الأبرز | ABRAZ",
+    "defaultIssuerDetails": "بغداد، العراق · admin@iraqabraz.com · 07809858673",
+    "defaultFooterText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673",
+    "defaultAccentColor": "#0F4C81",
+    "defaultPageSettings": {
+      "pageSize": "A4",
+      "orientation": "portrait",
+      "direction": "rtl",
+      "marginTopMm": 16,
+      "marginRightMm": 16,
+      "marginBottomMm": 18,
+      "marginLeftMm": 16,
+      "fontSizePt": 10,
+      "fontFamily": "NotoSansArabic",
+      "accentColor": "#0F4C81",
+      "showLogo": true,
+      "showHeader": true,
+      "showFooter": true,
+      "showPageNumbers": true,
+      "headerTitle": "الأبرز | ABRAZ",
+      "headerSubtitle": "للحلول الإدارية والمالية والتقنية وتطوير الأعمال",
+      "footerText": "iraqabraz.com  |  admin@iraqabraz.com  |  07809858673"
+    }
+  },
+  "portfolioClients": [
+    {
+      "id": "cli-abraz-official",
+      "nameAr": "الأبرز للحلول المؤسسية | ABRAZ",
+      "nameEn": "ABRAZ Enterprise Solutions",
+      "slug": "abraz-enterprise-solutions",
+      "logoUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "businessActivityAr": "الاستشارات والحلول الرقمية والمؤسسية",
+      "businessActivityEn": "Enterprise Consulting & Digital Solutions",
+      "industry": "Consulting & Technology",
+      "descriptionAr": "المنصة الرسمية لشركة الأبرز لتقديم خدمات التحول الرقمي وبناء الأنظمة الإدارية والمالية والهويات البصرية.",
+      "descriptionEn": "The official corporate platform of ABRAZ delivering digital transformation, ERP/financial architecture, and brand systems.",
+      "websiteUrl": "https://iraqabraz.com/",
+      "relationshipType": "strategic_partner",
+      "relationshipStatus": "active",
+      "cooperationStartDate": "2025-01-01",
+      "servicesDelivered": [
+        "Websites & Digital Platforms",
+        "Branding & Visual Identity",
+        "Financial & Administrative Systems",
+        "Digital Transformation"
+      ],
+      "displayOrder": 1,
+      "isPublic": true,
+      "isArchived": false,
+      "createdAt": "2026-12-27T19:39:38.426Z",
+      "updatedAt": "2026-12-27T19:39:38.426Z"
+    }
+  ],
+  "brandIdentities": [
+    {
+      "id": "brand-abraz-official",
+      "clientId": "cli-abraz-official",
+      "projectId": "prj-abraz-platform",
+      "brandNameAr": "الأبرز | ABRAZ",
+      "brandNameEn": "ABRAZ Official Brand System",
+      "slug": "abraz-official-brand-identity",
+      "primaryLogoUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "logoVariations": [
+        {
+          "id": "var-abraz-light",
+          "labelAr": "الشعار الرسمي للخلفيات الفاتحة",
+          "labelEn": "Primary Mark — Light Surface",
+          "url": "/assets/brand/abraz-mark-light-v2.png",
+          "tone": "light",
+          "format": "PNG"
+        },
+        {
+          "id": "var-abraz-dark",
+          "labelAr": "الشعار الرسمي للخلفيات الداكنة",
+          "labelEn": "Inverted Mark — Navy Surface",
+          "url": "/assets/brand/abraz-mark-dark-v2.png",
+          "tone": "dark",
+          "format": "PNG"
+        }
+      ],
+      "colorPalette": [
+        {
+          "id": "c-navy",
+          "name": "ABRAZ Navy",
+          "hex": "#0F294A",
+          "role": "primary",
+          "usage": "العناوين والهيدر والأزرار الأساسية"
+        },
+        {
+          "id": "c-cobalt",
+          "name": "Corporate Blue",
+          "hex": "#0F4C81",
+          "role": "primary",
+          "usage": "الروابط والتفاصيل المعمارية"
+        },
+        {
+          "id": "c-blue",
+          "name": "Accent Blue",
+          "hex": "#2563EB",
+          "role": "accent",
+          "usage": "مؤشرات التركيز والتفاعل"
+        },
+        {
+          "id": "c-surface",
+          "name": "Off-White Canvas",
+          "hex": "#FAFBFD",
+          "role": "neutral",
+          "usage": "خلفية المنصة الرئيسية"
+        },
+        {
+          "id": "c-red",
+          "name": "Selection Signal",
+          "hex": "#DC2626",
+          "role": "secondary",
+          "usage": "مؤشر الاختيار والتنبيهات الحرجة فقط"
+        }
+      ],
+      "typography": [
+        {
+          "id": "t-ar",
+          "family": "IBM Plex Sans Arabic",
+          "weights": "400 · 500 · 600 · 700",
+          "role": "Arabic UI & Headings",
+          "sampleText": "نحوّل الأفكار إلى حلول، والأعمال إلى فرص نمو"
+        },
+        {
+          "id": "t-en",
+          "family": "Plus Jakarta Sans / Inter",
+          "weights": "400 · 500 · 600 · 700",
+          "role": "English Display & Body",
+          "sampleText": "Empowering Projects, Enabling Growth"
+        }
+      ],
+      "usagePatternsAr": "يُستخدم الشعار بنسبه الأصلية دون تمديد أو تغيير ألوان مع مساحة أمان محيطة تعادل ربع عرض الرمز.",
+      "usagePatternsEn": "Always display the logo at original proportions with clear space equal to at least 25% of the mark width.",
+      "mockupUrls": [
+        "/assets/hero-abraz.jpg",
+        "/assets/portfolio-platform.jpg"
+      ],
+      "designDate": "2026-12-01",
+      "descriptionAr": "دليل الهوية البصرية الرسمي لمنصة الأبرز، يضم الشعارات المعتمدة، نظام الألوان، الخطوط، ونماذج الاستخدام.",
+      "descriptionEn": "Official visual identity showcase for ABRAZ covering approved logo marks, color palette, typography, and usage guidance.",
+      "displayOrder": 1,
+      "isPublic": true,
+      "isArchived": false,
+      "createdAt": "2026-12-27T19:39:38.426Z",
+      "updatedAt": "2026-12-27T19:39:38.426Z"
+    }
+  ],
+  "portfolioAssets": [
+    {
+      "id": "ast-abraz-logo-light",
+      "clientId": "cli-abraz-official",
+      "projectId": "prj-abraz-platform",
+      "brandIdentityId": "brand-abraz-official",
+      "fileName": "abraz-mark-light-v2.png",
+      "fileUrl": "/assets/brand/abraz-mark-light-v2.png",
+      "fileType": "png",
+      "mimeType": "image/png",
+      "fileSizeBytes": 19488,
+      "fileCategory": "logo",
+      "visibility": "public",
+      "displayOrder": 1,
+      "createdAt": "2026-12-27T19:39:38.426Z"
+    },
+    {
+      "id": "ast-abraz-logo-dark",
+      "clientId": "cli-abraz-official",
+      "projectId": "prj-abraz-platform",
+      "brandIdentityId": "brand-abraz-official",
+      "fileName": "abraz-mark-dark-v2.png",
+      "fileUrl": "/assets/brand/abraz-mark-dark-v2.png",
+      "fileType": "png",
+      "mimeType": "image/png",
+      "fileSizeBytes": 18842,
+      "fileCategory": "logo",
+      "visibility": "public",
+      "displayOrder": 2,
+      "createdAt": "2026-12-27T19:39:38.426Z"
+    }
+  ],
+  "serviceCategories": [
+    {
+      "id": "scat-erp",
+      "slug": "business_systems_erp",
+      "nameAr": "أنظمة الأعمال و ERP",
+      "nameEn": "Business Systems & ERP",
+      "descriptionAr": "بناء وتشغيل أنظمة تخطيط موارد المؤسسات والحسابات والمخزون والصلاحيات.",
+      "descriptionEn": "Unified ERP, accounting, inventory, and role-governed operational systems.",
+      "icon": "Server",
+      "displayOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "scat-crm",
+      "slug": "crm_customer_management",
+      "nameAr": "إدارة العملاء و CRM",
+      "nameEn": "CRM & Customer Management",
+      "descriptionAr": "تنظيم مسار العملاء والطلبات والمتابعة الدورية وتقارير المبيعات.",
+      "descriptionEn": "Structured customer lifecycle, lead intake, and service tracking pipelines.",
+      "icon": "UserCheck",
+      "displayOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "scat-auto",
+      "slug": "workflow_automation",
+      "nameAr": "أتمتة سير العمل",
+      "nameEn": "Workflow Automation",
+      "descriptionAr": "تحويل الإجراءات المتكررة إلى مسارات رقمية موثقة وسريعة.",
+      "descriptionEn": "Eliminating manual repetition through automated approvals and data flows.",
+      "icon": "Workflow",
+      "displayOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "scat-web",
+      "slug": "web_app_development",
+      "nameAr": "تطوير المواقع والتطبيقات",
+      "nameEn": "Web & Application Development",
+      "descriptionAr": "مواقع مؤسسية وتطبيقات ويب مخصصة عالية الأداء متوافقة مع الهواتف.",
+      "descriptionEn": "High-performance corporate platforms and custom web applications.",
+      "icon": "Globe",
+      "displayOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "scat-dx",
+      "slug": "digital_transformation",
+      "nameAr": "التحول الرقمي",
+      "nameEn": "Digital Transformation",
+      "descriptionAr": "الانتقال التدريجي من الملفات المبعثرة إلى بيئة عمل رقمية متكاملة.",
+      "descriptionEn": "End-to-end operational digitization and modern workplace architecture.",
+      "icon": "Cpu",
+      "displayOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "scat-fin",
+      "slug": "financial_admin_consulting",
+      "nameAr": "الاستشارات المالية والإدارية",
+      "nameEn": "Financial & Administrative Consulting",
+      "descriptionAr": "هيكلة الإجراءات (SOPs)، المحاسبة الإدارية، ودراسات الجدوى الاقتصادية.",
+      "descriptionEn": "SOP governance, financial architecture, and investment-grade feasibility studies.",
+      "icon": "ClipboardCheck",
+      "displayOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "scat-bi",
+      "slug": "business_analysis_reporting",
+      "nameAr": "تحليل الأعمال والتقارير",
+      "nameEn": "Business Analysis & Reporting",
+      "descriptionAr": "لوحات مؤشرات الأداء، النماذج المالية، وتقارير اتخاذ القرار.",
+      "descriptionEn": "Executive KPI dashboards, analytical models, and decision reporting.",
+      "icon": "BarChart3",
+      "displayOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "scat-train",
+      "slug": "training_digital_products",
+      "nameAr": "التدريب والمنتجات الرقمية",
+      "nameEn": "Training & Digital Products",
+      "descriptionAr": "برامج تطبيقية وحقائب تدريبية وكتيبات عملية للفرق والشركات.",
+      "descriptionEn": "Applied workshops, executive booklets, and deployable templates.",
+      "icon": "GraduationCap",
+      "displayOrder": 8,
+      "isActive": true
+    }
+  ],
+  "methodologyStages": [
+    {
+      "id": "stg-01-discovery",
+      "stageNumber": "01",
+      "slug": "discovery",
+      "titleAr": "الاستكشاف وفهم النشاط",
+      "titleEn": "Discovery",
+      "descriptionAr": "نبدأ بجلسات استكشافية لفهم طبيعة نشاطك التجاري، أهدافك الاستراتيجية، والتحديات اليومية التي تواجه فريقك.",
+      "descriptionEn": "We open with structured discovery sessions to map your business model, objectives, and operational bottlenecks.",
+      "goalAr": "بناء صورة واضحة ومشتركة للواقع الحالي والفرص القابلة للتحقيق.",
+      "goalEn": "Establish a shared baseline of current reality and measurable goals.",
+      "activitiesAr": [
+        "جلسات مقابلة مع أصحاب القرار",
+        "رسم خريطة أصحاب المصلحة",
+        "حصر الأنظمة والملفات القائمة"
+      ],
+      "activitiesEn": [
+        "Stakeholder discovery interviews",
+        "Current tools & document inventory",
+        "Strategic objective alignment"
+      ],
+      "inputsAr": [
+        "نبذة عن المؤسسة",
+        "الأهداف التجارية الأولية",
+        "نماذج الملفات الحالية"
+      ],
+      "inputsEn": [
+        "Organization overview",
+        "High-level business goals",
+        "Sample operational records"
+      ],
+      "deliverables": [
+        {
+          "id": "del-01-a",
+          "titleAr": "ملخص الاستكشاف الأولي",
+          "titleEn": "Discovery Brief",
+          "descriptionAr": "وثيقة تجمع التحديات والأولويات.",
+          "descriptionEn": "Consolidated findings and priority map."
+        },
+        {
+          "id": "del-01-b",
+          "titleAr": "مصفوفة أصحاب المصلحة",
+          "titleEn": "Stakeholder Matrix",
+          "descriptionAr": "تحديد الأدوار ونطاق التأثير.",
+          "descriptionEn": "Roles and decision owners."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "أسبوع واحد",
+      "estimatedDurationEn": "1 week",
+      "icon": "Compass",
+      "displayOrder": 1,
+      "status": "published",
+      "previousStageId": null,
+      "nextStageId": "stg-02-analysis",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-02-analysis",
+      "stageNumber": "02",
+      "slug": "business-analysis",
+      "titleAr": "تحليل الأعمال والبيانات",
+      "titleEn": "Business Analysis",
+      "descriptionAr": "نحلل تدفق العمليات الإدارية والمالية، ومصادر البيانات، والفجوات التشغيلية بدقة مهنية.",
+      "descriptionEn": "Deep analysis of administrative workflows, financial flows, data sources, and compliance gaps.",
+      "goalAr": "تحديد المتطلبات الوظيفية وغير الوظيفية ومصادر البيانات الموحدة.",
+      "goalEn": "Define clear functional requirements and a single source of truth.",
+      "activitiesAr": [
+        "تحليل العمليات الحالية (As-Is)",
+        "توثيق متطلبات البيانات والحوكمة",
+        "تحديد مخاطر التكرار والضياع"
+      ],
+      "activitiesEn": [
+        "As-Is process modeling",
+        "Data & governance requirements",
+        "Gap and risk identification"
+      ],
+      "inputsAr": [
+        "ملخص الاستكشاف",
+        "مقابلات الفرق التشغيلية",
+        "التقارير الحالية"
+      ],
+      "inputsEn": [
+        "Discovery Brief",
+        "Operational team walkthroughs",
+        "Existing reports & sheets"
+      ],
+      "deliverables": [
+        {
+          "id": "del-02-a",
+          "titleAr": "وثيقة تحليل المتطلبات (BRD)",
+          "titleEn": "Business Requirements Doc",
+          "descriptionAr": "تفصيل كامل للمتطلبات.",
+          "descriptionEn": "Full functional specification."
+        },
+        {
+          "id": "del-02-b",
+          "titleAr": "خريطة تدفق البيانات",
+          "titleEn": "Data Flow Blueprint",
+          "descriptionAr": "علاقات الجداول ومصادر الحقيقة.",
+          "descriptionEn": "Entities and truth sources."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "1 – 2 أسبوع",
+      "estimatedDurationEn": "1–2 weeks",
+      "icon": "BarChart3",
+      "displayOrder": 2,
+      "status": "published",
+      "previousStageId": "stg-01-discovery",
+      "nextStageId": "stg-03-strategy",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-03-strategy",
+      "stageNumber": "03",
+      "slug": "strategy-planning",
+      "titleAr": "الاستراتيجية والتخطيط",
+      "titleEn": "Strategy & Planning",
+      "descriptionAr": "نضع الحلول المقترحة، خارطة الطريق المرحلية، نطاق العمل، ومعايير القبول والقياس.",
+      "descriptionEn": "Translating analysis into a phased roadmap, clear scope definition, and measurable KPIs.",
+      "goalAr": "اعتماد خطة تنفيذ متوازنة تمنع التشتت وتضمن تسليماً واضحاً.",
+      "goalEn": "Lock an actionable, phased execution roadmap before engineering starts.",
+      "activitiesAr": [
+        "تحديد أولويات التنفيذ",
+        "جدولة المراحل والمخرجات",
+        "اعتماد مؤشرات النجاح والميزانية"
+      ],
+      "activitiesEn": [
+        "Scope prioritization",
+        "Milestone & release scheduling",
+        "Acceptance criteria & governance"
+      ],
+      "inputsAr": [
+        "وثيقة المتطلبات BRD",
+        "الأولويات التنفيذية"
+      ],
+      "inputsEn": [
+        "Approved BRD",
+        "Executive priorities"
+      ],
+      "deliverables": [
+        {
+          "id": "del-03-a",
+          "titleAr": "خارطة الطريق التنفيذية",
+          "titleEn": "Execution Roadmap",
+          "descriptionAr": "جدول زمني مرحلي واضح.",
+          "descriptionEn": "Phased milestone schedule."
+        },
+        {
+          "id": "del-03-b",
+          "titleAr": "نطاق العمل المعتمد (SOW)",
+          "titleEn": "Scope of Work",
+          "descriptionAr": "التزامات ومخرجات كل مرحلة.",
+          "descriptionEn": "Signed deliverable boundaries."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "أسبوع واحد",
+      "estimatedDurationEn": "1 week",
+      "icon": "Map",
+      "displayOrder": 3,
+      "status": "published",
+      "previousStageId": "stg-02-analysis",
+      "nextStageId": "stg-04-design",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-04-design",
+      "stageNumber": "04",
+      "slug": "design-architecture",
+      "titleAr": "التصميم والمعمارية التقنية",
+      "titleEn": "Design & Architecture",
+      "descriptionAr": "نصمم تجربة المستخدم (UI/UX)، نظام الهوية، ومخطط قاعدة البيانات والعلاقات الأمنية.",
+      "descriptionEn": "Designing intuitive UX systems alongside normalized database schemas, APIs, and security rules.",
+      "goalAr": "تجهيز مخطط بصري وتقني متماسك قبل كتابة سطر برمجي واحد.",
+      "goalEn": "Validate experience and technical architecture prior to build.",
+      "activitiesAr": [
+        "تصميم نماذج الواجهات ونظام الألوان",
+        "تصميم مخطط PostgreSQL وRLS",
+        "هيكلة واجهات API"
+      ],
+      "activitiesEn": [
+        "UI/UX system & prototypes",
+        "Normalized DB & RLS schema design",
+        "API contract specification"
+      ],
+      "inputsAr": [
+        "خارطة الطريق",
+        "الهوية البصرية للجهة"
+      ],
+      "inputsEn": [
+        "Execution roadmap",
+        "Brand guidelines"
+      ],
+      "deliverables": [
+        {
+          "id": "del-04-a",
+          "titleAr": "مخطط قاعدة البيانات والعلاقات",
+          "titleEn": "Database Architecture",
+          "descriptionAr": "جداول وعلاقات وسياسات أمان.",
+          "descriptionEn": "Normalized ERD & RLS policies."
+        },
+        {
+          "id": "del-04-b",
+          "titleAr": "نظام الواجهات التفاعلية",
+          "titleEn": "Interactive UI Blueprint",
+          "descriptionAr": "تصميم متوافق مع الحاسوب والهاتف.",
+          "descriptionEn": "Desktop & mobile responsive spec."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "1 – 2 أسبوع",
+      "estimatedDurationEn": "1–2 weeks",
+      "icon": "Layers",
+      "displayOrder": 4,
+      "status": "published",
+      "previousStageId": "stg-03-strategy",
+      "nextStageId": "stg-05-development",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-05-development",
+      "stageNumber": "05",
+      "slug": "development-implementation",
+      "titleAr": "التطوير والتنفيذ والربط",
+      "titleEn": "Development & Implementation",
+      "descriptionAr": "نحوّل المخططات إلى أنظمة وواجهات مترابطة مع ربط آمن لقواعد البيانات والخدمات.",
+      "descriptionEn": "Iterative full-stack implementation connecting UI, business logic, APIs, storage, and security.",
+      "goalAr": "بناء منصة قابلة للتوسع وسهلة الصيانة وفق أفضل المعايير الهندسية.",
+      "goalEn": "Deliver clean, modular, type-safe production code.",
+      "activitiesAr": [
+        "تطوير الواجهات ولوحة الإدارة",
+        "بناء مسارات API وطبقة التحقق",
+        "ربط التخزين والمصادقة"
+      ],
+      "activitiesEn": [
+        "Frontend & CMS implementation",
+        "Validated API & RBAC layer",
+        "Storage & auth integration"
+      ],
+      "inputsAr": [
+        "المخطط التقني المعتمد",
+        "محتوى وأصول الجهة"
+      ],
+      "inputsEn": [
+        "Approved architecture",
+        "Brand & content assets"
+      ],
+      "deliverables": [
+        {
+          "id": "del-05-a",
+          "titleAr": "النظام التشغيلي المتكامل",
+          "titleEn": "Integrated System Build",
+          "descriptionAr": "نسخة عاملة متصلة بقاعدة البيانات.",
+          "descriptionEn": "Connected working platform."
+        },
+        {
+          "id": "del-05-b",
+          "titleAr": "لوحة الإدارة الموحدة",
+          "titleEn": "Unified Admin Console",
+          "descriptionAr": "إدارة كاملة للمحتوى والبيانات.",
+          "descriptionEn": "CMS & governance tooling."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "3 – 6 أسابيع",
+      "estimatedDurationEn": "3–6 weeks",
+      "icon": "Boxes",
+      "displayOrder": 5,
+      "status": "published",
+      "previousStageId": "stg-04-design",
+      "nextStageId": "stg-06-qa",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-06-qa",
+      "stageNumber": "06",
+      "slug": "quality-assurance",
+      "titleAr": "ضمان الجودة والأمان",
+      "titleEn": "Quality Assurance",
+      "descriptionAr": "نختبر سلامة العلاقات، صلاحيات الوصول، سرعة الأداء، وتجربة المستخدم عبر مختلف الشاشات.",
+      "descriptionEn": "Automated testing, security audits, RLS checks, and responsive QA across desktop and mobile.",
+      "goalAr": "ضمان خلو النظام من الأخطاء الحرجة أو الثغرات قبل الإطلاق.",
+      "goalEn": "Verify correctness, security, and performance before go-live.",
+      "activitiesAr": [
+        "اختبارات الوحدة والتكامل",
+        "فحص سياسات الصلاحيات والأمان",
+        "مراجعة الأداء وSEO"
+      ],
+      "activitiesEn": [
+        "Unit & integration test suite",
+        "Security & RBAC verification",
+        "Performance & SEO audit"
+      ],
+      "inputsAr": [
+        "النسخة التشغيلية المرشحة"
+      ],
+      "inputsEn": [
+        "Release candidate build"
+      ],
+      "deliverables": [
+        {
+          "id": "del-06-a",
+          "titleAr": "تقرير فحص الجودة والأمان",
+          "titleEn": "QA & Security Report",
+          "descriptionAr": "نتائج الاختبارات والتحقق.",
+          "descriptionEn": "Verified pass results & audit notes."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "أسبوع واحد",
+      "estimatedDurationEn": "1 week",
+      "icon": "ShieldCheck",
+      "displayOrder": 6,
+      "status": "published",
+      "previousStageId": "stg-05-development",
+      "nextStageId": "stg-07-deployment",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-07-deployment",
+      "stageNumber": "07",
+      "slug": "deployment-delivery",
+      "titleAr": "الإطلاق والتسليم والتوثيق",
+      "titleEn": "Deployment & Delivery",
+      "descriptionAr": "ننشر المنصة بأمان مع توثيق كامل وتدريب الفريق على الإدارة والتشغيل اليومي.",
+      "descriptionEn": "Controlled production release with documentation, handover checklists, and team onboarding.",
+      "goalAr": "تمكين الجهة من تشغيل النظام بثقة واستقلالية كاملة.",
+      "goalEn": "Empower the client team for confident independent operations.",
+      "activitiesAr": [
+        "النشر على بيئة الإنتاج",
+        "تحديث خرائط الموقع وSEO",
+        "جلسات التدريب والتسليم"
+      ],
+      "activitiesEn": [
+        "Production deployment",
+        "Sitemap & DNS/SSL verification",
+        "Team onboarding & handover"
+      ],
+      "inputsAr": [
+        "تقرير قبول الجودة"
+      ],
+      "inputsEn": [
+        "QA sign-off"
+      ],
+      "deliverables": [
+        {
+          "id": "del-07-a",
+          "titleAr": "دليل الاستخدام والتشغيل",
+          "titleEn": "Operations Handover Pack",
+          "descriptionAr": "توثيق المسارات والصلاحيات.",
+          "descriptionEn": "Runbooks & admin guides."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "3 – 5 أيام",
+      "estimatedDurationEn": "3–5 days",
+      "icon": "Rocket",
+      "displayOrder": 7,
+      "status": "published",
+      "previousStageId": "stg-06-qa",
+      "nextStageId": "stg-08-improvement",
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    },
+    {
+      "id": "stg-08-improvement",
+      "stageNumber": "08",
+      "slug": "continuous-improvement",
+      "titleAr": "التحسين والنمو المستمر",
+      "titleEn": "Continuous Improvement",
+      "descriptionAr": "نرافقك بعد الإطلاق بمراقبة الأداء، تحديثات الأمان، وتطوير المزايا الجديدة وفق نمو الأعمال.",
+      "descriptionEn": "Post-launch monitoring, iterative feature evolution, and governance audits aligned with growth.",
+      "goalAr": "تحويل النظام إلى أصل رقمي حي ينمو ويتكيف مع متغيرات السوق.",
+      "goalEn": "Keep the platform fast, secure, and aligned with evolving strategy.",
+      "activitiesAr": [
+        "مراجعة مؤشرات الأداء والجودة",
+        "التحديثات الأمنية الدورية",
+        "توسعة الوحدات والتقارير"
+      ],
+      "activitiesEn": [
+        "KPI & data quality reviews",
+        "Security & dependency patching",
+        "Incremental capability rollout"
+      ],
+      "inputsAr": [
+        "ملاحظات المستخدمين",
+        "بيانات التشغيل الفعلية"
+      ],
+      "inputsEn": [
+        "User feedback",
+        "Live operational metrics"
+      ],
+      "deliverables": [
+        {
+          "id": "del-08-a",
+          "titleAr": "تقارير التحسين الدورية",
+          "titleEn": "Optimization Reviews",
+          "descriptionAr": "توصيات تطوير مبنية على البيانات.",
+          "descriptionEn": "Evidence-based roadmap updates."
+        }
+      ],
+      "linkedDocuments": [],
+      "estimatedDurationAr": "مستمر حسب الاتفاق",
+      "estimatedDurationEn": "Ongoing retainer",
+      "icon": "TrendingUp",
+      "displayOrder": 8,
+      "status": "published",
+      "previousStageId": "stg-07-deployment",
+      "nextStageId": null,
+      "updatedAt": "2026-12-27T19:39:38.427Z"
+    }
+  ],
+  "contentCategories": [
+    {
+      "id": "ccat-dx",
+      "slug": "digital-transformation",
+      "nameAr": "التحول الرقمي",
+      "nameEn": "Digital Transformation",
+      "descriptionAr": "مقالات وأدلة عملية حول رقمنة الشركات والمؤسسات.",
+      "descriptionEn": "Practical guides on digitizing operations.",
+      "displayOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "ccat-sys",
+      "slug": "business-systems",
+      "nameAr": "أنظمة الأعمال و ERP",
+      "nameEn": "Business Systems & ERP",
+      "descriptionAr": "مقارنات وهندسة الأنظمة التشغيلية والمحاسبية.",
+      "descriptionEn": "Operational and financial systems architecture.",
+      "displayOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "ccat-fin",
+      "slug": "financial-governance",
+      "nameAr": "الحوكمة المالية والإدارية",
+      "nameEn": "Financial & Admin Governance",
+      "descriptionAr": "الضوابط المالية وهيكلة الإجراءات القياسية.",
+      "descriptionEn": "Internal controls, SOPs, and decision analytics.",
+      "displayOrder": 3,
+      "isActive": true
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-data-architecture-guide",
+      "slug": "why-normalized-data-architecture-matters",
+      "categorySlug": "business-systems",
+      "titleAr": "لماذا تفشل المواقع الإدارية عند غياب معمارية بيانات مترابطة؟",
+      "titleEn": "Why Business Platforms Break Without Normalized Data Architecture",
+      "excerptAr": "دليل عملي لربط العملاء والمشاريع والخدمات ومنهجية العمل في مصدر حقيقة واحد يمنع التكرار وتضارب المعلومات.",
+      "excerptEn": "A practical overview of linking clients, projects, services, and methodology in a single source of truth.",
+      "contentAr": "تبدأ معظم الشركات بملفات متفرقة وصفحات ثابتة تكرر نفس المعلومة في أكثر من مكان. ومع نمو الأعمال تظهر ثلاث مشكلات حرجة: تضارب التواريخ والأسماء، صعوبة تحديث حالة المشاريع، وضعف الثقة في الأرقام المعروضة.\n\nالحل المستدام يبدأ من هندسة نموذج بيانات علائقي واضح يفصل بين:\n1. طبقة العرض (Presentation Layer)\n2. طبقة منطق الأعمال والتحقق (Validation & Business Logic)\n3. طبقة الوصول إلى البيانات (Data Access Layer)\n\nعندما يكون لكل عميل ومشروع وخدمة سجل مستقل مرتبط بعلاقات صحيحة، يمكن تحديث المعلومة مرة واحدة لتنعكس تلقائياً في الموقع ولوحة الإدارة وخريطة الموقع.",
+      "contentEn": "Many organizations start with static pages and disconnected spreadsheets that duplicate the same facts across screens. As operations scale, inconsistencies multiply: outdated client details, conflicting numbers, and broken references.\n\nA resilient digital platform separates presentation, business validation, and relational data access so each client, service, project, and methodology stage lives in a single authoritative record.",
+      "coverImageUrl": "/assets/systems-erp.jpg",
+      "tags": [
+        "Data Architecture",
+        "ERP",
+        "Governance"
+      ],
+      "readingTimeMinutes": 4,
+      "status": "published",
+      "publishedAt": "2026-12-20T00:00:00.000Z",
+      "seoTitleAr": "أهمية معمارية البيانات المترابطة لمنصات الأعمال | الأبرز",
+      "seoTitleEn": "Normalized Data Architecture for Business Platforms | ABRAZ",
+      "seoDescriptionAr": "كيف تبني منصة أعمال مترابطة تمنع تكرار البيانات وتضارب المعلومات.",
+      "seoDescriptionEn": "Learn how relational architecture prevents data duplication in enterprise platforms.",
+      "revisions": [
+        {
+          "id": "rev-1",
+          "actor": "system",
+          "summary": "Initial published guide",
+          "savedAt": "2026-12-20T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "art-from-strategy-to-execution",
+      "slug": "from-strategy-to-execution-methodology",
+      "categorySlug": "digital-transformation",
+      "titleAr": "من الاستراتيجية إلى التنفيذ: المراحل الثماني لبناء حل رقمي ناجح",
+      "titleEn": "From Strategy to Execution: 8 Stages for Reliable Digital Delivery",
+      "excerptAr": "كيف تقلل مخاطر مشاريع التحول الرقمي عبر فصل مراحل الاستكشاف والتحليل والتصميم عن التطوير والإطلاق.",
+      "excerptEn": "Reducing digital transformation risk by separating discovery, analysis, and architecture from build and launch.",
+      "contentAr": "يتسرع كثيرون بالانتقال مباشرة من فكرة أولية إلى البرمجة، مما يؤدي إلى إعادة العمل وتضخم التكلفة.\n\nتعتمد الأبرز منهجية واضحة من ثماني مراحل مترابطة تبدأ بالاستكشاف وتحليل الأعمال، ثم التخطيط والتصميم المعماري، وبعدها التطوير وضمان الجودة والإطلاق والتحسين المستمر. كل مرحلة تمتلك مدخلات ومخرجات محددة قابلة للقياس قبل الانتقال إلى المرحلة التي تليها.",
+      "contentEn": "Jumping straight from an idea into code often causes expensive rework. ABRAZ runs an 8-stage delivery lifecycle—Discovery, Business Analysis, Strategy & Planning, Design & Architecture, Development, Quality Assurance, Deployment, and Continuous Improvement—with explicit inputs and deliverables at every gate.",
+      "coverImageUrl": "/assets/hero-abraz.jpg",
+      "tags": [
+        "Methodology",
+        "Digital Transformation"
+      ],
+      "readingTimeMinutes": 3,
+      "status": "published",
+      "publishedAt": "2026-12-20T00:00:00.000Z",
+      "seoTitleAr": "منهجية الأبرز في تنفيذ المشاريع الرقمية | الأبرز",
+      "seoTitleEn": "ABRAZ 8-Stage Execution Methodology | ABRAZ",
+      "seoDescriptionAr": "استعراض عملي للمراحل الثماني لتحويل الاستراتيجية إلى نظام رقمي فعلي.",
+      "seoDescriptionEn": "Practical breakdown of the 8-stage methodology from strategy to launch.",
+      "revisions": [
+        {
+          "id": "rev-1",
+          "actor": "system",
+          "summary": "Initial published article",
+          "savedAt": "2026-12-20T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    }
+  ],
+  "digitalProducts": [
+    {
+      "id": "dprod-sop-kit",
+      "slug": "enterprise-sop-governance-toolkit",
+      "category": "toolkit",
+      "titleAr": "حقيبة هيكلة الإجراءات القياسية (SOP Toolkit)",
+      "titleEn": "Enterprise SOP Governance Toolkit",
+      "shortDescAr": "قوالب عملية جاهزة لتوثيق الإجراءات الإدارية ومسارات الاعتماد داخل الشركات.",
+      "shortDescEn": "Ready-to-use templates to document operational procedures and approval workflows.",
+      "descriptionAr": "مجموعة منظمة من قوالب توثيق الإجراءات التشغيلية القياسية (SOP) تساعد الشركات والمكاتب على ضبط المسؤوليات وتقليل الأخطاء اليومية.",
+      "descriptionEn": "Structured templates enabling SMEs and offices to formalize roles, approval gates, and repeatable operations.",
+      "featuresAr": [
+        "قالب دليل إجراءات موحد",
+        "نموذج مصفوفة الصلاحيات",
+        "قائمة تدقيق الجودة الداخلية"
+      ],
+      "featuresEn": [
+        "Standard SOP template",
+        "Responsibility matrix",
+        "Internal QA checklist"
+      ],
+      "format": "PDF / XLSX",
+      "priceUSD": null,
+      "priceIQD": null,
+      "coverImageUrl": "/assets/hero-abraz.jpg",
+      "downloadUrl": "/library",
+      "isPublicDownload": true,
+      "status": "published",
+      "displayOrder": 1,
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    }
+  ],
+  "dataAuditLogs": [],
+  "corporateExperience": {
+    "servicesHeadlineAr": "منظومة الخدمات الأساسية",
+    "servicesHeadlineEn": "Core Corporate Services",
+    "servicesSubtitleAr": "أربع ركائز مترابطة تحوّل التحديات الإدارية والمالية والتشغيلية إلى أنظمة عمل واضحة وقابلة للمتابعة.",
+    "servicesSubtitleEn": "Four integrated service pillars turning administrative, financial, and operational challenges into clear, maintainable systems.",
+    "services": [
+      {
+        "id": "pillar-admin-engineering",
+        "number": "01",
+        "slug": "administrative-organization",
+        "intakeCategory": "administrative",
+        "titleAr": "الهندسة الإدارية والتطوير التنظيمي",
+        "titleEn": "Administrative Engineering & Organizational Development",
+        "subtitleAr": "الهيكل، الصلاحيات، وأدلة الإجراءات التشغيلية",
+        "subtitleEn": "Structure, authority matrices, and standard operating procedures",
+        "summaryAr": "نعيد ترتيب بيئة العمل الإدارية عبر بناء هياكل تنظيمية واضحة، وتحديد الصلاحيات والمسؤوليات، وتوثيق الإجراءات التشغيلية والأرشفة الإلكترونية لتقليل التعارض والاعتماد على الأفراد.",
+        "summaryEn": "We organize administrative environments through clear reporting structures, RACI authority matrices, documented SOPs, and indexed digital archiving.",
+        "problemsSolvedAr": [
+          "تداخل الصلاحيات وغياب مرجعية واضحة للقرارات اليومية",
+          "بطء الوصول إلى العقود والمراسلات والوثائق التاريخية",
+          "اعتماد سير العمل على اجتهادات فردية غير موثقة"
+        ],
+        "problemsSolvedEn": [
+          "Overlapping responsibilities and unclear daily decision ownership",
+          "Slow retrieval of contracts, correspondence, and institutional files",
+          "Informal workflows dependent on individuals rather than systems"
+        ],
+        "deliverablesAr": [
+          "الهيكل التنظيمي ومصفوفة الصلاحيات والمسؤوليات",
+          "دليل الإجراءات التشغيلية القياسية (SOP)",
+          "نظام تصنيف وأرشفة إلكترونية قابل للتطبيق الفوري"
+        ],
+        "deliverablesEn": [
+          "Organizational chart and authority matrix",
+          "Standard Operating Procedures (SOP) manual",
+          "Structured digital archiving taxonomy"
+        ],
+        "executionMethodAr": "نبدأ بجرد الواقع الإداري ومقابلة فرق العمل، ثم نعيد تصميم المسارات والنماذج الإدارية ونوثقها مع تهيئة الفريق للتشغيل اليومي.",
+        "executionMethodEn": "We audit existing workflows with operational leads, redesign procedures and forms, and document the framework alongside team onboarding.",
+        "relatedServiceSlugs": [
+          "financial-accounting-feasibility",
+          "digital-technology-automation"
+        ],
+        "icon": "building",
+        "featured": true,
+        "displayOrder": 1
+      },
+      {
+        "id": "pillar-financial-audit",
+        "number": "02",
+        "slug": "financial-accounting-feasibility",
+        "intakeCategory": "financial",
+        "titleAr": "التدقيق المالي والرقابة والامتثال",
+        "titleEn": "Financial Audit, Internal Control & Compliance",
+        "subtitleAr": "فحص الدفاتر، ضبط الضوابط الداخلية، وتقليص المخاطر",
+        "subtitleEn": "Ledger review, internal controls, and compliance discipline",
+        "summaryAr": "نراجع الدورات المستندية والسجلات المالية ونصمم ضوابط رقابية داخلية واضحة لمطابقة الفواتير والمصاريف والمستخلصات، بما يرفع موثوقية البيانات ويدعم الامتثال المالي.",
+        "summaryEn": "We review financial records and document cycles while establishing practical internal controls for invoices, expenses, and reconciliations.",
+        "problemsSolvedAr": [
+          "ضعف المطابقة بين الصرف الفعلي والمستندات الداعمة",
+          "غياب ضوابط اعتماد النفقات والعهد المالية",
+          "صعوبة اكتشاف الأخطاء أو الانحرافات قبل إغلاق الفترة"
+        ],
+        "problemsSolvedEn": [
+          "Gaps between recorded disbursements and supporting vouchers",
+          "Missing approval gates for expenses and petty cash advances",
+          "Delayed detection of variances prior to period close"
+        ],
+        "deliverablesAr": [
+          "تقرير مراجعة الضوابط الداخلية والفجوات المالية",
+          "مصفوفة اعتماد النفقات ودورات المطابقة المستندية",
+          "قوائم تدقيق ومراجعة دورية جاهزة للاستخدام"
+        ],
+        "deliverablesEn": [
+          "Internal control gap assessment report",
+          "Expense approval matrix and reconciliation workflow",
+          "Structured periodic audit checklists"
+        ],
+        "executionMethodAr": "نفصل بين فحص الواقع وتوثيق الملاحظات وبين صياغة خطة التحسين، لضمان وضوح الأولويات وقابلية تطبيق كل ضابط داخل فريقك.",
+        "executionMethodEn": "We separate diagnostic review findings from remediation design so each recommended control is clear, prioritized, and realistic to enforce.",
+        "relatedServiceSlugs": [
+          "administrative-organization",
+          "business-development-strategy"
+        ],
+        "icon": "shield-check",
+        "featured": false,
+        "displayOrder": 2
+      },
+      {
+        "id": "pillar-automation-databases",
+        "number": "03",
+        "slug": "digital-technology-automation",
+        "intakeCategory": "digital",
+        "titleAr": "الأتمتة وقواعد البيانات والحلول الرقمية",
+        "titleEn": "Automation, Databases & Digital Solutions",
+        "subtitleAr": "تحويل العمليات اليدوية إلى أنظمة مترابطة",
+        "subtitleEn": "Turning manual workflows into connected digital systems",
+        "summaryAr": "نصمم ونبني قواعد بيانات مهيكلة، ومنصات ويب تشغيلية، ومسارات أتمتة للطلبات والموافقات والتقارير، لتقليل الإدخال المتكرر وربط بيانات الأقسام في مصدر موحد.",
+        "summaryEn": "We architect structured databases, custom web portals, and automated request, approval, and reporting flows connected to one source of truth.",
+        "problemsSolvedAr": [
+          "تشتت البيانات في ملفات Excel منفصلة ومتكررة",
+          "استنزاف وقت الفريق في المهام الإدارية المتكررة يدوياً",
+          "غياب صلاحيات دقيقة لتتبع التعديلات وحفظ السجلات"
+        ],
+        "problemsSolvedEn": [
+          "Fragmented records scattered across disconnected spreadsheets",
+          "Hours lost to repetitive manual copying and follow-ups",
+          "Lack of access permissions and audit trails across records"
+        ],
+        "deliverablesAr": [
+          "قاعدة بيانات علائقية أو نظام عمل مخصص حسب النشاط",
+          "مسارات أتمتة للموافقات والإشعارات والتقارير الدورية",
+          "توثيق تقني وتشغيلي مع نقل صلاحيات الإدارة كاملة"
+        ],
+        "deliverablesEn": [
+          "Structured relational database or bespoke operational portal",
+          "Automated approval, notification, and reporting pipelines",
+          "Technical documentation and complete admin handover"
+        ],
+        "executionMethodAr": "نبدأ بتحليل تدفق البيانات ومتطلبات المستخدمين، ثم نصمم المخطط والواجهات، وبعدها ننفذ ونختبر النظام قبل التسليم والتدريب.",
+        "executionMethodEn": "We map data flows and user roles first, architect the schema and interface, then build, verify, and onboard your team prior to launch.",
+        "relatedServiceSlugs": [
+          "administrative-organization",
+          "business-development-strategy"
+        ],
+        "icon": "database",
+        "featured": false,
+        "displayOrder": 3
+      },
+      {
+        "id": "pillar-reporting-contracts",
+        "number": "04",
+        "slug": "business-development-strategy",
+        "intakeCategory": "financial",
+        "titleAr": "التقارير المالية وإدارة العقود والمتابعة",
+        "titleEn": "Financial Reporting, Contract Management & Tracking",
+        "subtitleAr": "رؤية تنفيذية للالتزامات والسيولة وتقدم المشاريع",
+        "subtitleEn": "Executive visibility into commitments, cash flow, and milestones",
+        "summaryAr": "نبني نماذج تقارير مالية وتنفيذية واضحة، مع سجل منظم لإدارة العقود والدفعات ومواعيد التجديد والالتزامات التعاقدية، لدعم الإدارة بقرارات مبنية على أرقام موثوقة.",
+        "summaryEn": "We establish reliable financial and executive reporting systems paired with organized contract registers, payment schedules, and renewal tracking.",
+        "problemsSolvedAr": [
+          "صعوبة استخراج موقف مالي موحد ومحدّث للمشاريع والالتزامات",
+          "تأخر متابعة مواعيد تجديد العقود والمستحقات الزمنية",
+          "عرض تقارير مطولة يصعب على صاحب القرار قراءتها بسرعة"
+        ],
+        "problemsSolvedEn": [
+          "Delayed visibility into project margins and open obligations",
+          "Missed contract renewal dates, retention releases, or milestones",
+          "Dense raw sheets that fail to support rapid executive decisions"
+        ],
+        "deliverablesAr": [
+          "لوحات وتقارير مالية وإدارية دورية واضحة",
+          "سجل فهرسة ومتابعة العقود والدفعات والضمانات",
+          "مؤشرات أداء رئيسية ومقارنات الفعلي بالمخطط"
+        ],
+        "deliverablesEn": [
+          "Clear periodic financial and executive reporting dashboards",
+          "Indexed register for contracts, billings, and retention terms",
+          "KPI definitions and budget-versus-actual variance views"
+        ],
+        "executionMethodAr": "نوحّد تعريف المؤشرات ومصادر الأرقام أولاً، ثم نصمم قوالب التقارير وسجل العقود ونربط آلية التحديث الدورية بمواعيد واضحة.",
+        "executionMethodEn": "We align KPI definitions and source data first, build clean report templates and contract registers, and establish recurring update rhythms.",
+        "relatedServiceSlugs": [
+          "financial-accounting-feasibility",
+          "digital-technology-automation"
+        ],
+        "icon": "file-spreadsheet",
+        "featured": false,
+        "displayOrder": 4
+      }
+    ],
+    "journeyHeadlineAr": "رحلة العميل مع الأبرز",
+    "journeyHeadlineEn": "Your Journey With ABRAZ",
+    "journeySubtitleAr": "مسار عملي واضح من أربع محطات مترابطة، ينتقل فيه مشروعك من فهم التحدي بدقة إلى تسليم نظام مستدام وقابل للمتابعة.",
+    "journeySubtitleEn": "A clear four-stage engagement path guiding your organization from initial diagnosis to sustainable operational handover.",
+    "journeyStages": [
+      {
+        "id": "jrn-01-diagnosis",
+        "number": "01",
+        "titleAr": "التشخيص والاستماع",
+        "titleEn": "Listening & Diagnosis",
+        "summaryAr": "نستمع لتفاصيل النشاط، ونراجع السجلات والإجراءات القائمة، ونحدد أسباب التعثر أو الهدر بدقة قبل اقتراح أي أداة أو نظام.",
+        "summaryEn": "We listen to operational realities, inspect current records and processes, and pinpoint root bottlenecks before recommending solutions.",
+        "focusAr": "فهم السياق الفعلي وأولويات القرار",
+        "focusEn": "Understanding real context and priorities",
+        "outputsAr": [
+          "ملخص تشخيص الفجوات",
+          "تحديد الأولويات الحرجة"
+        ],
+        "outputsEn": [
+          "Gap diagnostic brief",
+          "Priority map"
+        ],
+        "side": "right",
+        "displayOrder": 1
+      },
+      {
+        "id": "jrn-02-structuring",
+        "number": "02",
+        "titleAr": "هيكلة الحل",
+        "titleEn": "Solution Architecture",
+        "summaryAr": "نحوّل نتائج التشخيص إلى تصميم عملي يشمل الإجراءات، والضوابط المالية، وهيكلة البيانات، وخطة التنفيذ المرحلية بوضوح كامل.",
+        "summaryEn": "We translate findings into a structured blueprint covering procedures, financial controls, data models, and phased milestones.",
+        "focusAr": "تحويل المتطلبات إلى نطاق واضح وقابل للقياس",
+        "focusEn": "Shaping clear, measurable scope",
+        "outputsAr": [
+          "خارطة الطريق ونطاق العمل",
+          "مخطط النظام والإجراءات"
+        ],
+        "outputsEn": [
+          "Roadmap & scope of work",
+          "Process & system blueprint"
+        ],
+        "side": "left",
+        "displayOrder": 2
+      },
+      {
+        "id": "jrn-03-execution",
+        "number": "03",
+        "titleAr": "التنفيذ والضبط",
+        "titleEn": "Execution & Calibration",
+        "summaryAr": "ننفّذ الحلول خطوة بخطوة مع مراجعة جودة التطبيق والتحقق من دقة البيانات وسلاسة الاستخدام داخل فريقك قبل الاعتماد النهائي.",
+        "summaryEn": "We execute step by step, reviewing implementation quality and calibrating data accuracy and usability with your team prior to handover.",
+        "focusAr": "بناء منضبط ومراجعة مستمرة لجودة التطبيق",
+        "focusEn": "Disciplined build with quality verification",
+        "outputsAr": [
+          "أنظمة وأدلة عمل مطبقة",
+          "نتائج المراجعة والتصحيح"
+        ],
+        "outputsEn": [
+          "Deployed tools & manuals",
+          "Review & calibration log"
+        ],
+        "side": "right",
+        "displayOrder": 3
+      },
+      {
+        "id": "jrn-04-handover",
+        "number": "04",
+        "titleAr": "التسليم والاستدامة",
+        "titleEn": "Handover & Sustainability",
+        "summaryAr": "نسلّم الوثائق والأدلة المرجعية، ونؤهّل الفريق للتشغيل المستقل، مع إمكانية المتابعة الدورية وتطوير الحل كلما نما المشروع.",
+        "summaryEn": "We deliver full documentation, train your team for independent operation, and remain available for structured review and evolution.",
+        "focusAr": "تمكين الفريق وضمان استمرارية الأثر",
+        "focusEn": "Team enablement and lasting continuity",
+        "outputsAr": [
+          "حزمة التوثيق والتدريب",
+          "إطار المتابعة والتحديث"
+        ],
+        "outputsEn": [
+          "Documentation & training pack",
+          "Follow-up & review framework"
+        ],
+        "side": "left",
+        "displayOrder": 4
+      }
+    ],
+    "methodologyHeadlineAr": "لا نبدأ بالتنفيذ قبل أن نفهم ما يجب تحسينه.",
+    "methodologyHeadlineEn": "We do not begin execution before understanding what must improve.",
+    "methodologyHeadlineHighlightAr": "نفهم ما يجب تحسينه",
+    "methodologyHeadlineHighlightEn": "understanding what must improve",
+    "methodologySubtitleAr": "من التحليل إلى الحل، ومن التنفيذ إلى قياس الأثر.",
+    "methodologySubtitleEn": "From analysis to solution, and from execution to measurable review.",
+    "methodologyStages": [
+      {
+        "id": "cmeth-01-analysis",
+        "number": "01",
+        "key": "analysis",
+        "track": "understand",
+        "labelAr": "التحليل",
+        "labelEn": "Analysis",
+        "titleAr": "تحليل الواقع والمشكلات الجذرية",
+        "titleEn": "Current-State & Root-Cause Analysis",
+        "descriptionAr": "نجمع المعطيات التشغيلية والمالية والرقمية لنميّز بين الأعراض الظاهرية والمشكلات الهيكلية الحقيقية التي تعيق الأداء.",
+        "descriptionEn": "We examine operational, financial, and digital records to distinguish visible symptoms from structural root causes.",
+        "keyActionAr": "فحص العمليات الحالية، مصادر البيانات، ومواضع التكرار أو التأخير.",
+        "keyActionEn": "Inspect workflows, data sources, and delay or duplication points.",
+        "outputAr": "صورة موثقة للفجوات والأولويات القابلة للمعالجة.",
+        "outputEn": "Verified baseline of gaps and actionable priorities.",
+        "layerDepth": 0,
+        "displayOrder": 1
+      },
+      {
+        "id": "cmeth-02-planning",
+        "number": "02",
+        "key": "planning",
+        "track": "understand",
+        "labelAr": "التخطيط",
+        "labelEn": "Planning",
+        "titleAr": "تخطيط النطاق وخارطة التنفيذ",
+        "titleEn": "Scope & Milestone Planning",
+        "descriptionAr": "نحدد الأهداف القابلة للقياس، وترتيب الأولويات، والموارد المطلوبة، وتوقيت كل مرحلة بما يمنع التشتت أثناء العمل.",
+        "descriptionEn": "We define realistic objectives, sequenced priorities, resource needs, and clear milestone criteria before building.",
+        "keyActionAr": "اعتماد نطاق العمل، جدول المراحل، ومعايير قبول كل مخرج.",
+        "keyActionEn": "Lock scope boundaries, milestone timeline, and acceptance criteria.",
+        "outputAr": "خطة تنفيذ مرحلية واضحة ومحددة المسؤوليات.",
+        "outputEn": "Phased execution roadmap with clear accountability.",
+        "layerDepth": 1,
+        "displayOrder": 2
+      },
+      {
+        "id": "cmeth-03-design",
+        "number": "03",
+        "key": "design",
+        "track": "design",
+        "labelAr": "التصميم",
+        "labelEn": "Design",
+        "titleAr": "تصميم البنية والإجراءات والأدوات",
+        "titleEn": "Architecture, Controls & Workflow Design",
+        "descriptionAr": "نصمم الإجراءات الإدارية، والضوابط المالية، ونموذج البيانات أو الواجهات الرقمية في تصور متكامل قبل بدء التنفيذ الفعلي.",
+        "descriptionEn": "We design administrative workflows, financial controls, and data/UI structures into one coherent blueprint prior to implementation.",
+        "keyActionAr": "رسم مسارات الموافقات، هيكلة الجداول، ونماذج التقارير أو الواجهات.",
+        "keyActionEn": "Map approval flows, relational tables, and report or screen blueprints.",
+        "outputAr": "مخطط حل معتمد وجاهز للتنفيذ والتطبيق.",
+        "outputEn": "Approved architecture ready for execution.",
+        "layerDepth": 2,
+        "displayOrder": 3
+      },
+      {
+        "id": "cmeth-04-execution",
+        "number": "04",
+        "key": "execution",
+        "track": "execute",
+        "labelAr": "التنفيذ",
+        "labelEn": "Execution",
+        "titleAr": "تطبيق الحل وبناء النظام التشغيلي",
+        "titleEn": "Solution Implementation & Rollout",
+        "descriptionAr": "في هذه الطبقة نركّز حصراً على تطبيق التصميم المعتمد وبناء الأدلة أو الأنظمة أو النماذج المالية وتشغيلها ضمن بيئة العمل.",
+        "descriptionEn": "This layer focuses strictly on building and deploying the approved manuals, controls, financial models, or digital systems.",
+        "keyActionAr": "إعداد النماذج، تهيئة قواعد البيانات، وتفعيل المسارات التشغيلية.",
+        "keyActionEn": "Configure templates, databases, and active operational workflows.",
+        "outputAr": "حل تطبيقي مكتمل وجاهز للانتقال إلى طبقة المراجعة.",
+        "outputEn": "Completed operational build ready for separate review.",
+        "layerDepth": 3,
+        "displayOrder": 4
+      },
+      {
+        "id": "cmeth-05-review",
+        "number": "05",
+        "key": "review",
+        "track": "review",
+        "labelAr": "المراجعة",
+        "labelEn": "Review",
+        "titleAr": "مراجعة جودة التنفيذ والتحقق من الدقة",
+        "titleEn": "Execution Quality & Accuracy Review",
+        "descriptionAr": "مسار منفصل عن التنفيذ للتحقق من سلامة المخرجات، ومطابقة التطبيق مع التصميم المعتمد، ورصد أي فجوات أو ملاحظات تشغيلية بدقة.",
+        "descriptionEn": "A distinct stage separate from execution to verify deliverables against the approved blueprint and document any operational gaps.",
+        "keyActionAr": "فحص مطابقة الإجراءات والأرقام والصلاحيات واختبار حالات الاستخدام الفعلية.",
+        "keyActionEn": "Check procedure accuracy, data consistency, permissions, and live edge cases.",
+        "outputAr": "سجل مراجعة واضح يحدد الملاحظات قبل اعتماد التطوير.",
+        "outputEn": "Documented review log of verified items and findings.",
+        "layerDepth": 4,
+        "displayOrder": 5
+      },
+      {
+        "id": "cmeth-06-improvement",
+        "number": "06",
+        "key": "improvement",
+        "track": "improve",
+        "labelAr": "التحسين",
+        "labelEn": "Improvement",
+        "titleAr": "معالجة الملاحظات وتطوير الأثر",
+        "titleEn": "Finding Resolution & Continuous Improvement",
+        "descriptionAr": "مسار مخصص لإغلاق ملاحظات المراجعة وتحويل التغذية الراجعة التشغيلية إلى تحديثات مدروسة ترفع كفاءة الحل مع تطور المشروع.",
+        "descriptionEn": "A dedicated track to resolve review findings and translate real-world usage feedback into measured refinements as the business evolves.",
+        "keyActionAr": "معالجة الفجوات المرصودة، تبسيط الخطوات المتكررة، وتحديث الأدلة والأنظمة.",
+        "keyActionEn": "Close review items, remove friction points, and update documentation.",
+        "outputAr": "نسخة محدثة ومستقرة وموثقة من الحل.",
+        "outputEn": "Refined, stabilized, and updated operational framework.",
+        "layerDepth": 5,
+        "displayOrder": 6
+      }
+    ],
+    "foundingTeamHeadlineAr": "الأشخاص خلف الحلول",
+    "foundingTeamHeadlineEn": "The People Behind the Solutions",
+    "foundingTeamSubtitleAr": "قيادة مباشرة تجمع بين هندسة الأعمال والتحليل المالي والتحول الرقمي، وبين العمليات وسلاسل التوريد والتدريب التطبيقي.",
+    "foundingTeamSubtitleEn": "Direct leadership combining business systems, financial analysis, and digital transformation with supply chain, operations, and applied training.",
+    "foundingTeamOverrides": [
+      {
+        "memberId": "tm-muhamad-alabraz",
+        "roleLabelAr": "المؤسس",
+        "roleLabelEn": "Founder",
+        "bioAr": "يقود تصميم الحلول الإدارية والمالية والرقمية في الأبرز، مع تركيز عملي على إدارة المشاريع والتحول الرقمي وتحليل البيانات وهندسة أنظمة الأعمال.",
+        "bioEn": "Leads administrative, financial, and digital solution design at ABRAZ, focusing on project management, digital transformation, financial analysis, and business systems.",
+        "focusAreasAr": [
+          "إدارة المشاريع",
+          "التحول الرقمي",
+          "التحليل المالي",
+          "الأنظمة والحلول الإدارية"
+        ],
+        "focusAreasEn": [
+          "Project Management",
+          "Digital Transformation",
+          "Financial Analysis",
+          "Systems & Administrative Solutions"
+        ],
+        "officialPhotoUrl": "/assets/aistudio/muhamadalabraz_4474b58e.jpg"
+      },
+      {
+        "memberId": "tm-ahmed-alameen",
+        "roleLabelAr": "العمليات وسلاسل التوريد والتدريب",
+        "roleLabelEn": "Operations, Supply Chain & Training",
+        "bioAr": "يتخصص في تنظيم سلاسل التوريد والعمليات التشغيلية والتدريب العملي للفرق، إضافة إلى تطوير الحضور والتسويق عبر منصات التواصل الاجتماعي.",
+        "bioEn": "Specializes in supply chain structuring, operational workflows, and applied team training, alongside social media marketing and digital presence.",
+        "focusAreasAr": [
+          "سلاسل التوريد",
+          "التسويق عبر منصات التواصل",
+          "العمليات التشغيلية",
+          "التدريب العملي"
+        ],
+        "focusAreasEn": [
+          "Supply Chain",
+          "Social Media Marketing",
+          "Operations",
+          "Operational Training"
+        ],
+        "officialPhotoUrl": "/assets/aistudio/ahmedalameen_e04e9215.jpg"
+      }
+    ],
+    "finalCta": {
+      "headlineAr": "لديك مشروع يحتاج إلى تنظيم أو تطوير؟ لنبدأ من فهم احتياجك.",
+      "headlineEn": "Have a project that needs structure or growth? Let us start by understanding your need.",
+      "subtitleAr": "تواصل مع الأبرز لمناقشة احتياجات مشروعك وتحديد الحل المناسب.",
+      "subtitleEn": "Connect with ABRAZ to discuss your project requirements and identify the right path forward.",
+      "primaryButtonAr": "ابدأ مشروعك معنا",
+      "primaryButtonEn": "Start Your Project",
+      "secondaryButtonAr": "تواصل مع الأبرز",
+      "secondaryButtonEn": "Contact ABRAZ"
+    },
+    "updatedAt": "2026-12-27T00:00:00.000Z"
+  }
 }

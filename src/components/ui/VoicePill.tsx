@@ -605,7 +605,7 @@ export const VoicePill: React.FC<VoicePillProps> = ({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <Mic className="w-4 h-4 text-cyan-500 shrink-0" />
           <span>
             {listening
@@ -690,7 +690,7 @@ export const VoicePill: React.FC<VoicePillProps> = ({
       )}
 
       {preview && (
-        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-cyan-500/30 bg-cyan-500/5 dark:bg-cyan-950/20">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-cyan-500/30 bg-cyan-500/5">
           <audio controls src={preview.objectUrl} className="h-8 max-w-full flex-1" />
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-mono text-slate-500 tabular-nums">

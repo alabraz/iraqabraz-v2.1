@@ -198,14 +198,14 @@ export const ContactPage: React.FC = () => {
       <RevealSection immediate className="max-w-2xl space-y-3">
         <div className="flex items-center gap-3">
           <BrandMark size="md" framed />
-          <span className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-cyan-600">
             {t(UI_TEXT.nav.contact, lang)}
           </span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
           {ar ? 'تواصل مع الأبرز' : 'Connect With ABRAZ'}
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300">
+        <p className="text-base text-slate-600">
           {ar
             ? 'للاستفسارات المؤسسية والشراكات وطلبات العروض، يسعدنا تواصلك عبر القنوات الرسمية أو إرسال رسالة نصية أو صوتية مباشرة.'
             : 'Reach out via our official channels or send a structured message, documents, and voice brief below.'}
@@ -217,12 +217,12 @@ export const ContactPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 space-y-6">
-          <SpotlightCard immediate className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] space-y-5">
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">
+          <SpotlightCard immediate className="p-6 rounded-2xl border border-slate-200 bg-white space-y-5">
+            <h2 className="text-base font-bold text-slate-950">
               {ar ? 'بيانات التواصل الرسمية' : 'Official Contact Details'}
             </h2>
             <div className="space-y-3 text-sm">
-              <a href={`mailto:${company.email}`} className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400">
+              <a href={`mailto:${company.email}`} className="flex items-center gap-3 text-slate-700 hover:text-cyan-600">
                 <Mail className="w-4 h-4 shrink-0 text-cyan-500" />
                 <span>{company.email}</span>
               </a>
@@ -230,13 +230,13 @@ export const ContactPage: React.FC = () => {
                 href={`https://wa.me/${company.whatsappIntl.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 tabular-nums"
+                className="flex items-center gap-3 text-slate-700 hover:text-cyan-600 tabular-nums"
               >
                 <Phone className="w-4 h-4 shrink-0 text-cyan-500" />
                 <span dir="ltr">{company.phone}</span>
               </a>
             </div>
-            <div className="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-100">
               <div>{ar ? company.locationAr : company.locationEn}</div>
               <div>{ar ? company.businessHoursAr : company.businessHoursEn}</div>
             </div>
@@ -248,7 +248,7 @@ export const ContactPage: React.FC = () => {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:border-cyan-500/40 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium hover:border-cyan-500/40 hover:bg-slate-50 transition-colors"
                   >
                     <SocialPlatformIcon
                       platform={soc.platform}
@@ -264,7 +264,7 @@ export const ContactPage: React.FC = () => {
             )}
           </SpotlightCard>
 
-          <RevealSection className="p-6 rounded-2xl bg-[#070B14] border border-slate-800 text-white space-y-3">
+          <RevealSection className="p-6 rounded-2xl bg-[#0F294A] border border-[#0F4C81]/40 text-white space-y-3">
             <BrandMark size="sm" tone="dark" framed />
             <h3 className="text-base font-bold">
               {ar ? 'تحتاج تسعير نظام أو خدمة محددة؟' : 'Need a scoped service or system quote?'}
@@ -282,15 +282,15 @@ export const ContactPage: React.FC = () => {
           </RevealSection>
         </div>
 
-        <RevealSection immediate className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322]">
+        <RevealSection immediate className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white">
           {sentInfo ? (
             <div className="py-8 text-center space-y-4">
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+              <h2 className="text-lg font-bold text-slate-950">
                 {ar ? 'شكراً لتواصلك معنا' : 'Message Logged'}
               </h2>
               {sentInfo.requestNumber && (
-                <div className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-bold">
+                <div className="text-xs font-mono text-cyan-600 font-bold">
                   {sentInfo.requestNumber}
                 </div>
               )}
@@ -302,7 +302,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSentInfo(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold"
                 >
                   {ar ? 'إرسال رسالة أخرى' : 'Send Another Message'}
                 </button>
@@ -313,15 +313,15 @@ export const ContactPage: React.FC = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white mb-2">
+              <h2 className="text-lg font-bold text-slate-950 mb-2">
                 {ar ? 'أرسل رسالة أو طلب تعاون' : 'Send an Inquiry or Partnership Request'}
               </h2>
               {submitError && (
-                <div className="p-4 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-xs space-y-3">
-                  <div className="font-semibold text-rose-700 dark:text-rose-300">
+                <div className="p-4 rounded-xl border border-rose-200 bg-rose-50 text-xs space-y-3">
+                  <div className="font-semibold text-rose-700">
                     {submitError.message}
                   </div>
-                  <div className="text-slate-600 dark:text-slate-300">
+                  <div className="text-slate-600">
                     {ar
                       ? 'لم يتم حفظ الطلب في النظام بعد. يمكنك إرساله مباشرة عبر إحدى القنوات التالية:'
                       : 'Your message was not saved yet. You can send it directly via one of the channels below:'}
@@ -332,19 +332,19 @@ export const ContactPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium mb-1">{ar ? 'الاسم الكامل *' : 'Full Name *'}</label>
-                  <input required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1">{ar ? 'البريد الإلكتروني الرسمي *' : 'Official Email *'}</label>
-                  <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1">{ar ? 'الشركة / المؤسسة (اختياري)' : 'Company / Organization'}</label>
-                  <input value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1">{ar ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}</label>
-                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -353,7 +353,7 @@ export const ContactPage: React.FC = () => {
                   <select
                     value={form.requestType}
                     onChange={(e) => setForm({ ...form, requestType: e.target.value as typeof form.requestType })}
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white"
                   >
                     <option value="contact_message">{ar ? 'طلب تواصل واستفسار' : 'General Contact'}</option>
                     <option value="partnership">{ar ? 'طلب تعاون وشراكة' : 'Partnership / Cooperation'}</option>
@@ -362,7 +362,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1">{ar ? 'الموضوع *' : 'Subject *'}</label>
-                  <input required value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+                  <input required value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-transparent" />
                 </div>
               </div>
 

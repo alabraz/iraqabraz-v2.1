@@ -63,6 +63,10 @@ import {
   RecruitmentAdminPanel,
   ServiceRequestsAdminPanel,
 } from '../components/admin/OperationsAdminPanels';
+import { MethodologyAdminPanel } from '../components/admin/MethodologyAdminPanel';
+import { CorporateExperienceAdminPanel } from '../components/admin/CorporateExperienceAdminPanel';
+import { InsightsProductsAdminPanel } from '../components/admin/InsightsProductsAdminPanel';
+import { DataQualityAdminPanel } from '../components/admin/DataQualityAdminPanel';
 import { CatalogCrudPanel, WebsiteCmsPanel } from '../components/admin/CatalogCmsPanels';
 import { ClientsAdminPanel } from '../components/admin/ClientsAdminPanel';
 import { SupabaseAdminPanel } from '../components/admin/SupabaseAdminPanel';
@@ -75,6 +79,10 @@ import { VisitorIntelligenceAdminPanel } from '../components/admin/VisitorIntell
 import { CookiePrivacyAdminPanel } from '../components/admin/CookiePrivacyAdminPanel';
 import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
 import { DocumentBuilderPanel } from '../components/admin/DocumentBuilderPanel';
+import { TeamAccountsAdminPanel } from '../components/admin/TeamAccountsAdminPanel';
+import { PortfolioPartnersAdminPanel } from '../components/admin/PortfolioPartnersAdminPanel';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
+import { QrAuthModal } from '../components/auth/QrAuthModal';
 import { BranchedMenu, type BranchedMenuGroup } from '../components/fx/ReactBitsEquivalents';
 import { BrandMark } from '../components/BrandMark';
 
@@ -120,6 +128,9 @@ export const AdminPage: React.FC = () => {
   const [printTarget, setPrintTarget] = useState<AdminPrintTarget | null>(null);
   const [showPrintPreview, setShowPrintPreview] = useState(false);
   const [exportingMode, setExportingMode] = useState<'tab' | 'all' | null>(null);
+  const [qrOpen, setQrOpen] = useState(false);
+  const [googleError, setGoogleError] = useState<string | null>(null);
+  const [teamSubView, setTeamSubView] = useState<'directory' | 'accounts'>('directory');
 
   const [primaryAdminForm, setPrimaryAdminForm] = useState({
     displayName: '',
@@ -294,7 +305,73 @@ export const AdminPage: React.FC = () => {
     const authCode = searchParams.get('code') || undefined;
     const isRecovery = type === 'recovery' || searchParams.get('recovery') === '1';
 
-    if (!isRecovery && !accessToken && !tokenHash) return;
+    if (!isRecovery && !tokenHash) {
+      // Handle Google OAuth return (only if not password recovery and not already signed in)
+      const isOAuthReturn =
+        Boolean(accessToken) ||
+        Boolean(authCode) ||
+        searchParams.get('provider') === 'google';
+      if (!isOAuthReturn || authToken) return;
+      if (!isSupabaseBrowserConfigured()) return;
+
+      let cancelled = false;
+      const finishGoogleLogin = async () => {
+        setAuthSubmitting(true);
+        setGoogleError(null);
+        try {
+          const sb = getSupabaseBrowserClient();
+          let tokenToVerify = accessToken || '';
+          if (!tokenToVerify && authCode) {
+            const { data, error } = await sb.auth.exchangeCodeForSession(authCode);
+            if (error) throw new Error(error.message);
+            tokenToVerify = data.session?.access_token || '';
+          }
+          if (!tokenToVerify) {
+            const { data } = await sb.auth.getSession();
+            tokenToVerify = data.session?.access_token || '';
+          }
+          if (!tokenToVerify) return;
+
+          const res = await fetch('/api/auth/google', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ accessToken: tokenToVerify }),
+          });
+          const payload = await res.json().catch(() => ({}));
+          await sb.auth.signOut().catch(() => {});
+          if (cancelled) return;
+          if (!res.ok) {
+            throw new Error(
+              payload?.error ||
+                (lang === 'ar'
+                  ? 'هذا الحساب غير مصرح له بالدخول إلى لوحة الإدارة.'
+                  : 'This Google account is not authorized for the Admin Console.')
+            );
+          }
+          setAuthSession(payload.token, payload.user, payload.expiresAt);
+          window.history.replaceState({}, '', '/admin');
+          showToast(
+            lang === 'ar'
+              ? 'تم تسجيل الدخول عبر Google بنجاح.'
+              : 'Signed in via Google successfully.',
+            'success'
+          );
+        } catch (err) {
+          if (!cancelled) {
+            const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
+            setGoogleError(msg);
+            showToast(msg, 'error');
+            window.history.replaceState({}, '', '/admin');
+          }
+        } finally {
+          if (!cancelled) setAuthSubmitting(false);
+        }
+      };
+      finishGoogleLogin();
+      return () => {
+        cancelled = true;
+      };
+    }
 
     if (accessToken || tokenHash) {
       setRecoveryToken({ accessToken, tokenHash });
@@ -335,7 +412,7 @@ export const AdminPage: React.FC = () => {
         cancelled = true;
       };
     }
-  }, [lang, showToast]);
+  }, [authToken, lang, setAuthSession, showToast]);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -484,7 +561,7 @@ export const AdminPage: React.FC = () => {
       return (
         <div className="max-w-md mx-auto px-4 py-20 text-center space-y-4">
           <BrandMark size="lg" framed className="mx-auto" />
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <p className="text-sm font-semibold text-slate-700">
             {lang === 'ar'
               ? 'جاري التحقق من رابط استعادة كلمة مرور الإدارة عبر Supabase...'
               : 'Verifying Supabase administrator recovery link...'}
@@ -496,16 +573,16 @@ export const AdminPage: React.FC = () => {
     if (recoveryToken) {
       return (
         <div className="max-w-md mx-auto px-4 py-16">
-          <div className="p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] shadow-xs space-y-5">
+          <div className="p-7 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-5">
             <div className="text-center space-y-2">
               <BrandMark size="lg" framed className="mx-auto" />
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#0F4C81]">
                 ABRAZ ADMIN RECOVERY
               </div>
-              <h1 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+              <h1 className="font-display text-xl font-bold text-slate-950">
                 {lang === 'ar' ? 'تعيين كلمة مرور جديدة للأدمن' : 'Set New Administrator Password'}
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500">
                 {lang === 'ar'
                   ? 'أدخل كلمة المرور الجديدة لحساب المشرف المصرح له في Supabase.'
                   : 'Enter a new password for your authorized Supabase administrator account.'}
@@ -522,7 +599,7 @@ export const AdminPage: React.FC = () => {
                   type="password"
                   value={recoveryForm.newPassword}
                   onChange={(e) => setRecoveryForm((f) => ({ ...f, newPassword: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-transparent text-sm"
                 />
               </div>
               <div>
@@ -535,13 +612,13 @@ export const AdminPage: React.FC = () => {
                   type="password"
                   value={recoveryForm.confirmPassword}
                   onChange={(e) => setRecoveryForm((f) => ({ ...f, confirmPassword: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-transparent text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={authSubmitting}
-                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-sm font-semibold disabled:opacity-60"
+                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-sm font-semibold disabled:opacity-60"
               >
                 {authSubmitting
                   ? '...'
@@ -567,14 +644,14 @@ export const AdminPage: React.FC = () => {
 
     const isForgotFlow = authMode === 'forgot';
     return (
-      <div className="min-h-[82vh] flex items-center justify-center px-4 py-16 bg-gradient-to-br from-slate-100/80 via-[#F5F8FC] to-blue-50/70 dark:from-[#060912] dark:via-[#0B1120] dark:to-[#0E172B]">
-        <div className="w-full max-w-md p-8 rounded-[2rem] border border-white/80 dark:border-white/12 bg-white/85 dark:bg-[#111726]/80 backdrop-blur-2xl shadow-[0_24px_64px_rgba(15,23,42,0.1)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.52)] space-y-6">
+      <div className="min-h-[82vh] flex items-center justify-center px-4 py-16 bg-gradient-to-br from-slate-100/80 via-[#F5F8FC] to-blue-50/70">
+        <div className="w-full max-w-md p-8 rounded-[2rem] border border-white/80 bg-white/85 backdrop-blur-2xl shadow-[0_24px_64px_rgba(15,23,42,0.1)] space-y-6">
           <div className="space-y-2.5 text-center">
             <BrandMark size="xl" framed className="mx-auto" />
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F4C81] dark:text-blue-400">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F4C81]">
               {lang === 'ar' ? 'بوابة إدارة الأبرز' : 'ABRAZ Admin Portal'}
             </div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
               {!authStatus.loaded
                 ? lang === 'ar'
                   ? 'جاري التحقق...'
@@ -587,7 +664,7 @@ export const AdminPage: React.FC = () => {
                 ? 'تسجيل دخول المشرف العام'
                 : 'Super Administrator Login'}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               {isForgotFlow
                 ? lang === 'ar'
                   ? 'أدخل اسم المستخدم الإداري لإرسال رابط إعادة تعيين كلمة المرور إلى البريد المرتبط بالحساب.'
@@ -599,8 +676,8 @@ export const AdminPage: React.FC = () => {
           </div>
 
           {authStatus.loaded && !authStatus.hasSuperAdmin && (
-            <div className="p-3.5 rounded-2xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/85 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 text-[11px] leading-relaxed flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+            <div className="p-3.5 rounded-2xl border border-amber-200/80 bg-amber-50/85 text-amber-900 text-[11px] leading-relaxed flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
               <span>
                 {lang === 'ar'
                   ? 'إعدادات حساب المشرف العام على الخادم غير مكتملة حالياً. يرجى مراجعة متغيرات البيئة الآمنة.'
@@ -615,15 +692,15 @@ export const AdminPage: React.FC = () => {
                 <div
                   role="status"
                   className={`p-3.5 rounded-xl border text-xs leading-relaxed flex items-start gap-2.5 ${
-                    forgotFeedback.type === 'success'
-                      ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
-                      : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200'
-                  }`}
+ forgotFeedback.type === 'success'
+ ? 'border-emerald-200 bg-emerald-50/80 text-emerald-900 '
+ : 'border-rose-200 bg-rose-50/80 text-rose-900 '
+ }`}
                 >
                   {forgotFeedback.type === 'success' ? (
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                   )}
                   <span>{forgotFeedback.message}</span>
                 </div>
@@ -641,14 +718,14 @@ export const AdminPage: React.FC = () => {
                   value={forgotUsername}
                   onChange={(e) => setForgotUsername(e.target.value)}
                   placeholder="abraz"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-transparent text-sm font-mono"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authSubmitting}
-                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors disabled:opacity-60"
+                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors disabled:opacity-60"
               >
                 {authSubmitting
                   ? lang === 'ar'
@@ -684,7 +761,7 @@ export const AdminPage: React.FC = () => {
                   value={authForm.username}
                   onChange={(e) => setAuthForm((f) => ({ ...f, username: e.target.value }))}
                   placeholder="abraz"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-transparent text-sm font-mono"
                 />
               </div>
 
@@ -700,7 +777,7 @@ export const AdminPage: React.FC = () => {
                       setForgotFeedback(null);
                       setAuthMode('forgot');
                     }}
-                    className="text-[11px] text-[#0F4C81] dark:text-blue-400 hover:underline"
+                    className="text-[11px] text-[#0F4C81] hover:underline"
                   >
                     {lang === 'ar' ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
                   </button>
@@ -712,12 +789,12 @@ export const AdminPage: React.FC = () => {
                     autoComplete="current-password"
                     value={authForm.password}
                     onChange={(e) => setAuthForm((f) => ({ ...f, password: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 pe-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-sm"
+                    className="w-full px-3.5 py-2.5 pe-10 rounded-lg border border-slate-200 bg-transparent text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700"
                     aria-label="Toggle password visibility"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -728,7 +805,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={authSubmitting}
-                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors disabled:opacity-60"
+                className="w-full py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-sm font-semibold transition-colors disabled:opacity-60"
               >
                 {authSubmitting
                   ? '...'
@@ -737,17 +814,77 @@ export const AdminPage: React.FC = () => {
                   : 'Sign In to Admin'}
               </button>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="relative py-1">
+                <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                  <div className="w-full border-t border-slate-200" />
+                </div>
+                <div className="relative flex justify-center">
+                  <span className="bg-white px-2.5 text-[11px] text-slate-400">
+                    {lang === 'ar' ? 'أو' : 'OR'}
+                  </span>
+                </div>
+              </div>
+
+              {googleError && (
+                <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-[#DC2626] text-[11px] leading-relaxed">
+                  {googleError}
+                </div>
+              )}
+
+              <div className="space-y-2.5">
+                <GoogleSignInButton
+                  lang={lang}
+                  disabled={authSubmitting}
+                  redirectTo={
+                    typeof window !== 'undefined' ? `${window.location.origin}/admin?provider=google` : '/admin?provider=google'
+                  }
+                  label={lang === 'ar' ? 'المتابعة باستخدام Google' : 'Continue with Google'}
+                  onError={(msg) => setGoogleError(msg)}
+                  testId="admin-google-signin"
+                />
+                <button
+                  type="button"
+                  disabled={authSubmitting}
+                  onClick={() => {
+                    setGoogleError(null);
+                    setQrOpen(true);
+                  }}
+                  data-testid="admin-qr-signin"
+                  className="abraz-glass-pill w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F294A] hover:bg-white hover:border-[#0F4C81]/35 transition-all disabled:opacity-55"
+                >
+                  <QrCode className="w-4 h-4 text-[#0F4C81]" />
+                  <span>
+                    {lang === 'ar' ? 'مسح رمز QR بهاتفك' : 'Scan QR with your phone'}
+                  </span>
+                </button>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                 <button type="button" onClick={() => navigate('/')} className="hover:underline">
                   {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
                 </button>
-                <span className="font-medium text-slate-400">
-                  {lang === 'ar' ? 'وصول محمي ومشفّر' : 'Protected Single-Admin Access'}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => navigate('/team/login')}
+                  className="text-[#0F4C81] font-medium hover:underline"
+                >
+                  {lang === 'ar' ? 'دخول أعضاء الفريق ←' : 'Team Member Sign-In →'}
+                </button>
               </div>
             </form>
           ) : null}
         </div>
+        <QrAuthModal
+          open={qrOpen}
+          onClose={() => setQrOpen(false)}
+          lang={lang}
+          onAuthenticated={({ role, redirectTo }) => {
+            setQrOpen(false);
+            if (role === 'team_member') {
+              navigate(redirectTo || '/team/dashboard');
+            }
+          }}
+        />
       </div>
     );
   }
@@ -755,17 +892,17 @@ export const AdminPage: React.FC = () => {
   if (loadingOverview || !overview) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div className="h-24 rounded-3xl bg-slate-200/70 dark:bg-white/[0.06] animate-pulse" />
+        <div className="h-24 rounded-3xl bg-slate-200/70 animate-pulse" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-3 h-[520px] rounded-3xl bg-slate-200/70 dark:bg-white/[0.06] animate-pulse" />
+          <div className="lg:col-span-3 h-[520px] rounded-3xl bg-slate-200/70 animate-pulse" />
           <div className="lg:col-span-9 space-y-4">
-            <div className="h-28 rounded-3xl bg-slate-200/70 dark:bg-white/[0.06] animate-pulse" />
+            <div className="h-28 rounded-3xl bg-slate-200/70 animate-pulse" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-28 rounded-3xl bg-slate-200/70 dark:bg-white/[0.06] animate-pulse" />
+                <div key={i} className="h-28 rounded-3xl bg-slate-200/70 animate-pulse" />
               ))}
             </div>
-            <div className="h-64 rounded-3xl bg-slate-200/70 dark:bg-white/[0.06] animate-pulse" />
+            <div className="h-64 rounded-3xl bg-slate-200/70 animate-pulse" />
           </div>
         </div>
       </div>
@@ -812,8 +949,10 @@ export const AdminPage: React.FC = () => {
     { id: 'requests', group: 'command', scope: 'requests', ar: 'طلبات الخدمات', en: 'Service Requests', icon: Inbox },
     { id: 'recruitment', group: 'command', scope: 'recruitment', ar: 'التوظيف والانضمام', en: 'Recruitment', icon: UserPlus },
     { id: 'services', group: 'offerings', scope: 'services', ar: 'الخدمات', en: 'Services', icon: Briefcase },
+    { id: 'methodology', group: 'offerings', scope: 'content', ar: 'منهجية العمل', en: 'Methodology', icon: SlidersHorizontal },
+    { id: 'insights', group: 'offerings', scope: 'content', ar: 'المقالات والمنتجات الرقمية', en: 'Insights & Products', icon: BookOpen },
     { id: 'systems', group: 'offerings', scope: 'systems', ar: 'الأنظمة', en: 'Systems', icon: Server },
-    { id: 'portfolio', group: 'offerings', scope: 'portfolio', ar: 'معرض الأعمال', en: 'Portfolio', icon: Layers },
+    { id: 'portfolio', group: 'offerings', scope: 'portfolio', ar: 'إدارة الأعمال والعملاء', en: 'Portfolio & Clients', icon: Layers },
     { id: 'courses', group: 'offerings', scope: 'courses', ar: 'الدورات والمبيعات', en: 'Courses & Sales', icon: GraduationCap },
     { id: 'library', group: 'offerings', scope: 'library', ar: 'المكتبة الرقمية', en: 'Digital Library', icon: BookOpen },
     { id: 'pricing', group: 'offerings', scope: 'pricing', ar: 'التسعير والعملات', en: 'Pricing', icon: CreditCard },
@@ -842,6 +981,7 @@ export const AdminPage: React.FC = () => {
       icon: Cookie,
       badge: pendingPrivacyCount,
     },
+    { id: 'data_quality', group: 'governance', scope: 'analytics', ar: 'جودة وحوكمة البيانات', en: 'Data Quality & Governance', icon: Database },
     { id: 'rbac_roles', group: 'governance', scope: '*', ar: 'مصفوفة الصلاحيات RBAC', en: 'RBAC Roles', icon: KeyRound },
     { id: 'security', group: 'governance', scope: '*', ar: 'الأمان والسجل', en: 'Security & Logs', icon: ShieldCheck },
     { id: 'supabase', group: 'governance', scope: '*', ar: 'إعدادات Supabase', en: 'Supabase & Node.js', icon: Database },
@@ -885,13 +1025,13 @@ export const AdminPage: React.FC = () => {
 
       {showPrintPreview && (
         <div className="print:hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="px-5 py-3.5 bg-white dark:bg-[#111726] border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-slate-100 border border-slate-200 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="px-5 py-3.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-950 dark:text-white">
+                <h2 className="text-sm font-bold text-slate-950">
                   {lang === 'ar' ? 'معاينة التقرير الجاهز للطباعة' : 'Printable Report Preview'}
                 </h2>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   {lang === 'ar'
                     ? 'إذا حجب متصفح المعاينة نافذة الطباعة المباشرة، اضغط Ctrl+P أو حمّل ملف الطباعة الجاهز.'
                     : 'If embedded preview restricts direct print, press Ctrl+P or download the ready-to-print HTML file.'}
@@ -911,7 +1051,7 @@ export const AdminPage: React.FC = () => {
                       );
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{lang === 'ar' ? 'طباعة' : 'Print'}</span>
@@ -919,7 +1059,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDownloadPrintableHtml}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700 text-xs font-semibold"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{lang === 'ar' ? 'تحميل ملف طباعة / PDF' : 'Download Printable File'}</span>
@@ -930,7 +1070,7 @@ export const AdminPage: React.FC = () => {
                     setShowPrintPreview(false);
                     setPrintTarget(null);
                   }}
-                  className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
                   aria-label="Close Print Preview"
                 >
                   <X className="w-4 h-4" />
@@ -954,14 +1094,14 @@ export const AdminPage: React.FC = () => {
         </div>
       )}
 
-      <div className="print:hidden min-h-screen bg-gradient-to-br from-slate-100/80 via-[#F4F7FC] to-blue-50/50 dark:from-[#060912] dark:via-[#0A0F1C] dark:to-[#0E1629]">
+      <div className="print:hidden min-h-screen bg-gradient-to-br from-slate-100/80 via-[#F4F7FC] to-blue-50/50">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Top Admin Header (Apple-Inspired Frosted Glass) */}
-        <div className="p-5 sm:p-6 rounded-3xl border border-white/80 dark:border-white/10 bg-white/82 dark:bg-[#111726]/78 backdrop-blur-2xl shadow-[0_12px_40px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.42)] flex flex-wrap items-center justify-between gap-4">
+        <div className="p-5 sm:p-6 rounded-3xl border border-white/80 bg-white/82 backdrop-blur-2xl shadow-[0_12px_40px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <BrandMark size="lg" framed />
             <div>
-              <div className="text-xs font-mono text-[#0F4C81] dark:text-blue-400 flex flex-wrap items-center gap-2">
+              <div className="text-xs font-mono text-[#0F4C81] flex flex-wrap items-center gap-2">
                 <span>ABRAZ ADMIN · {adminUser.displayName} ({role})</span>
                 {sessionExpiresAt && (
                   <span className="text-[11px] text-slate-400">
@@ -973,7 +1113,7 @@ export const AdminPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <h1 className="text-xl font-bold text-slate-950 dark:text-white">
+              <h1 className="text-xl font-bold text-slate-950">
                 {lang === 'ar' ? 'مركز إدارة منصة الأبرز' : 'ABRAZ Administrative Command Center'}
               </h1>
             </div>
@@ -983,7 +1123,7 @@ export const AdminPage: React.FC = () => {
               type="button"
               disabled={exportingMode !== null}
               onClick={handleExportTabExcel}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 text-xs font-semibold hover:bg-emerald-100/80 disabled:opacity-60"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>{exportingMode === 'tab' ? '...' : lang === 'ar' ? 'تحميل إكسل' : 'Excel'}</span>
@@ -992,7 +1132,7 @@ export const AdminPage: React.FC = () => {
               type="button"
               disabled={exportingMode !== null}
               onClick={handleExportAllExcel}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-700 text-xs font-semibold hover:bg-emerald-50 disabled:opacity-60"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>{exportingMode === 'all' ? '...' : lang === 'ar' ? 'إكسل شامل' : 'Full Excel'}</span>
@@ -1000,7 +1140,7 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={() => triggerPrint({ kind: 'tab', tab: activeTab })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'طباعة' : 'Print'}</span>
@@ -1008,7 +1148,7 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={() => triggerPrint({ kind: 'all' })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'طباعة الكل' : 'Print All'}</span>
@@ -1016,14 +1156,14 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={fetchOverview}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
             >
               {lang === 'ar' ? 'تحديث' : 'Refresh'}
             </button>
             <button
               type="button"
               onClick={logoutAdmin}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'خروج' : 'Sign Out'}</span>
@@ -1038,16 +1178,16 @@ export const AdminPage: React.FC = () => {
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-expanded={mobileNavOpen}
-              className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/90 dark:bg-[#111726]/90 backdrop-blur-xl shadow-sm text-sm font-semibold text-slate-900 dark:text-white"
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-sm text-sm font-semibold text-slate-900"
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <Menu className="w-4 h-4 text-[#0F4C81] dark:text-blue-400 shrink-0" />
+                <Menu className="w-4 h-4 text-[#0F4C81] shrink-0" />
                 <span className="truncate">
                   {navItems.find((n) => n.id === activeTab)?.[lang === 'ar' ? 'ar' : 'en'] ||
                     (lang === 'ar' ? 'أقسام لوحة التحكم' : 'Dashboard Menu')}
                 </span>
               </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
+              <span className="text-[11px] font-medium text-slate-500 shrink-0">
                 {mobileNavOpen
                   ? lang === 'ar' ? 'إغلاق' : 'Close'
                   : lang === 'ar' ? 'القائمة' : 'Modules'}
@@ -1060,16 +1200,16 @@ export const AdminPage: React.FC = () => {
                   className="fixed inset-0 bg-black/55 backdrop-blur-xs"
                   onClick={() => setMobileNavOpen(false)}
                 />
-                <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto p-4 bg-white dark:bg-[#0D1322] border-e border-slate-200 dark:border-white/12 shadow-2xl space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
-                    <span className="font-display font-bold text-slate-950 dark:text-white">
+                <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto p-4 bg-white border-e border-slate-200 shadow-2xl space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <span className="font-display font-bold text-slate-950">
                       {lang === 'ar' ? 'أقسام الإدارة' : 'Admin Modules'}
                     </span>
                     <button
                       type="button"
                       onClick={() => setMobileNavOpen(false)}
                       aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-                      className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
+                      className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1089,7 +1229,7 @@ export const AdminPage: React.FC = () => {
 
           {/* Desktop Branched Sidebar Rail */}
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="p-3 rounded-3xl border border-white/80 dark:border-white/10 bg-white/80 dark:bg-[#111726]/75 backdrop-blur-2xl shadow-[0_10px_34px_rgba(15,23,42,0.05)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.36)] lg:sticky lg:top-6">
+            <div className="p-3 rounded-3xl border border-white/80 bg-white/80 backdrop-blur-2xl shadow-[0_10px_34px_rgba(15,23,42,0.05)] lg:sticky lg:top-6">
               <BranchedMenu
                 groups={branchedGroups}
                 activeId={activeTab}
@@ -1148,23 +1288,55 @@ export const AdminPage: React.FC = () => {
             )}
 
             {activeTab === 'team' && (
-              <TeamAdminPanel
-                lang={lang}
-                token={authToken}
-                initialTeam={overview.team}
-                initialTeamWorks={overview.teamWorks || []}
-                portfolioProjects={overview.portfolio}
-                socialPlatforms={overview.socialPlatforms}
-                onSaved={(team) => {
-                  setOverview((p) => (p ? { ...p, team } : p));
-                  refreshPublicData();
-                }}
-                onTeamWorksSaved={(teamWorks) => {
-                  setOverview((p) => (p ? { ...p, teamWorks } : p));
-                  refreshPublicData();
-                }}
-                showToast={showToast}
-              />
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setTeamSubView('directory')}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                      teamSubView === 'directory'
+                        ? 'bg-white text-[#0F294A] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {lang === 'ar' ? 'دليل الفريق العام' : 'Public Team Directory'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTeamSubView('accounts')}
+                    data-testid="admin-team-accounts-subtab"
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                      teamSubView === 'accounts'
+                        ? 'bg-white text-[#0F294A] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {lang === 'ar' ? 'حسابات الفريق (TEAM_MEMBER)' : 'Team Accounts (TEAM_MEMBER)'}
+                  </button>
+                </div>
+
+                {teamSubView === 'directory' ? (
+                  <TeamAdminPanel
+                    lang={lang}
+                    token={authToken}
+                    initialTeam={overview.team}
+                    initialTeamWorks={overview.teamWorks || []}
+                    portfolioProjects={overview.portfolio}
+                    socialPlatforms={overview.socialPlatforms}
+                    onSaved={(team) => {
+                      setOverview((p) => (p ? { ...p, team } : p));
+                      refreshPublicData();
+                    }}
+                    onTeamWorksSaved={(teamWorks) => {
+                      setOverview((p) => (p ? { ...p, teamWorks } : p));
+                      refreshPublicData();
+                    }}
+                    showToast={showToast}
+                  />
+                ) : (
+                  <TeamAccountsAdminPanel />
+                )}
+              </div>
             )}
 
             {activeTab === 'courses' && (
@@ -1276,7 +1448,7 @@ export const AdminPage: React.FC = () => {
               />
             )}
 
-            {(activeTab === 'services' || activeTab === 'systems' || activeTab === 'portfolio') && (
+            {(activeTab === 'services' || activeTab === 'systems') && (
               <CatalogCrudPanel
                 mode={activeTab}
                 lang={lang}
@@ -1294,13 +1466,76 @@ export const AdminPage: React.FC = () => {
               />
             )}
 
+            {activeTab === 'portfolio' && (
+              <PortfolioPartnersAdminPanel
+                lang={lang}
+                token={authToken}
+                showToast={showToast}
+                onChanged={() => {
+                  fetchOverview();
+                  refreshPublicData();
+                }}
+              />
+            )}
+
+            {activeTab === 'methodology' && (
+              <div className="space-y-6">
+                <CorporateExperienceAdminPanel
+                  lang={lang}
+                  token={authToken}
+                  initialConfig={overview.corporateExperience}
+                  onRefresh={async () => {
+                    await fetchOverview();
+                    await refreshPublicData();
+                  }}
+                  showToast={showToast}
+                />
+                <div className="pt-6 border-t border-slate-200">
+                  <MethodologyAdminPanel
+                    lang={lang}
+                    token={authToken}
+                    stages={overview.methodologyStages || []}
+                    onRefresh={async () => {
+                      await fetchOverview();
+                      await refreshPublicData();
+                    }}
+                    showToast={showToast}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'insights' && (
+              <InsightsProductsAdminPanel
+                lang={lang}
+                token={authToken}
+                categories={overview.contentCategories || []}
+                articles={overview.articles || []}
+                digitalProducts={overview.digitalProducts || []}
+                onRefresh={async () => {
+                  await fetchOverview();
+                  await refreshPublicData();
+                }}
+                showToast={showToast}
+              />
+            )}
+
+            {activeTab === 'data_quality' && (
+              <DataQualityAdminPanel
+                lang={lang}
+                token={authToken}
+                onNavigateTab={setActiveTab}
+                showToast={showToast}
+              />
+            )}
+
             {activeTab === 'security' && (
               <div className="space-y-6 text-xs">
                 {/* Sole Primary Super Admin Account Card */}
-                <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
+                <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="text-base font-bold text-slate-950 dark:text-white">
+                      <h2 className="text-base font-bold text-slate-950">
                         {lang === 'ar'
                           ? 'حساب المشرف العام الوحيد (Single-Admin Policy)'
                           : 'Primary Super Admin Account (Single-Admin Policy)'}
@@ -1316,7 +1551,7 @@ export const AdminPage: React.FC = () => {
                   {overview.adminUsers[0] && (
                     <form
                       onSubmit={handleUpdatePrimaryAdmin}
-                      className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800"
+                      className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100"
                     >
                       <div>
                         <label className="block font-medium mb-1">{lang === 'ar' ? 'الاسم المعروض' : 'Display Name'}</label>
@@ -1324,7 +1559,7 @@ export const AdminPage: React.FC = () => {
                           required
                           value={primaryAdminForm.displayName}
                           onChange={(e) => setPrimaryAdminForm((f) => ({ ...f, displayName: e.target.value }))}
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                         />
                       </div>
                       <div>
@@ -1334,7 +1569,7 @@ export const AdminPage: React.FC = () => {
                           dir="ltr"
                           value={primaryAdminForm.username}
                           onChange={(e) => setPrimaryAdminForm((f) => ({ ...f, username: e.target.value }))}
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent font-mono"
                         />
                       </div>
                       <div>
@@ -1347,14 +1582,14 @@ export const AdminPage: React.FC = () => {
                           placeholder="••••••••"
                           value={primaryAdminForm.password}
                           onChange={(e) => setPrimaryAdminForm((f) => ({ ...f, password: e.target.value }))}
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent"
                         />
                       </div>
                       <div className="flex items-end">
                         <button
                           type="submit"
                           disabled={savingPrimaryAdmin}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold"
                         >
                           <Save className="w-3.5 h-3.5" />
                           <span>{savingPrimaryAdmin ? '...' : lang === 'ar' ? 'تحديث البيانات' : 'Update Admin'}</span>
@@ -1365,11 +1600,11 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 {/* Hostinger Deployment Checklist */}
-                <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-2">
+                <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-2">
                   <h3 className="text-base font-bold">
                     {lang === 'ar' ? 'إعدادات النشر الآمن على Hostinger' : 'Hostinger Deployment Security Checklist'}
                   </h3>
-                  <ol className="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <ol className="list-decimal list-inside space-y-1 text-slate-600 leading-relaxed">
                     <li>
                       {lang === 'ar'
                         ? 'المصادقة محصورة بـ Supabase Auth وحساب SUPER_ADMIN واحد فقط (اسم المستخدم abraz)، مع فحص الدور من قاعدة البيانات في كل طلب.'
@@ -1394,14 +1629,14 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 {/* Immutable Activity Audit Log */}
-                <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
+                <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
                   <div className="flex items-center gap-2 font-bold text-sm">
                     <Activity className="w-4 h-4 text-[#0F4C81]" />
                     <span>{lang === 'ar' ? 'سجل العمليات الإدارية (Audit Log)' : 'Activity Audit Log'}</span>
                   </div>
                   <div className="space-y-1.5 max-h-64 overflow-y-auto font-mono text-[11px]">
                     {overview.activityLogs.map((log) => (
-                      <div key={log.id} className="p-2 rounded bg-slate-50 dark:bg-slate-900 flex flex-wrap justify-between gap-2">
+                      <div key={log.id} className="p-2 rounded bg-slate-50 flex flex-wrap justify-between gap-2">
                         <span>
                           <strong>{log.action}</strong> · {log.details} ({log.actorUsername || log.actorEmail})
                         </span>

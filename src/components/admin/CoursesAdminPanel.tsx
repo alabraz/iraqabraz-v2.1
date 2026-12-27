@@ -132,7 +132,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
     <div className="space-y-8 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-950">
             {lang === 'ar' ? 'إدارة الدورات التدريبية ومقترحات الموقع' : 'Courses & Site Proposals Management'}
           </h2>
           <p className="text-slate-500">
@@ -145,7 +145,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
           <button
             type="button"
             onClick={handleCreateBlankCourse}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'إضافة دورة جديدة' : 'New Course'}</span>
@@ -154,7 +154,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
             type="button"
             disabled={saving}
             onClick={() => persistCourses()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 text-white font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? '...' : lang === 'ar' ? 'حفظ التغييرات' : 'Save Courses'}</span>
@@ -170,13 +170,13 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
               key={c.id}
               onClick={() => setSelectedId(c.id)}
               className={`p-3.5 rounded-xl border cursor-pointer space-y-1 ${
-                selected?.id === c.id
-                  ? 'border-[#0F4C81] bg-[#0F4C81]/5 dark:bg-blue-500/10'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]'
-              }`}
+ selected?.id === c.id
+ ? 'border-[#0F4C81] bg-[#0F4C81]/5 '
+ : 'border-slate-200 bg-white '
+ }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-slate-900 dark:text-white truncate">
+                <span className="font-bold text-slate-900 truncate">
                   {lang === 'ar' ? c.titleAr : c.titleEn}
                 </span>
               </div>
@@ -199,15 +199,15 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
         </div>
 
         {selected && (
-          <div className="lg:col-span-8 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-8 p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex flex-wrap items-center gap-3">
                 <select
                   value={selected.approvalStatus}
                   onChange={(e) =>
                     updateCourse(selected.id, { approvalStatus: e.target.value as CourseApprovalStatus })
                   }
-                  className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                  className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                 >
                   <option value="approved">Approved</option>
                   <option value="pending_review">Pending Review</option>
@@ -246,7 +246,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.titleAr}
                   onChange={(e) => updateCourse(selected.id, { titleAr: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -254,7 +254,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.titleEn}
                   onChange={(e) => updateCourse(selected.id, { titleEn: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -262,7 +262,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.instructorNameAr}
                   onChange={(e) => updateCourse(selected.id, { instructorNameAr: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -270,7 +270,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.instructorNameEn}
                   onChange={(e) => updateCourse(selected.id, { instructorNameEn: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -278,7 +278,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <select
                   value={selected.category}
                   onChange={(e) => updateCourse(selected.id, { category: e.target.value as CourseCategory })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-white"
                 >
                   <option value="excel">Excel</option>
                   <option value="management">Management</option>
@@ -293,7 +293,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <select
                   value={selected.format}
                   onChange={(e) => updateCourse(selected.id, { format: e.target.value as CourseFormat })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-white"
                 >
                   <option value="live_online">Live Online</option>
                   <option value="hybrid">Hybrid</option>
@@ -310,7 +310,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                   onChange={(e) =>
                     updateCourse(selected.id, { priceUSD: e.target.value ? Number(e.target.value) : null })
                   }
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent tabular-nums"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent tabular-nums"
                 />
               </div>
               <div>
@@ -321,7 +321,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                   onChange={(e) =>
                     updateCourse(selected.id, { priceIQD: e.target.value ? Number(e.target.value) : null })
                   }
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent tabular-nums"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent tabular-nums"
                 />
               </div>
               <div>
@@ -329,7 +329,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.durationAr}
                   onChange={(e) => updateCourse(selected.id, { durationAr: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -337,7 +337,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                 <input
                   value={selected.durationEn}
                   onChange={(e) => updateCourse(selected.id, { durationEn: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -376,7 +376,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                   rows={3}
                   value={selected.descriptionAr}
                   onChange={(e) => updateCourse(selected.id, { descriptionAr: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
               <div>
@@ -385,7 +385,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                   rows={3}
                   value={selected.descriptionEn}
                   onChange={(e) => updateCourse(selected.id, { descriptionEn: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                  className="w-full px-3 py-1.5 rounded border border-slate-200 bg-transparent"
                 />
               </div>
             </div>
@@ -394,8 +394,8 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
       </div>
 
       {/* Course Purchases / Enrollments Table */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
-        <div className="flex items-center gap-2 font-bold text-base text-slate-950 dark:text-white">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+        <div className="flex items-center gap-2 font-bold text-base text-slate-950">
           <ShoppingBag className="w-4 h-4 text-[#0F4C81]" />
           <span>
             {lang === 'ar'
@@ -413,11 +413,11 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
             {enrollments.map((enr) => (
               <div
                 key={enr.id}
-                className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3"
+                className="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3"
               >
                 <div className="space-y-0.5">
-                  <div className="font-bold text-slate-900 dark:text-white">
-                    {enr.buyerName} · <span className="text-[#0F4C81] dark:text-blue-400">{enr.courseTitle}</span>
+                  <div className="font-bold text-slate-900">
+                    {enr.buyerName} · <span className="text-[#0F4C81]">{enr.courseTitle}</span>
                   </div>
                   <div className="text-[11px] text-slate-500">
                     {enr.email} · {enr.phone} · {enr.city} · {enr.paymentMethod} ·{' '}
@@ -428,7 +428,7 @@ export const CoursesAdminPanel: React.FC<CoursesAdminPanelProps> = ({
                   <select
                     value={enr.status}
                     onChange={(e) => patchEnrollmentStatus(enr.id, e.target.value as CourseEnrollmentStatus)}
-                    className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                   >
                     <option value="pending_payment">Pending Payment</option>
                     <option value="confirmed">Confirmed</option>

@@ -66,7 +66,7 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
   return (
     <div
       data-testid="team-motion-showcase"
-      className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#101624]/95 backdrop-blur-md shadow-sm overflow-hidden"
+      className="rounded-3xl border border-slate-200/80 bg-white/90 backdrop-blur-md shadow-sm overflow-hidden"
     >
       <div className={`grid grid-cols-1 lg:grid-cols-12 ${compact ? 'min-h-[290px]' : 'min-h-[340px]'}`}>
         {/* Visual Portrait Panel */}
@@ -99,7 +99,7 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81] dark:text-blue-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
                 {activeMember.department || (ar ? 'فريق الأبرز' : 'ABRAZ Team')}
               </span>
               <span className="text-[11px] font-mono tabular-nums text-slate-400">
@@ -107,13 +107,13 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
               </span>
             </div>
 
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
               {ar ? activeMember.nameAr : activeMember.nameEn}
             </h3>
-            <p className="text-sm font-medium text-[#0F4C81] dark:text-blue-300">
+            <p className="text-sm font-medium text-[#0F4C81]">
               {ar ? activeMember.titleAr : activeMember.titleEn}
             </p>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+            <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
               {ar ? activeMember.shortDescAr : activeMember.shortDescEn}
             </p>
           </div>
@@ -129,10 +129,10 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
                     type="button"
                     onClick={() => handleSelect(idx)}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                      isSelected
-                        ? 'bg-[#0F4C81] dark:bg-blue-600 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
-                    }`}
+ isSelected
+ ? 'bg-[#0F4C81] text-white shadow-sm'
+ : 'bg-slate-100 text-slate-600 hover:bg-slate-200 '
+ }`}
                   >
                     {ar ? member.nameAr.split(' ').slice(0, 2).join(' ') : member.nameEn.split(' ').slice(0, 2).join(' ')}
                   </button>
@@ -140,8 +140,8 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
               })}
             </div>
 
-            <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-white/10">
-              <div className="h-1 flex-1 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+            <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-100">
+              <div className="h-1 flex-1 rounded-full bg-slate-200 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-[#0F4C81] to-blue-500 transition-all duration-150"
                   style={{ width: `${Math.round(state.overallProgress * 100)}%` }}
@@ -150,7 +150,7 @@ export const TeamMotionShowcase: React.FC<TeamMotionShowcaseProps> = ({
               <button
                 type="button"
                 onClick={() => navigate(`/team/${activeMember.slug}`)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C81] dark:text-blue-400 hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C81] hover:underline whitespace-nowrap"
               >
                 <span>{ar ? 'عرض الملف الكامل' : 'View Profile'}</span>
                 <ArrowIcon className="w-3.5 h-3.5" />

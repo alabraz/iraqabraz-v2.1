@@ -1,305 +1,403 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Compass,
   BarChart3,
   Map,
-  Boxes,
+  Layers,
+  Code2,
+  ShieldCheck,
   Rocket,
   TrendingUp,
-  ChevronDown,
-  ChevronUp,
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  CheckCircle2,
+  FileText,
+  Target,
+  Inbox,
+  ListChecks,
+  ExternalLink,
 } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
-import { getHowWeWorkScrollState } from '../../utils/motionTimeline';
-import { HowWeWork3DScene } from './HowWeWork3DScene';
+import type { MethodologyStage } from '../../types/platform';
 
-const SCROLL_STAGES = [
-  {
-    id: 'discover',
-    num: '01',
-    icon: Compass,
-    titleAr: 'Discover · الاكتشاف',
-    titleEn: '01 – Discover',
-    textAr: 'نبدأ بفهم احتياجاتك.',
-    textEn: 'We start by understanding your goals and business reality.',
-    modulesAr: ['فهم الرؤية والأهداف', 'تحديد التحديات الحالية'],
-    modulesEn: ['Goals & Vision', 'Challenge Mapping'],
-  },
-  {
-    id: 'analyze',
-    num: '02',
-    icon: BarChart3,
-    titleAr: 'Analyze · التحليل',
-    titleEn: '02 – Analyze',
-    textAr: 'نحلل احتياجات مشروعك ونحدد فرص التطوير.',
-    textEn: 'We analyze project needs and pinpoint high-impact growth opportunities.',
-    modulesAr: ['مؤشرات الأداء والبيانات', 'فرص التحسين التشغيلي'],
-    modulesEn: ['Data & KPI Analysis', 'Operational Opportunities'],
-  },
-  {
-    id: 'plan',
-    num: '03',
-    icon: Map,
-    titleAr: 'Plan · التخطيط',
-    titleEn: '03 – Plan',
-    textAr: 'نضع خطة واضحة قابلة للتنفيذ.',
-    textEn: 'We craft a clear, actionable strategic roadmap.',
-    modulesAr: ['خارطة طريق مرحلية', 'مؤشرات تنفيذ واضحة'],
-    modulesEn: ['Phased Roadmap', 'Clear Deliverables'],
-  },
-  {
-    id: 'build',
-    num: '04',
-    icon: Boxes,
-    titleAr: 'Build · البناء',
-    titleEn: '04 – Build',
-    textAr: 'نحوّل الخطط إلى حلول عملية.',
-    textEn: 'We turn strategy into reliable, scalable digital solutions.',
-    modulesAr: [
-      'ERP & CRM',
-      'أنظمة الأعمال',
-      'المواقع والتطبيقات',
-      'الأتمتة',
-      'الحلول الرقمية',
-    ],
-    modulesEn: [
-      'ERP & CRM',
-      'Business Systems',
-      'Websites & Applications',
-      'Automation',
-      'Digital Solutions',
-    ],
-  },
-  {
-    id: 'launch',
-    num: '05',
-    icon: Rocket,
-    titleAr: 'Launch · الإطلاق',
-    titleEn: '05 – Launch',
-    textAr: 'نطلق الحل ونبدأ مرحلة التشغيل.',
-    textEn: 'We launch the unified solution and begin smooth operations.',
-    modulesAr: ['تشغيل متكامل', 'توثيق وتدريب الفريق'],
-    modulesEn: ['Unified Go-Live', 'Onboarding & Docs'],
-  },
-  {
-    id: 'grow',
-    num: '06',
-    icon: TrendingUp,
-    titleAr: 'Grow · النمو',
-    titleEn: '06 – Grow',
-    textAr: 'نستمر معك في التحسين والنمو.',
-    textEn: 'We stay beside you to continuously optimize and scale.',
-    modulesAr: ['تطوير مستمر', 'توسّع رقمي مستدام'],
-    modulesEn: ['Continuous Optimization', 'Connected Ecosystem'],
-  },
-];
+const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
+  compass: Compass,
+  'bar-chart': BarChart3,
+  barchart3: BarChart3,
+  analytics: BarChart3,
+  map: Map,
+  layers: Layers,
+  architecture: Layers,
+  code: Code2,
+  boxes: Layers,
+  'shield-check': ShieldCheck,
+  shieldcheck: ShieldCheck,
+  shield: ShieldCheck,
+  rocket: Rocket,
+  'trending-up': TrendingUp,
+  trendingup: TrendingUp,
+  growth: TrendingUp,
+};
 
-export const HowWeWorkShowcase: React.FC = () => {
-  const { lang } = usePlatform();
+function resolveStageIcon(iconName?: string): React.FC<{ className?: string }> {
+  if (!iconName) return Compass;
+  return ICON_MAP[iconName.toLowerCase()] || Compass;
+}
+
+interface HowWeWorkShowcaseProps {
+  compact?: boolean;
+  hideExploreLink?: boolean;
+  hideHeader?: boolean;
+}
+
+export const HowWeWorkShowcase: React.FC<HowWeWorkShowcaseProps> = ({
+  compact = false,
+  hideExploreLink = false,
+  hideHeader = false,
+}) => {
+  const { lang, data, navigate } = usePlatform();
   const ar = lang === 'ar';
+  const NextIcon = ar ? ArrowLeft : ArrowRight;
+  const PrevIcon = ar ? ArrowRight : ArrowLeft;
 
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const progressRef = useRef<number>(0);
+  const stages: MethodologyStage[] = useMemo(() => {
+    const raw = data?.methodologyStages || [];
+    return [...raw]
+      .filter((s) => s.status === 'published')
+      .sort((a, b) => a.displayOrder - b.displayOrder);
+  }, [data?.methodologyStages]);
 
-  const [progress, setProgress] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [dockOpen, setDockOpen] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => setReducedMotion(mq.matches);
-    apply();
-    mq.addEventListener?.('change', apply);
-    return () => mq.removeEventListener?.('change', apply);
-  }, []);
+  if (stages.length === 0) {
+    return null;
+  }
 
-  // Forward & backward scroll synchronization
-  useEffect(() => {
-    if (reducedMotion) return;
-    let ticking = false;
-
-    const updateFromScroll = () => {
-      ticking = false;
-      const track = trackRef.current;
-      if (!track) return;
-      const rect = track.getBoundingClientRect();
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
-      progressRef.current = raw;
-      setProgress(raw);
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateFromScroll);
-      }
-    };
-
-    updateFromScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [reducedMotion]);
-
-  const jumpToStage = (idx: number) => {
-    const targetProgress = (idx + 0.35) / SCROLL_STAGES.length;
-    progressRef.current = targetProgress;
-    setProgress(targetProgress);
-
-    const track = trackRef.current;
-    if (track && !reducedMotion) {
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: top + scrollable * targetProgress,
-        behavior: 'smooth',
-      });
-    }
-  };
-
-  const state = getHowWeWorkScrollState(progress);
-  const activeStage = SCROLL_STAGES[state.stageIndex];
-  const ActiveIcon = activeStage.icon;
+  const safeIndex = Math.min(Math.max(activeIndex, 0), stages.length - 1);
+  const activeStage = stages[safeIndex];
+  const ActiveIcon = resolveStageIcon(activeStage.icon);
+  const activities = ar ? activeStage.activitiesAr : activeStage.activitiesEn;
+  const inputs = ar ? activeStage.inputsAr : activeStage.inputsEn;
+  const progressPct = ((safeIndex + 1) / stages.length) * 100;
 
   return (
     <section
       data-testid="how-we-work-section"
-      className="relative bg-[#070B14] border-y border-white/10"
+      className={`${compact ? 'py-10' : 'py-16 lg:py-22'} bg-[#FAFBFD] border-y border-slate-200/80`}
     >
-      {/* Scroll-Driven Sticky Container (desktop & mobile) */}
-      <div
-        ref={trackRef}
-        className={reducedMotion ? 'py-16 px-4' : 'relative h-[260vh] lg:h-[310vh]'}
-      >
-        <div
-          className={
-            reducedMotion
-              ? 'max-w-6xl mx-auto rounded-3xl overflow-hidden border border-white/10 bg-[#070B14]'
-              : 'sticky top-14 lg:top-16 h-[calc(100svh-3.5rem)] lg:h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col'
-          }
-        >
-          {/* Minimal Top Title Bar (solid subtle gradient, no backdrop-filter over WebGL) */}
-          <div className="relative z-10 px-4 sm:px-6 lg:px-10 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-b from-[#070B14] via-[#070B14]/88 to-transparent">
-            <div className="space-y-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-400">
-                {ar ? 'تجربة ثلاثية الأبعاد تفاعلية' : 'Interactive 3D Scroll Journey'}
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                {ar ? 'طريقة عملنا | How We Work' : 'How We Work | طريقة عملنا'}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Section Header */}
+        {!hideHeader ? (
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                {ar ? 'من الاستراتيجية إلى التنفيذ' : 'From Strategy to Execution'}
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F294A] leading-tight">
+                {ar ? 'منهجية العمل في الأبرز' : 'ABRAZ Execution Methodology'}
               </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {ar
+                  ? 'منهجية مؤسسية تفاعلية مرتبطة بقاعدة البيانات تضمن وضوح النطاق، جودة المخرجات، واستمرارية التطوير عبر مراحل مترابطة.'
+                  : 'A database-driven institutional methodology ensuring scope clarity, measurable deliverables, and continuous optimization across connected stages.'}
+              </p>
             </div>
 
-            <div dir="ltr" className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-300">
-              <span>{activeStage.num} / 06</span>
-              <span className="w-20 sm:w-28 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                <span
-                  className="block h-full rounded-full bg-blue-500 transition-all duration-150"
-                  style={{ width: `${Math.round(progress * 100)}%` }}
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <div dir="ltr" className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-600 bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-2xs">
+                <span className="font-bold text-[#0F294A]">{activeStage.stageNumber}</span>
+                <span className="text-slate-300">/</span>
+                <span>{String(stages.length).padStart(2, '0')}</span>
+                <span className="w-16 sm:w-20 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <motion.span
+                    className="block h-full rounded-full bg-[#2563EB]"
+                    animate={{ width: `${progressPct}%` }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                  />
+                </span>
+              </div>
+
+              {!hideExploreLink && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/methodology')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C81] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>{ar ? 'عرض المنهجية الكاملة' : 'Explore Full Methodology'}</span>
+                  <NextIcon className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-4">
+            <div dir="ltr" className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-600 bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-2xs">
+              <span className="font-bold text-[#0F294A]">{activeStage.stageNumber}</span>
+              <span className="text-slate-300">/</span>
+              <span>{String(stages.length).padStart(2, '0')}</span>
+              <span className="w-16 sm:w-24 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <motion.span
+                  className="block h-full rounded-full bg-[#2563EB]"
+                  animate={{ width: `${progressPct}%` }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 28 }}
                 />
               </span>
             </div>
           </div>
+        )}
 
-          {/* Unobstructed 3D Center Viewport */}
-          <div className="relative flex-1 min-h-[260px] w-full">
-            {reducedMotion ? (
-              <div className="w-full h-72 flex items-center justify-center bg-gradient-to-b from-[#0B1221] to-[#070B14]">
-                <img
-                  src="/assets/brand/abraz-mark-dark-v2.png"
-                  alt="ABRAZ"
-                  className="w-28 h-28 object-contain"
-                />
-              </div>
-            ) : (
-              <HowWeWork3DScene progressRef={progressRef} />
-            )}
-          </div>
+        {/* Interactive Stage Selector Bar */}
+        <div
+          role="tablist"
+          aria-label={ar ? 'مراحل منهجية العمل' : 'Methodology Stages'}
+          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"
+        >
+          {stages.map((stage, idx) => {
+            const active = idx === safeIndex;
+            const StageIcon = resolveStageIcon(stage.icon);
+            return (
+              <button
+                key={stage.id}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                data-testid={`how-stage-${idx + 1}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`relative rounded-xl border px-3 py-3 text-start transition-colors overflow-hidden ${
+                  active
+                    ? 'border-[#2563EB]/40 bg-white text-[#0F294A] shadow-sm'
+                    : 'border-slate-200/90 bg-white/70 text-slate-600 hover:bg-white hover:border-slate-300'
+                }`}
+              >
+                {active && (
+                  <motion.div
+                    layoutId="methodology-active-bar"
+                    className="absolute inset-x-0 top-0 h-1 bg-[#2563EB]"
+                    transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                  />
+                )}
+                <div className="flex items-center justify-between gap-1 mb-1.5">
+                  <span
+                    className={`text-[11px] font-mono font-bold tabular-nums ${
+                      active ? 'text-[#2563EB]' : 'text-slate-400'
+                    }`}
+                  >
+                    {stage.stageNumber}
+                  </span>
+                  <StageIcon
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      active ? 'text-[#2563EB]' : 'text-slate-400'
+                    }`}
+                  />
+                </div>
+                <div className="text-xs font-semibold leading-snug line-clamp-2">
+                  {ar ? stage.titleAr : stage.titleEn}
+                </div>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Collapsible Bottom Control Dock (Zero backdrop-filter over WebGL, keeps center 100% open & clears mobile bottom nav) */}
-          <div className="relative z-10 px-3 sm:px-6 pb-[calc(5.1rem+env(safe-area-inset-bottom,0px))] lg:pb-5 pt-2 bg-gradient-to-t from-[#070B14] via-[#070B14]/92 to-transparent">
-            <div className="max-w-5xl mx-auto">
-              <div className="flex justify-center mb-2">
-                <button
-                  type="button"
-                  onClick={() => setDockOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111827] border border-white/15 text-[11px] font-medium text-slate-200 hover:bg-[#1E293B] transition-colors"
-                >
-                  {dockOpen ? (
-                    <>
-                      <ChevronDown className="w-3.5 h-3.5" />
-                      <span>{ar ? 'إخفاء المراحل' : 'Hide Stages'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <ChevronUp className="w-3.5 h-3.5" />
-                      <span>{ar ? 'إظهار المراحل' : 'Show Stages'}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {dockOpen && (
-                <div className="rounded-2xl sm:rounded-3xl border border-white/12 bg-[#0D1322] p-4 sm:p-5 shadow-2xl space-y-3.5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                      <span className="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                        <ActiveIcon className="w-5 h-5" />
-                      </span>
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="text-xs font-mono text-blue-400">
-                          {ar ? activeStage.titleAr : activeStage.titleEn}
-                        </div>
-                        <p className="text-sm sm:text-base font-semibold text-white">
-                          {ar ? activeStage.textAr : activeStage.textEn}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                      {(ar ? activeStage.modulesAr : activeStage.modulesEn).map((mod) => (
-                        <span
-                          key={mod}
-                          className="px-2.5 py-1 rounded-lg bg-white/8 border border-white/10 text-[11px] font-medium text-slate-200 whitespace-nowrap"
-                        >
-                          {mod}
+        {/* Active Stage Detail Card (Light Glassmorphic Executive Layout) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6"
+          >
+            {/* Stage Top Header */}
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 border-b border-slate-100">
+              <div className="flex items-start gap-4 max-w-3xl">
+                <div className="w-12 h-12 rounded-2xl bg-[#EEF4FF] border border-[#2563EB]/20 text-[#2563EB] flex items-center justify-center shrink-0">
+                  <ActiveIcon className="w-6 h-6" />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span className="font-mono font-bold text-[#2563EB]">
+                      {ar ? `المرحلة ${activeStage.stageNumber}` : `Stage ${activeStage.stageNumber}`}
+                    </span>
+                    {(activeStage.estimatedDurationAr || activeStage.estimatedDurationEn) && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
+                          <Clock className="w-3.5 h-3.5 text-[#0F4C81]" />
+                          {ar ? activeStage.estimatedDurationAr : activeStage.estimatedDurationEn}
                         </span>
-                      ))}
-                    </div>
+                      </>
+                    )}
                   </div>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F294A]">
+                    {ar ? activeStage.titleAr : activeStage.titleEn}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {ar ? activeStage.descriptionAr : activeStage.descriptionEn}
+                  </p>
+                </div>
+              </div>
 
-                  {/* Stage Jump Pills */}
-                  <div dir="ltr" className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                    {SCROLL_STAGES.map((stage, idx) => {
-                      const active = idx === state.stageIndex;
-                      return (
-                        <button
-                          key={stage.id}
-                          type="button"
-                          onClick={() => jumpToStage(idx)}
-                          data-testid={`how-stage-${idx + 1}`}
-                          className={`inline-flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-center text-[11px] font-semibold transition-all border ${
-                            active
-                              ? 'bg-blue-600 border-blue-400/50 text-white'
-                              : 'bg-white/5 border-white/8 text-slate-300 hover:bg-white/10'
-                          }`}
-                        >
-                          <span className="font-mono opacity-80">{stage.num}</span>
-                          <span className="hidden sm:inline">
-                            {stage.id.charAt(0).toUpperCase() + stage.id.slice(1)}
-                          </span>
-                        </button>
-                      );
-                    })}
+              {(activeStage.goalAr || activeStage.goalEn) && (
+                <div className="lg:max-w-sm w-full rounded-xl bg-[#F6F9FD] border border-slate-200/80 p-4 space-y-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C81]">
+                    <Target className="w-3.5 h-3.5" />
+                    <span>{ar ? 'هدف المرحلة' : 'Stage Objective'}</span>
                   </div>
+                  <p className="text-sm text-[#0F294A] leading-relaxed font-medium">
+                    {ar ? activeStage.goalAr : activeStage.goalEn}
+                  </p>
                 </div>
               )}
             </div>
-          </div>
-        </div>
+
+            {/* Stage Structured Grid: Activities / Inputs / Deliverables */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Activities */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <ListChecks className="w-4 h-4 text-[#0F4C81]" />
+                  <span>{ar ? 'الأنشطة الرئيسية' : 'Key Activities'}</span>
+                </div>
+                <ul className="space-y-2.5">
+                  {activities.length > 0 ? (
+                    activities.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-sm text-slate-700 bg-[#FAFBFD] border border-slate-100 rounded-xl px-3.5 py-2.5"
+                      >
+                        <span className="text-[11px] font-mono text-[#2563EB] font-semibold mt-0.5 tabular-nums">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-xs text-slate-400">
+                      {ar ? 'لا توجد أنشطة مضافة.' : 'No activities listed.'}
+                    </li>
+                  )}
+                </ul>
+              </div>
+
+              {/* Inputs */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <Inbox className="w-4 h-4 text-[#0F4C81]" />
+                  <span>{ar ? 'المدخلات المطلوبة' : 'Required Inputs'}</span>
+                </div>
+                <ul className="space-y-2.5">
+                  {inputs.length > 0 ? (
+                    inputs.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-sm text-slate-700 bg-[#FAFBFD] border border-slate-100 rounded-xl px-3.5 py-2.5"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-xs text-slate-400">
+                      {ar ? 'تُحدد حسب نطاق المشروع.' : 'Defined per project scope.'}
+                    </li>
+                  )}
+                </ul>
+
+                {activeStage.linkedDocuments && activeStage.linkedDocuments.length > 0 && (
+                  <div className="pt-2 space-y-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#0F4C81]" />
+                      <span>{ar ? 'مستندات وروابط مرجعية' : 'Linked Documents'}</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {activeStage.linkedDocuments.map((doc) => (
+                        <a
+                          key={doc.id}
+                          href={doc.url}
+                          onClick={(e) => {
+                            if (doc.url.startsWith('/')) {
+                              e.preventDefault();
+                              navigate(doc.url);
+                            }
+                          }}
+                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:border-[#2563EB]/40 text-xs font-medium text-[#0F4C81] transition-colors"
+                        >
+                          <span className="truncate">{ar ? doc.titleAr : doc.titleEn}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Deliverables */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>{ar ? 'المخرجات المعتمدة' : 'Approved Deliverables'}</span>
+                </div>
+                <div className="space-y-2.5">
+                  {activeStage.deliverables && activeStage.deliverables.length > 0 ? (
+                    activeStage.deliverables.map((del) => (
+                      <div
+                        key={del.id}
+                        className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1"
+                      >
+                        <div className="text-sm font-semibold text-[#0F294A]">
+                          {ar ? del.titleAr : del.titleEn}
+                        </div>
+                        {(del.descriptionAr || del.descriptionEn) && (
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            {ar ? del.descriptionAr : del.descriptionEn}
+                          </p>
+                        )}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-xs text-slate-400">
+                      {ar ? 'لا توجد مخرجات مضافة.' : 'No deliverables listed.'}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Navigation: Previous / Next Stage */}
+            <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                disabled={safeIndex === 0}
+                onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0F294A] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <PrevIcon className="w-4 h-4" />
+                <span>{ar ? 'المرحلة السابقة' : 'Previous Stage'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/request-service')}
+                className="text-xs font-semibold text-[#0F4C81] hover:underline"
+              >
+                {ar ? 'ابدأ مشروعك بهذه المنهجية' : 'Start your project with this methodology'}
+              </button>
+
+              <button
+                type="button"
+                disabled={safeIndex === stages.length - 1}
+                onClick={() => setActiveIndex((prev) => Math.min(stages.length - 1, prev + 1))}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F294A] hover:bg-[#0F4C81] text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <span>{ar ? 'المرحلة التالية' : 'Next Stage'}</span>
+                <NextIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

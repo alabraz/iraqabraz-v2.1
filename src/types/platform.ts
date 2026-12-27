@@ -1,3 +1,5 @@
+import type { CorporateExperienceConfig } from './corporateExperience';
+
 export type Language = 'ar' | 'en';
 export type Currency = 'IQD' | 'USD';
 
@@ -164,10 +166,164 @@ export type PricingModelType =
   | 'per_project'
   | 'free_consultation';
 
+export type StrategicServiceCategorySlug =
+  | 'business_systems_erp'
+  | 'crm_customer_management'
+  | 'workflow_automation'
+  | 'web_app_development'
+  | 'digital_transformation'
+  | 'financial_admin_consulting'
+  | 'business_analysis_reporting'
+  | 'training_digital_products';
+
+export interface StrategicServiceCategory {
+  id: string;
+  slug: StrategicServiceCategorySlug | string;
+  nameAr: string;
+  nameEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  icon: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface ServiceFaqItem {
+  id: string;
+  questionAr: string;
+  questionEn: string;
+  answerAr: string;
+  answerEn: string;
+}
+
+export type PublicationStatus = 'draft' | 'published' | 'archived';
+
+export interface MethodologyDeliverable {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+}
+
+export interface MethodologyLinkedDoc {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  url: string;
+}
+
+export interface MethodologyStage {
+  id: string;
+  stageNumber: string;
+  slug: string;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  goalAr: string;
+  goalEn: string;
+  activitiesAr: string[];
+  activitiesEn: string[];
+  inputsAr: string[];
+  inputsEn: string[];
+  deliverables: MethodologyDeliverable[];
+  linkedDocuments: MethodologyLinkedDoc[];
+  estimatedDurationAr?: string;
+  estimatedDurationEn?: string;
+  previousStageId?: string | null;
+  nextStageId?: string | null;
+  icon: string;
+  imageUrl?: string;
+  displayOrder: number;
+  status: PublicationStatus;
+  updatedAt: string;
+}
+
+export interface ContentCategoryRecord {
+  id: string;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface ArticleRevisionEntry {
+  id: string;
+  actor: string;
+  summary: string;
+  savedAt: string;
+}
+
+export interface ArticleRecord {
+  id: string;
+  slug: string;
+  categorySlug: string;
+  authorMemberId?: string;
+  titleAr: string;
+  titleEn: string;
+  excerptAr: string;
+  excerptEn: string;
+  contentAr: string;
+  contentEn: string;
+  coverImageUrl?: string;
+  tags: string[];
+  readingTimeMinutes: number;
+  status: PublicationStatus;
+  scheduledPublishAt?: string | null;
+  publishedAt?: string | null;
+  seoTitleAr?: string;
+  seoTitleEn?: string;
+  seoDescriptionAr?: string;
+  seoDescriptionEn?: string;
+  ogImageUrl?: string;
+  revisions?: ArticleRevisionEntry[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DigitalProductRecord {
+  id: string;
+  slug: string;
+  category: string;
+  titleAr: string;
+  titleEn: string;
+  shortDescAr: string;
+  shortDescEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  featuresAr: string[];
+  featuresEn: string[];
+  format: string;
+  priceUSD?: number | null;
+  priceIQD?: number | null;
+  coverImageUrl?: string;
+  downloadUrl?: string;
+  isPublicDownload: boolean;
+  status: PublicationStatus;
+  displayOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DataAuditLogRecord {
+  id: string;
+  entityType: string;
+  entityId: string;
+  action: string;
+  actor: string;
+  summary: string;
+  createdAt: string;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
   category: ServiceCategoryId;
+  strategicCategoryId?: string;
   titleAr: string;
   titleEn: string;
   shortDescAr: string;
@@ -176,12 +332,23 @@ export interface ServiceItem {
   descriptionEn: string;
   icon: string;
   coverImageUrl?: string;
+  galleryUrls?: string[];
+  businessProblemsAr?: string[];
+  businessProblemsEn?: string[];
+  proposedSolutionsAr?: string[];
+  proposedSolutionsEn?: string[];
   benefitsAr: string[];
   benefitsEn: string[];
   deliverablesAr: string[];
   deliverablesEn: string[];
   processAr: string[];
   processEn: string[];
+  targetAudienceAr?: string[];
+  targetAudienceEn?: string[];
+  requirementsAr?: string[];
+  requirementsEn?: string[];
+  technologies?: string[];
+  faqs?: ServiceFaqItem[];
   estimatedDurationAr: string;
   estimatedDurationEn: string;
   pricingModel: PricingModelType;
@@ -191,11 +358,20 @@ export interface ServiceItem {
   priceMaxIQD?: number | null;
   customQuoteAvailable: boolean;
   relatedServiceIds: string[];
+  relatedProjectIds?: string[];
+  implementationStageIds?: string[];
   ctaLabelAr: string;
   ctaLabelEn: string;
+  seoTitleAr?: string;
+  seoTitleEn?: string;
+  seoDescriptionAr?: string;
+  seoDescriptionEn?: string;
+  ogImageUrl?: string;
+  publicationStatus?: PublicationStatus;
   isVisible: boolean;
   isFeatured: boolean;
   order: number;
+  updatedAt?: string;
 }
 
 export type SystemKind = 'ready_made' | 'custom';
@@ -236,16 +412,140 @@ export interface SystemProduct {
 
 export type PortfolioCategory =
   | 'websites'
+  | 'web_applications'
   | 'applications'
+  | 'erp_systems'
+  | 'crm_systems'
   | 'business_systems'
+  | 'business_automation'
+  | 'automation'
+  | 'digital_transformation'
+  | 'branding_identity'
+  | 'design'
+  | 'financial_admin_systems'
   | 'financial_projects'
   | 'administrative_solutions'
-  | 'digital_transformation'
   | 'consulting'
-  | 'design'
-  | 'automation'
   | 'data_analysis'
+  | 'other_digital_solutions'
   | 'other';
+
+export type ProjectLifecycleStatus = 'completed' | 'in_development' | 'under_maintenance';
+
+export interface ProjectWorkStage {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  descAr: string;
+  descEn: string;
+}
+
+export type ClientRelationshipType =
+  | 'permanent_client'
+  | 'business_partner'
+  | 'strategic_partner'
+  | 'service_client'
+  | 'previous_client';
+
+export type ClientRelationshipStatus = 'active' | 'paused' | 'previous';
+
+export interface PortfolioClientRecord {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  slug: string;
+  logoUrl: string;
+  businessActivityAr: string;
+  businessActivityEn: string;
+  industry: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  websiteUrl?: string;
+  relationshipType: ClientRelationshipType;
+  relationshipStatus: ClientRelationshipStatus;
+  cooperationStartDate?: string;
+  servicesDelivered: string[];
+  displayOrder: number;
+  isPublic: boolean;
+  isArchived?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BrandColorToken {
+  id: string;
+  name: string;
+  hex: string;
+  role: 'primary' | 'secondary' | 'accent' | 'neutral';
+  usage?: string;
+}
+
+export interface BrandTypographyToken {
+  id: string;
+  family: string;
+  weights: string;
+  role: string;
+  sampleText?: string;
+}
+
+export interface BrandLogoVariation {
+  id: string;
+  labelAr: string;
+  labelEn: string;
+  url: string;
+  tone: 'light' | 'dark' | 'mono';
+  format?: string;
+}
+
+export interface BrandIdentityRecord {
+  id: string;
+  clientId?: string;
+  projectId?: string;
+  brandNameAr: string;
+  brandNameEn: string;
+  slug: string;
+  primaryLogoUrl: string;
+  logoVariations: BrandLogoVariation[];
+  colorPalette: BrandColorToken[];
+  typography: BrandTypographyToken[];
+  usagePatternsAr: string;
+  usagePatternsEn: string;
+  guidelinesPdfUrl?: string;
+  mockupUrls: string[];
+  designDate?: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  displayOrder: number;
+  isPublic: boolean;
+  isArchived?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type PortfolioAssetCategory =
+  | 'logo'
+  | 'guideline'
+  | 'mockup'
+  | 'screenshot'
+  | 'source'
+  | 'archive'
+  | 'document';
+
+export interface PortfolioAssetRecord {
+  id: string;
+  clientId?: string;
+  projectId?: string;
+  brandIdentityId?: string;
+  fileName: string;
+  fileUrl: string;
+  fileType: string;
+  mimeType: string;
+  fileSizeBytes: number;
+  fileCategory: PortfolioAssetCategory;
+  visibility: 'public' | 'internal';
+  displayOrder: number;
+  createdAt: string;
+}
 
 export type PortfolioEntityType =
   | 'individual'
@@ -309,6 +609,21 @@ export interface PortfolioProject {
   isVisible: boolean;
   isFeatured: boolean;
   order: number;
+  // Extended Portfolio CMS fields (Migration 015)
+  partnerClientId?: string;
+  brandIdentityId?: string;
+  projectLifecycleStatus?: ProjectLifecycleStatus;
+  businessActivityAr?: string;
+  businessActivityEn?: string;
+  previewUrl?: string;
+  liveUrl?: string;
+  workStages?: ProjectWorkStage[];
+  isArchived?: boolean;
+  seoTitleAr?: string;
+  seoTitleEn?: string;
+  seoDescriptionAr?: string;
+  seoDescriptionEn?: string;
+  ogImageUrl?: string;
 }
 
 export type TeamWorkKind = 'achievement' | 'post' | 'project';
@@ -1288,6 +1603,9 @@ export interface PlatformPublicBootstrap {
   services: ServiceItem[];
   systems: SystemProduct[];
   portfolio: PortfolioProject[];
+  portfolioClients?: PortfolioClientRecord[];
+  brandIdentities?: BrandIdentityRecord[];
+  portfolioAssets?: PortfolioAssetRecord[]; // Sanitized: visibility === 'public' only
   pricingPackages: PricingPackage[];
   pricingSettings: PricingSettings;
   team: TeamMember[]; // Sanitized: zero private PII or private docs
@@ -1301,12 +1619,25 @@ export interface PlatformPublicBootstrap {
   dynamicForms: Partial<Record<DynamicFormId, DynamicFormConfig>>;
   cookieBannerConfig?: CookieBannerConfig;
   brandSettings?: BrandSettings;
+  serviceCategories?: StrategicServiceCategory[];
+  methodologyStages?: MethodologyStage[];
+  contentCategories?: ContentCategoryRecord[];
+  articles?: ArticleRecord[];
+  digitalProducts?: DigitalProductRecord[];
+  corporateExperience?: CorporateExperienceConfig;
   stats: {
     publishedProjectsCount: number;
     publishedLibraryCount: number;
     publishedTeamCount: number;
     activeServicesCount: number;
     publishedCoursesCount: number;
+    activeClientsCount?: number;
+    sectorsServedCount?: number;
+    systemsAndWebsitesCount?: number;
+    brandIdentitiesCount?: number;
+    publishedMethodologyCount?: number;
+    publishedArticlesCount?: number;
+    publishedProductsCount?: number;
   };
 }
 

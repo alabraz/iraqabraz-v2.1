@@ -216,23 +216,23 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
   return (
     <div className="space-y-6 text-xs">
       {/* Header Summary Card */}
-      <div className="p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#111726]/85 backdrop-blur-xl shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#0F4C81]/10 dark:bg-blue-500/15 text-[#0F4C81] dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center shrink-0">
             <ImageIcon className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">
+            <h2 className="text-base font-bold text-slate-950">
               {ar ? 'الهوية البصرية وإدارة الشعار (Branding & Identity)' : 'Branding & Identity'}
             </h2>
-            <p className="text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
+            <p className="text-slate-500 mt-0.5 max-w-2xl">
               {ar
                 ? 'تحكم مركزي في جميع نسخ شعار الأبرز مع فحص أمني للأبعاد والمحتوى، معاينة قبل الاعتماد، وإمكانية الاستعادة دون تعديل الكود أو إعادة البناء.'
                 : 'Manage every official ABRAZ logo slot with server-side validation, preview-before-approval, cache-versioning, and rollback history.'}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
+        <div className="flex items-center gap-2 text-[11px] font-mono px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
           <span>{ar ? `الإصدار النشط: v${brand.version}` : `Active Version: v${brand.version}`}</span>
         </div>
@@ -240,9 +240,9 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
 
       {/* Preview & Approve Staged Logo Modal Card */}
       {staged && (
-        <div className="p-5 rounded-2xl border-2 border-blue-500/50 bg-blue-50/70 dark:bg-blue-950/25 space-y-4">
+        <div className="p-5 rounded-2xl border-2 border-blue-500/50 bg-blue-50/70 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-slate-950 dark:text-white">
+            <h3 className="text-sm font-bold text-slate-950">
               {ar
                 ? `معاينة الشعار الجديد قبل الاعتماد (${SLOTS.find((s) => s.id === staged.slot)?.ar})`
                 : `Preview New Logo Before Approval (${SLOTS.find((s) => s.id === staged.slot)?.en})`}
@@ -267,7 +267,7 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300 font-mono">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 font-mono">
             <span>{staged.fileName}</span>
             <span>·</span>
             <span>{(staged.sizeBytes / 1024).toFixed(1)} KB</span>
@@ -291,7 +291,7 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={ar ? 'ملاحظة اختيارية للإصدار (مثلاً: شعار 2026 المعتمد)' : 'Optional release note'}
-              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
+              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white"
             />
             <button
               type="button"
@@ -314,18 +314,18 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
           return (
             <div
               key={slot.id}
-              className={`p-4 rounded-2xl border transition-all bg-white dark:bg-[#111726] flex flex-col gap-3 ${
-                activeSlot === slot.id
-                  ? 'border-[#0F4C81]/50 dark:border-blue-500/40'
-                  : 'border-slate-200/80 dark:border-white/10'
-              }`}
+              className={`p-4 rounded-2xl border transition-all bg-white flex flex-col gap-3 ${
+ activeSlot === slot.id
+ ? 'border-[#0F4C81]/50 '
+ : 'border-slate-200/80 '
+ }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-bold text-slate-950 dark:text-white text-sm">
+                  <h3 className="font-bold text-slate-950 text-sm">
                     {ar ? slot.ar : slot.en}
                   </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
                     {ar ? slot.descAr : slot.descEn}
                   </p>
                 </div>
@@ -333,10 +333,10 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
 
               <div
                 className={`h-28 rounded-xl border flex items-center justify-center p-4 ${
-                  slot.previewBg === 'dark'
-                    ? 'bg-[#070B14] border-white/10'
-                    : 'bg-slate-50 border-slate-200'
-                }`}
+ slot.previewBg === 'dark'
+ ? 'bg-[#070B14] border-white/10'
+ : 'bg-slate-50 border-slate-200'
+ }`}
               >
                 <img
                   src={versionedUrl}
@@ -349,7 +349,7 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
                 <span className="font-mono text-[10px] text-slate-400 truncate max-w-[170px]" dir="ltr">
                   {url}
                 </span>
-                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white text-[11px] font-semibold shrink-0">
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-[11px] font-semibold shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploading && activeSlot === slot.id ? '...' : ar ? 'رفع جديد' : 'Upload'}</span>
                   <input
@@ -367,9 +367,9 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
       </div>
 
       {/* Rollback History */}
-      <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111726] space-y-3">
-        <div className="flex items-center gap-2 font-bold text-sm text-slate-950 dark:text-white">
-          <History className="w-4 h-4 text-[#0F4C81] dark:text-blue-400" />
+      <div className="p-5 rounded-2xl border border-slate-200/80 bg-white space-y-3">
+        <div className="flex items-center gap-2 font-bold text-sm text-slate-950">
+          <History className="w-4 h-4 text-[#0F4C81]" />
           <span>{ar ? 'سجل إصدارات الشعار وإمكانية الاستعادة' : 'Logo Version History & Rollback'}</span>
         </div>
 
@@ -378,15 +378,15 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
             {ar ? 'لا توجد نسخ سابقة مسجلة بعد.' : 'No previous logo versions recorded yet.'}
           </p>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-white/5">
+          <div className="divide-y divide-slate-100">
             {brand.history.slice(0, 12).map((item) => (
               <div key={item.id} className="py-2.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 flex items-center justify-center p-1 shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center p-1 shrink-0">
                     <img src={item.url} alt={item.fileName} className="w-full h-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-900 dark:text-white truncate">
+                    <div className="font-semibold text-slate-900 truncate">
                       {item.fileName}{' '}
                       <span className="font-mono text-[10px] text-blue-500 ms-1">[{item.slot}]</span>
                     </div>
@@ -399,7 +399,7 @@ export const BrandingAdminPanel: React.FC<BrandingAdminPanelProps> = ({
                   type="button"
                   disabled={restoringId === item.id}
                   onClick={() => handleRestore(item.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{restoringId === item.id ? '...' : ar ? 'استعادة' : 'Restore'}</span>

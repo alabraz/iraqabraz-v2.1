@@ -51,8 +51,8 @@ const DEFAULT_CFG: CookieBannerConfig = {
     preferences: {
       titleAr: '3. التفضيلات (Preferences)',
       titleEn: '3. Preferences Cookies',
-      descriptionAr: 'تذكر اللغة والمظهر والعملة المفضلة بين الزيارات.',
-      descriptionEn: 'Remembers language, color theme, and currency across visits.',
+      descriptionAr: 'تذكر اللغة والعملة المفضلة بين الزيارات.',
+      descriptionEn: 'Remembers language and currency across visits.',
     },
     notifications_marketing: {
       titleAr: '4. التسويق والعروض (Marketing)',
@@ -133,10 +133,10 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
   return (
     <div className="space-y-6 text-xs">
       {/* Section A: Cookie Consent Banner Copy & Versioning CMS */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-5">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-slate-950 flex items-center gap-2">
               <Cookie className="w-4 h-4 text-cyan-500" />
               <span>{ar ? 'إدارة نصوص بانر ملفات الارتباط' : 'Cookie Consent Banner Copy & Versioning CMS'}</span>
             </h2>
@@ -150,7 +150,7 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
             type="button"
             disabled={savingCfg}
             onClick={handleSaveConfig}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-cyan-600 text-white font-semibold disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold disabled:opacity-60"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{savingCfg ? '...' : ar ? 'حفظ الإعدادات' : 'Save Banner Config'}</span>
@@ -160,43 +160,43 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block font-medium mb-1">{ar ? 'العنوان (عربي)' : 'Banner Title (AR)'}</label>
-            <input value={cfg.titleAr} onChange={(e) => setCfg({ ...cfg, titleAr: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+            <input value={cfg.titleAr} onChange={(e) => setCfg({ ...cfg, titleAr: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent" />
           </div>
           <div>
             <label className="block font-medium mb-1">{ar ? 'العنوان (إنجليزي)' : 'Banner Title (EN)'}</label>
-            <input value={cfg.titleEn} onChange={(e) => setCfg({ ...cfg, titleEn: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+            <input value={cfg.titleEn} onChange={(e) => setCfg({ ...cfg, titleEn: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent" />
           </div>
           <div>
             <label className="block font-medium mb-1">{ar ? 'النص التوضيحي (عربي)' : 'Banner Body (AR)'}</label>
-            <textarea rows={2} value={cfg.bodyAr} onChange={(e) => setCfg({ ...cfg, bodyAr: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+            <textarea rows={2} value={cfg.bodyAr} onChange={(e) => setCfg({ ...cfg, bodyAr: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent" />
           </div>
           <div>
             <label className="block font-medium mb-1">{ar ? 'النص التوضيحي (إنجليزي)' : 'Banner Body (EN)'}</label>
-            <textarea rows={2} value={cfg.bodyEn} onChange={(e) => setCfg({ ...cfg, bodyEn: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent" />
+            <textarea rows={2} value={cfg.bodyEn} onChange={(e) => setCfg({ ...cfg, bodyEn: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent" />
           </div>
           <div>
             <label className="block font-medium mb-1">Policy Version</label>
-            <input dir="ltr" value={cfg.policyVersion} onChange={(e) => setCfg({ ...cfg, policyVersion: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono" />
+            <input dir="ltr" value={cfg.policyVersion} onChange={(e) => setCfg({ ...cfg, policyVersion: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent font-mono" />
           </div>
           <div>
             <label className="block font-medium mb-1">{ar ? 'مدة الانتهاء (أيام)' : 'Expiration (Days)'}</label>
-            <input type="number" min={1} max={730} value={cfg.expirationDays} onChange={(e) => setCfg({ ...cfg, expirationDays: Number(e.target.value) || 180 })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-mono" />
+            <input type="number" min={1} max={730} value={cfg.expirationDays} onChange={(e) => setCfg({ ...cfg, expirationDays: Number(e.target.value) || 180 })} className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-transparent font-mono" />
           </div>
         </div>
 
         {/* Live Banner Preview */}
-        <div className="p-4 rounded-xl border border-dashed border-cyan-500/40 bg-slate-50/70 dark:bg-[#090D18] space-y-2.5">
-          <div className="text-[11px] font-mono uppercase text-cyan-600 dark:text-cyan-400">
+        <div className="p-4 rounded-xl border border-dashed border-cyan-500/40 bg-slate-50/70 space-y-2.5">
+          <div className="text-[11px] font-mono uppercase text-cyan-600">
             {ar ? 'معاينة البانر المباشرة' : 'Live Banner Preview'}
           </div>
-          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
+          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
             <div className="font-bold text-sm">{ar ? cfg.titleAr : cfg.titleEn}</div>
-            <p className="text-slate-600 dark:text-slate-300">{ar ? cfg.bodyAr : cfg.bodyEn}</p>
+            <p className="text-slate-600">{ar ? cfg.bodyAr : cfg.bodyEn}</p>
             <div className="flex flex-wrap gap-2 justify-end">
-              <span className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">
+              <span className="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold">
                 {ar ? cfg.customizeLabelAr : cfg.customizeLabelEn}
               </span>
-              <span className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">
+              <span className="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold">
                 {ar ? cfg.rejectLabelAr : cfg.rejectLabelEn}
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-cyan-600 text-white font-semibold">
@@ -208,8 +208,8 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
       </div>
 
       {/* Section B: Data Subject Privacy Requests */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-4">
-        <h2 className="text-base font-bold text-slate-950 dark:text-white flex items-center gap-2">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+        <h2 className="text-base font-bold text-slate-950 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-cyan-500" />
           <span>
             {ar ? 'طلبات حقوق البيانات والخصوصية' : 'Data Subject Privacy Requests'} ({privacyRequests.length})
@@ -217,7 +217,7 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
         </h2>
 
         {privacyRequests.length === 0 ? (
-          <div className="p-6 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400">
+          <div className="p-6 text-center rounded-xl border border-dashed border-slate-200 text-slate-400">
             {ar ? 'لا توجد طلبات وصول أو حذف بيانات حالياً.' : 'No privacy access, correction, or deletion requests submitted yet.'}
           </div>
         ) : (
@@ -225,33 +225,33 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
             {privacyRequests.map((pr) => (
               <div
                 key={pr.id}
-                className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3"
+                className="p-4 rounded-xl border border-slate-200 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-mono font-bold text-cyan-600 dark:text-cyan-400 me-2">
+                    <span className="font-mono font-bold text-cyan-600 me-2">
                       {pr.requestNumber}
                     </span>
-                    <span className="font-bold text-slate-950 dark:text-white">{pr.fullName}</span>
+                    <span className="font-bold text-slate-950">{pr.fullName}</span>
                     <span className="text-slate-400 ms-2">({pr.email})</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono uppercase text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-slate-100 font-mono uppercase text-[11px]">
                     {pr.requestType}
                   </span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300">{pr.details}</p>
+                <p className="text-slate-600">{pr.details}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     value={notesDrafts[pr.id] ?? pr.adminNotes ?? ''}
                     onChange={(e) => setNotesDrafts((d) => ({ ...d, [pr.id]: e.target.value }))}
                     placeholder={ar ? 'ملاحظات التنفيذ الإدارية...' : 'Admin fulfillment notes...'}
-                    className="flex-1 min-w-[200px] px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-transparent"
+                    className="flex-1 min-w-[200px] px-2.5 py-1.5 rounded border border-slate-200 bg-transparent"
                   />
                   <select
                     disabled={updatingReqId === pr.id}
                     value={pr.status}
                     onChange={(e) => handleUpdatePrivacyRequest(pr, e.target.value as PrivacyRequestStatus)}
-                    className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="px-2.5 py-1.5 rounded border border-slate-200 bg-white font-semibold"
                   >
                     <option value="pending">pending</option>
                     <option value="in_review">in_review</option>
@@ -266,13 +266,13 @@ export const CookiePrivacyAdminPanel: React.FC<CookiePrivacyAdminPanelProps> = (
       </div>
 
       {/* Section C: Recent Consent Audit History */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-        <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <h3 className="font-bold text-sm text-slate-950">
           {ar ? 'سجل تغييرات موافقة ملفات الارتباط' : 'Recent Consent Decision Log'} ({consentHistory.length})
         </h3>
         <div className="space-y-1.5 max-h-56 overflow-y-auto font-mono text-[11px]">
           {consentHistory.slice(0, 30).map((item) => (
-            <div key={item.id} className="p-2 rounded bg-slate-50 dark:bg-slate-900 flex flex-wrap justify-between gap-2">
+            <div key={item.id} className="p-2 rounded bg-slate-50 flex flex-wrap justify-between gap-2">
               <span>
                 {item.visitorId.slice(0, 12)} · {item.previousStatus || 'initial'} → <strong>{item.newStatus}</strong> (v{item.policyVersion})
               </span>

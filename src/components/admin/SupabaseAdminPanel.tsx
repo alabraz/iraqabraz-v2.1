@@ -111,10 +111,10 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
   }) => (
     <span
       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
-        ok
-          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900'
-          : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900'
-      }`}
+ ok
+ ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 '
+ : 'bg-amber-50 text-amber-700 border border-amber-200 '
+ }`}
     >
       {ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
       <span>{ok ? okText : noText}</span>
@@ -124,16 +124,16 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
   return (
     <div className="space-y-6 text-xs">
       {/* Header */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0F4C81]/10 dark:bg-blue-500/15 text-[#0F4C81] dark:text-blue-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center">
             <Database className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">
+            <h2 className="text-base font-bold text-slate-950">
               {ar ? 'إعدادات الربط مع Supabase (خادم Node.js)' : 'Supabase Node.js Connection & Setup'}
             </h2>
-            <p className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+            <p className="text-slate-500 font-mono text-[11px]">
               {d?.url || 'https://ljkdcaxrrssjclzowfog.supabase.co'}
             </p>
           </div>
@@ -144,7 +144,7 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
             type="button"
             disabled={loading}
             onClick={loadDiagnostics}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50 disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{ar ? 'فحص الاتصال' : 'Test Connection'}</span>
@@ -154,7 +154,7 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
             type="button"
             disabled={migrating || !d?.hasSecretKey || !d?.schemaReady}
             onClick={handleApplyMigration}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] dark:bg-blue-600 hover:bg-[#0F4C81] text-white font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white font-semibold disabled:opacity-50"
           >
             <UploadCloud className="w-3.5 h-3.5" />
             <span>
@@ -172,9 +172,9 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
 
       {/* Node.js Environment Variables & Reachability */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-          <div className="flex items-center gap-2 font-bold text-sm text-slate-950 dark:text-white">
-            <Server className="w-4 h-4 text-[#0F4C81] dark:text-blue-400" />
+        <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
+          <div className="flex items-center gap-2 font-bold text-sm text-slate-950">
+            <Server className="w-4 h-4 text-[#0F4C81]" />
             <span>{ar ? 'حالة متغيرات بيئة Node.js' : 'Node.js Server Environment Variables'}</span>
           </div>
 
@@ -205,16 +205,16 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
             {ar
               ? 'لأمان المنصة، لا يتم إدخال المفتاح السري من المتصفح أبداً. أضف SUPABASE_SECRET_KEY (أو SUPABASE_SERVICE_ROLE_KEY) في إعدادات الأسرار (Settings -> Secrets) أو ملف .env على الخادم.'
               : 'For security, server secret keys are never entered in browser forms. Configure SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY) in Settings -> Secrets or server .env.'}
           </p>
         </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-          <div className="flex items-center gap-2 font-bold text-sm text-slate-950 dark:text-white">
-            <Database className="w-4 h-4 text-[#0F4C81] dark:text-blue-400" />
+        <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
+          <div className="flex items-center gap-2 font-bold text-sm text-slate-950">
+            <Database className="w-4 h-4 text-[#0F4C81]" />
             <span>{ar ? 'حالة الاتصال والجداول والتخزين' : 'Live Connectivity, Schema & Buckets'}</span>
           </div>
 
@@ -262,7 +262,7 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
           </div>
 
           {d?.error && (
-            <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 font-mono text-[11px]">
+            <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono text-[11px]">
               {d.error}
             </div>
           )}
@@ -270,11 +270,11 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
       </div>
 
       {/* Step-by-Step Guide */}
-      <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-        <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
+        <h3 className="font-bold text-sm text-slate-950">
           {ar ? 'خطوات تفعيل الربط الكامل مع Supabase' : 'Step-by-Step Supabase Activation Guide'}
         </h3>
-        <ol className="list-decimal list-inside space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <ol className="list-decimal list-inside space-y-2 text-slate-600 leading-relaxed">
           <li>
             {ar
               ? 'في لوحة تحكم Supabase -> SQL Editor، نفّذ ملفات التأسيس بالترتيب من 001 إلى 011_single_super_admin_auth_lockdown.sql.'
@@ -296,34 +296,34 @@ export const SupabaseAdminPanel: React.FC<SupabaseAdminPanelProps> = ({
       {/* Tables & Dry-Run Inspection */}
       {dry && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-            <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+          <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
+            <h3 className="font-bold text-sm text-slate-950">
               {ar ? 'السجلات الجاهزة للترحيل (من الخادم الحالي)' : 'Local Records Ready for Migration'}
             </h3>
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               {Object.entries(dry.existingRecordsFound).map(([k, v]) => (
                 <div
                   key={k}
-                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800"
+                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 border border-slate-100"
                 >
-                  <span className="font-mono text-slate-600 dark:text-slate-300">{k}</span>
+                  <span className="font-mono text-slate-600">{k}</span>
                   <span className="font-bold tabular-nums">{v}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] space-y-3">
-            <h3 className="font-bold text-sm text-slate-950 dark:text-white">
+          <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-3">
+            <h3 className="font-bold text-sm text-slate-950">
               {ar ? 'عدد الصفوف الحية داخل Supabase' : 'Live Row Counts in Supabase Tables'}
             </h3>
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               {Object.entries(d?.tables || {}).map(([tableName, count]) => (
                 <div
                   key={tableName}
-                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800"
+                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 border border-slate-100"
                 >
-                  <span className="font-mono text-slate-600 dark:text-slate-300">{tableName}</span>
+                  <span className="font-mono text-slate-600">{tableName}</span>
                   <span className="font-bold tabular-nums">
                     {count === null ? '—' : count}
                   </span>
