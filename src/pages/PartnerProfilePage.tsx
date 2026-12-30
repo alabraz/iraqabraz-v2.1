@@ -27,6 +27,8 @@ import {
   RELATIONSHIP_TYPE_LABELS,
 } from '../utils/portfolioLabels';
 import { formatBytes } from '../utils/fileUpload';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
 
 export const PartnerProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, data, navigate } = usePlatform();
@@ -179,6 +181,17 @@ export const PartnerProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
                 </a>
               </div>
             )}
+
+            <ContentSocialIcons
+              links={data.contentSocialLinks}
+              entityType="partner"
+              entityId={partner.id}
+              lang={lang}
+              showSectionHeading
+              headingAr="الحسابات والروابط الرسمية"
+              headingEn="Official Channels"
+              className="pt-1"
+            />
           </div>
         </div>
       </RevealSection>
@@ -356,10 +369,22 @@ export const PartnerProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
             </p>
             <button
               type="button"
-              onClick={() => navigate(`/request-service?project=${encodeURIComponent(ar ? partner.nameAr : partner.nameEn || partner.nameAr)}`)}
+              onClick={() => {
+                const pName = ar ? partner.nameAr : partner.nameEn || partner.nameAr;
+                navigate(
+                  createServiceRequestUrl({
+                    sourceType: 'partner',
+                    sourceId: partner.id,
+                    partnerId: partner.id,
+                    partnerName: pName,
+                    intent: 'similar_project',
+                    label: pName,
+                  })
+                );
+              }}
               className="w-full py-2.5 px-4 rounded-xl bg-[#0F294A] text-white text-xs font-semibold hover:bg-[#0F4C81] transition-colors"
             >
-              {ar ? 'اطلب خدمة الآن' : 'Request a Service'}
+              {ar ? 'أريد خدمة مشابهة / مشروع مشابه' : 'Request Similar Service / Project'}
             </button>
           </div>
         </aside>

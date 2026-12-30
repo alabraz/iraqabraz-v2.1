@@ -276,7 +276,11 @@ export const PricingPage: React.FC = () => {
                 </MagneticButton>
                 <button
                   type="button"
-                  onClick={() => navigate('/request-service')}
+                  onClick={() =>
+                    navigate(
+                      `/request-service?source_type=pricing&source_id=${encodeURIComponent(pkg.id)}&intent=quote_request&label=${encodeURIComponent(ar ? pkg.nameAr : pkg.nameEn)}`
+                    )
+                  }
                   className="w-full text-center text-[11px] font-medium text-slate-500 hover:text-[#0F4C81] py-1"
                 >
                   {ar ? 'أو افتح نموذج طلب الخدمة التفصيلي' : 'Or open detailed Service Request wizard'}

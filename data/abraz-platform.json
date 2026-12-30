@@ -2341,6 +2341,28 @@
   "notifications": [
     {
       "type": "service_request",
+      "titleAr": "طلب جديد (REQ-20261230-0B1E): التصميم والهوية البصرية وتجربة المستخدم",
+      "titleEn": "New Request (REQ-20261230-0B1E): التصميم والهوية البصرية وتجربة المستخدم",
+      "bodyAr": "من E2E اختبار حقيقي (07809858673)",
+      "bodyEn": "Submitted by E2E اختبار حقيقي (07809858673)",
+      "targetTab": "unified_requests",
+      "id": "notif-1798600578363-b47c77",
+      "isRead": false,
+      "createdAt": "2026-12-30T03:16:18.363Z"
+    },
+    {
+      "type": "service_request",
+      "titleAr": "طلب جديد (REQ-20261230-BE8D): web",
+      "titleEn": "New Request (REQ-20261230-BE8D): web",
+      "bodyAr": "من Smoke Test User (اختبار شركة)",
+      "bodyEn": "Submitted by Smoke Test User (اختبار شركة)",
+      "targetTab": "unified_requests",
+      "id": "notif-1798600536913-10ed52",
+      "isRead": false,
+      "createdAt": "2026-12-30T03:15:36.913Z"
+    },
+    {
+      "type": "service_request",
       "titleAr": "طلب خدمة جديد: websites",
       "titleEn": "New Service Request: websites",
       "bodyAr": "من محمد (عمر)",
@@ -2625,6 +2647,18 @@
   "teamWorks": [],
   "consentRecords": [
     {
+      "visitorId": "vis-my9kbqae-zqqqek",
+      "necessary": true,
+      "analytics": false,
+      "preferences": false,
+      "notifications_marketing": false,
+      "geolocationOptIn": false,
+      "consentStatus": "rejected_non_essential",
+      "consentedAt": "2026-12-30T03:15:55.759Z",
+      "policyVersion": "2026.12",
+      "updatedAt": "2026-12-30T03:15:55.759Z"
+    },
+    {
       "visitorId": "vis-my69dn8u-33hjfd",
       "necessary": true,
       "analytics": false,
@@ -2736,6 +2770,21 @@
     }
   ],
   "consentHistory": [
+    {
+      "id": "ch-1798600555760-abbd",
+      "visitorId": "vis-my9kbqae-zqqqek",
+      "previousStatus": null,
+      "newStatus": "rejected_non_essential",
+      "categories": {
+        "necessary": true,
+        "analytics": false,
+        "preferences": false,
+        "notifications_marketing": false,
+        "geolocationOptIn": false
+      },
+      "policyVersion": "2026.12",
+      "timestamp": "2026-12-30T03:15:55.759Z"
+    },
     {
       "id": "ch-1798400763693-84de",
       "visitorId": "vis-my69dn8u-33hjfd",
@@ -5354,5 +5403,86 @@
       "secondaryButtonEn": "Contact ABRAZ"
     },
     "updatedAt": "2026-12-27T00:00:00.000Z"
-  }
+  },
+  "contentSocialLinks": [
+    {
+      "id": "csl-proj-prj-abraz-platform-0",
+      "entityType": "project",
+      "entityId": "prj-abraz-platform",
+      "platform": "website",
+      "url": "https://iraqabraz.com/",
+      "label": "الموقع المباشر",
+      "linkKind": "website",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    },
+    {
+      "id": "csl-team-tm-muhamad-alabraz-0",
+      "entityType": "team_member",
+      "entityId": "tm-muhamad-alabraz",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/alabraz11/",
+      "label": "LinkedIn",
+      "linkKind": "social",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    },
+    {
+      "id": "csl-team-tm-tamara-naseer-0",
+      "entityType": "team_member",
+      "entityId": "tm-tamara-naseer",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/tamara-nasser-05976a200/",
+      "label": "LinkedIn",
+      "linkKind": "social",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    },
+    {
+      "id": "csl-team-tm-ahmed-alameen-0",
+      "entityType": "team_member",
+      "entityId": "tm-ahmed-alameen",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/eng-ahmed-alameen-mba-885b3318b/",
+      "label": "LinkedIn",
+      "linkKind": "social",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    },
+    {
+      "id": "csl-team-tm-tuqa-hurmuzi-0",
+      "entityType": "team_member",
+      "entityId": "tm-tuqa-hurmuzi",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/tuqa-hurmuzi-255070201/",
+      "label": "LinkedIn",
+      "linkKind": "social",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    },
+    {
+      "id": "csl-team-tm-mina-tawfiq-0",
+      "entityType": "team_member",
+      "entityId": "tm-mina-tawfiq",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/mina-tawfik-508592325/",
+      "label": "LinkedIn",
+      "linkKind": "social",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-12-30T03:14:54.997Z",
+      "updatedAt": "2026-12-30T03:14:54.997Z"
+    }
+  ],
+  "adminNotifications": []
 }

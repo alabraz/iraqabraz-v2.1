@@ -1654,8 +1654,42 @@ export const AdminPage: React.FC = () => {
                 token={authToken}
                 initialPlatforms={overview.socialPlatforms || []}
                 initialCompany={overview.company}
+                contentEntities={{
+                  project: (overview.portfolio || []).map((p) => ({
+                    id: p.id,
+                    label: lang === 'ar' ? p.titleAr : p.titleEn || p.titleAr,
+                  })),
+                  partner: (overview.portfolioClients || []).map((c) => ({
+                    id: c.id,
+                    label: lang === 'ar' ? c.nameAr : c.nameEn || c.nameAr,
+                  })),
+                  article: (overview.articles || []).map((a) => ({
+                    id: a.id,
+                    label: lang === 'ar' ? a.titleAr : a.titleEn || a.titleAr,
+                  })),
+                  service: (overview.services || []).map((s) => ({
+                    id: s.id,
+                    label: lang === 'ar' ? s.titleAr : s.titleEn || s.titleAr,
+                  })),
+                  team_member: (overview.team || []).map((m) => ({
+                    id: m.id,
+                    label: lang === 'ar' ? m.nameAr : m.nameEn || m.nameAr,
+                  })),
+                  post: (overview.teamWorks || []).map((w) => ({
+                    id: w.id,
+                    label: lang === 'ar' ? w.titleAr : w.titleEn || w.titleAr,
+                  })),
+                  reel: (overview.articles || []).map((a) => ({
+                    id: a.id,
+                    label: lang === 'ar' ? a.titleAr : a.titleEn || a.titleAr,
+                  })),
+                }}
                 onSaved={(socialPlatforms, company) => {
                   setOverview((p) => (p ? { ...p, socialPlatforms, company } : p));
+                  refreshPublicData();
+                }}
+                onContentLinksSaved={() => {
+                  fetchOverview();
                   refreshPublicData();
                 }}
                 showToast={showToast}

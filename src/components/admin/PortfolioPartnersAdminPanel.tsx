@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { adminFetch } from './adminTypes';
+import { ContentSocialLinksEditor } from './ContentSocialLinksEditor';
 import { GlassPillSelect } from '../ui/GlassPillSelect';
 import { formatBytes } from '../../utils/fileUpload';
 import {
@@ -1660,6 +1661,17 @@ export const PortfolioPartnersAdminPanel: React.FC<PortfolioPartnersAdminPanelPr
               </label>
             </div>
 
+            {editingProject.id && (
+              <ContentSocialLinksEditor
+                token={token}
+                entityType="project"
+                entityId={editingProject.id}
+                lang={lang}
+                showToast={showToast}
+                onSaved={() => onChanged()}
+              />
+            )}
+
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button type="button" onClick={() => setEditingProject(null)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-slate-600">
                 {ar ? 'إلغاء' : 'Cancel'}
@@ -1795,6 +1807,17 @@ export const PortfolioPartnersAdminPanel: React.FC<PortfolioPartnersAdminPanelPr
               <input type="checkbox" checked={Boolean(editingClient.isPublic)} onChange={(e) => setEditingClient((p) => ({ ...p, isPublic: e.target.checked }))} />
               {ar ? 'إظهار في جدار الشركاء العام' : 'Show on public Logo Wall'}
             </label>
+
+            {editingClient.id && (
+              <ContentSocialLinksEditor
+                token={token}
+                entityType="partner"
+                entityId={editingClient.id}
+                lang={lang}
+                showToast={showToast}
+                onSaved={() => onChanged()}
+              />
+            )}
 
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button type="button" onClick={() => setEditingClient(null)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-slate-600">

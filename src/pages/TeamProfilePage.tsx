@@ -19,6 +19,13 @@ import { MediaImage } from '../components/MediaImage';
 import { SocialPlatformIcon } from '../components/SocialPlatformIcon';
 import { formatBytes } from '../utils/fileUpload';
 import { ParallaxMediaFrame, RevealSection } from '../components/MotionPrimitives';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
+import {
+  getPublicEntitySocialLinks,
+  normalizeSocialPlatform,
+  validateAndNormalizeExternalUrl,
+  type ContentSocialLinkRecord,
+} from '../utils/contentSocialLinks';
 
 export const TeamProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, data, navigate } = usePlatform();
@@ -58,9 +65,29 @@ export const TeamProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
   const memberWorks = (data.teamWorks || [])
     .filter((w) => w.memberId === member.id && w.isVisible)
     .sort((a, b) => (a.order || 0) - (b.order || 0));
-  const orderedSocialLinks = [...(member.socialLinks || [])]
-    .filter((s) => s.isVisible !== false && s.url)
-    .sort((a, b) => (a.order || 0) - (b.order || 0));
+  const centralizedTeamLinks = getPublicEntitySocialLinks(
+    data.contentSocialLinks,
+    'team_member',
+    member.id
+  );
+  const mappedFallbackLinks: ContentSocialLinkRecord[] = (member.socialLinks || [])
+    .filter((s) => s.isVisible !== false && validateAndNormalizeExternalUrl(s.url).valid)
+    .sort((a, b) => (a.order || 0) - (b.order || 0))
+    .map((s, idx) => ({
+      id: s.id || `legacy-${idx}`,
+      entityType: 'team_member' as const,
+      entityId: member.id,
+      platform: normalizeSocialPlatform(s.platform || s.icon),
+      url: validateAndNormalizeExternalUrl(s.url).url,
+      label: s.label || '',
+      linkKind: 'social' as const,
+      displayOrder: idx,
+      isActive: true,
+      createdAt: '',
+      updatedAt: '',
+    }));
+  const effectiveTeamLinks =
+    centralizedTeamLinks.length > 0 ? centralizedTeamLinks : mappedFallbackLinks;
   const relatedMembers = data.team.filter((m) => m.id !== member.id).slice(0, 3);
 
   const groupedSkills = member.skills.reduce<Record<string, typeof member.skills>>((acc, sk) => {
@@ -122,20 +149,13 @@ export const TeamProfilePage: React.FC<{ slug: string }> = ({ slug }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {orderedSocialLinks.map((soc) => (
-              <a
-                key={soc.id}
-                href={soc.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
-              >
-                <SocialPlatformIcon platform={soc.icon || soc.platform} className="w-4 h-4 text-[#0F4C81]" />
-                <span>{soc.label || soc.platform}</span>
-              </a>
-            ))}
-          </div>
+          <ContentSocialIcons
+            links={effectiveTeamLinks}
+            entityType="team_member"
+            entityId={member.id}
+            lang={lang}
+            className="shrink-0"
+          />
         </div>
       </RevealSection>
 

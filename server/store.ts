@@ -58,7 +58,13 @@ import type {
   ArticleRecord,
   DigitalProductRecord,
   DataAuditLogRecord,
+  ContentSocialLinkRecord,
 } from '../src/types/platform.ts';
+import {
+  normalizeSocialPlatform,
+  validateAndNormalizeExternalUrl,
+  dedupeContentSocialLinks,
+} from '../src/utils/contentSocialLinks.ts';
 import { computePortfolioStats } from '../src/utils/portfolioMath.ts';
 import type { CorporateExperienceConfig } from '../src/types/corporateExperience.ts';
 import {
@@ -142,6 +148,7 @@ export interface PlatformDatabase {
   pushSubscriptions: PushSubscriptionRecord[];
   clientNotifications: ClientNotificationItem[];
   socialPlatforms: SocialPlatformDefinition[];
+  contentSocialLinks: ContentSocialLinkRecord[];
   dynamicForms: Record<DynamicFormId, DynamicFormConfig>;
   documentTemplate: DocumentPrintTemplateConfig;
   brandSettings: BrandSettings;
@@ -773,6 +780,7 @@ function createInitialDatabase(): PlatformDatabase {
     pushSubscriptions: [],
     clientNotifications: [],
     socialPlatforms: createDefaultSocialPlatforms(),
+    contentSocialLinks: [],
     dynamicForms: createDefaultDynamicForms(),
     documentTemplate: createDefaultDocumentTemplate(),
     brandSettings: createDefaultBrandSettings(),
@@ -939,6 +947,75 @@ function migrateDatabase(db: PlatformDatabase): boolean {
   }
   if (!Array.isArray(db.socialPlatforms) || db.socialPlatforms.length === 0) {
     db.socialPlatforms = createDefaultSocialPlatforms();
+    dirty = true;
+  }
+  if (!Array.isArray(db.contentSocialLinks)) {
+    const now = new Date().toISOString();
+    const migrated: ContentSocialLinkRecord[] = [];
+    for (const proj of db.portfolio || []) {
+      const candidates: Array<{ platform: string; url: string; label?: string; kind: ContentSocialLinkRecord['linkKind'] }> = [];
+      if (proj.liveUrl) candidates.push({ platform: 'website', url: proj.liveUrl, label: 'الموقع المباشر', kind: 'website' });
+      for (const lnk of proj.entityLinks || []) {
+        candidates.push({ platform: normalizeSocialPlatform(lnk.label || lnk.url), url: lnk.url, label: lnk.label, kind: 'project_showcase' });
+      }
+      candidates.forEach((c, idx) => {
+        const res = validateAndNormalizeExternalUrl(c.url);
+        if (!res.valid) return;
+        migrated.push({
+          id: `csl-proj-${proj.id}-${idx}`,
+          entityType: 'project',
+          entityId: proj.id,
+          platform: normalizeSocialPlatform(c.platform),
+          url: res.url,
+          label: c.label || '',
+          linkKind: c.kind,
+          displayOrder: idx,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now,
+        });
+      });
+    }
+    for (const partner of db.portfolioClients || []) {
+      if (partner.websiteUrl) {
+        const res = validateAndNormalizeExternalUrl(partner.websiteUrl);
+        if (res.valid) {
+          migrated.push({
+            id: `csl-partner-${partner.id}-0`,
+            entityType: 'partner',
+            entityId: partner.id,
+            platform: 'website',
+            url: res.url,
+            label: 'الموقع الرسمي',
+            linkKind: 'website',
+            displayOrder: 0,
+            isActive: true,
+            createdAt: now,
+            updatedAt: now,
+          });
+        }
+      }
+    }
+    for (const member of db.team || []) {
+      (member.socialLinks || []).forEach((sl, idx) => {
+        const res = validateAndNormalizeExternalUrl(sl.url);
+        if (!res.valid) return;
+        migrated.push({
+          id: `csl-team-${member.id}-${idx}`,
+          entityType: 'team_member',
+          entityId: member.id,
+          platform: normalizeSocialPlatform(sl.platform || sl.icon),
+          url: res.url,
+          label: sl.label || '',
+          linkKind: 'social',
+          displayOrder: idx,
+          isActive: sl.isVisible !== false,
+          createdAt: now,
+          updatedAt: now,
+        });
+      });
+    }
+    db.contentSocialLinks = dedupeContentSocialLinks(migrated);
     dirty = true;
   }
   if (!db.dynamicForms || typeof db.dynamicForms !== 'object') {
@@ -1940,6 +2017,9 @@ export function buildPublicBootstrap(db: PlatformDatabase): PlatformPublicBootst
     testimonials: visibleTestimonials,
     paymentMethods: enabledPaymentMethods,
     socialPlatforms: (db.socialPlatforms || []).filter((sp) => sp.isActive).sort((a, b) => a.order - b.order),
+    contentSocialLinks: (db.contentSocialLinks || [])
+      .filter((lnk) => lnk.isActive && validateAndNormalizeExternalUrl(lnk.url).valid)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
     dynamicForms: db.dynamicForms || createDefaultDynamicForms(),
     cookieBannerConfig: db.cookieBannerConfig || createDefaultCookieBannerConfig(),
     brandSettings: db.brandSettings || createDefaultBrandSettings(),

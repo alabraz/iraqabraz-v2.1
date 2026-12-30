@@ -600,7 +600,8 @@ export async function runSupabaseMigration(options: { apply?: boolean } = {}): P
     );
 
     for (const r of db.serviceRequests) {
-      const normalizedEmail = r.customer.email.trim().toLowerCase();
+      const normalizedEmail = (r.customer.email || '').trim().toLowerCase();
+      if (!normalizedEmail) continue;
       const dedupeKey = `${normalizedEmail}::${new Date(r.createdAt).toISOString()}`;
       if (seen.has(dedupeKey)) continue;
 

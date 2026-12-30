@@ -9,13 +9,26 @@ import type {
 } from '../../types/platform';
 import { adminFetch } from './adminTypes';
 import { SocialPlatformIcon } from '../SocialPlatformIcon';
+import { ContentSocialLinksEditor } from './ContentSocialLinksEditor';
+import {
+  CONTENT_SOCIAL_ENTITY_LABELS,
+  CONTENT_SOCIAL_ENTITY_TYPES,
+  type ContentSocialEntityType,
+} from '../../utils/contentSocialLinks';
+
+interface EntityOption {
+  id: string;
+  label: string;
+}
 
 interface SocialMediaAdminPanelProps {
   lang: Language;
   token: string;
   initialPlatforms: SocialPlatformDefinition[];
   initialCompany: CompanyInfo;
+  contentEntities?: Partial<Record<ContentSocialEntityType, EntityOption[]>>;
   onSaved: (platforms: SocialPlatformDefinition[], company: CompanyInfo) => void;
+  onContentLinksSaved?: () => void;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
 
@@ -32,7 +45,9 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
   token,
   initialPlatforms,
   initialCompany,
+  contentEntities,
   onSaved,
+  onContentLinksSaved,
   showToast,
 }) => {
   const ar = lang === 'ar';
@@ -40,6 +55,19 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
   const [company, setCompany] = useState<CompanyInfo>(initialCompany);
   const [savingPlatforms, setSavingPlatforms] = useState(false);
   const [savingCompany, setSavingCompany] = useState(false);
+  const [selectedEntityType, setSelectedEntityType] = useState<ContentSocialEntityType>('project');
+  const [selectedEntityId, setSelectedEntityId] = useState<string>('');
+
+  const availableEntities = contentEntities?.[selectedEntityType] || [];
+  useEffect(() => {
+    if (availableEntities.length === 0) {
+      setSelectedEntityId('');
+      return;
+    }
+    if (!availableEntities.some((item) => item.id === selectedEntityId)) {
+      setSelectedEntityId(availableEntities[0].id);
+    }
+  }, [selectedEntityType, availableEntities, selectedEntityId]);
 
   useEffect(() => {
     setPlatforms(initialPlatforms);
@@ -459,6 +487,74 @@ export const SocialMediaAdminPanel: React.FC<SocialMediaAdminPanelProps> = ({
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Section C: Unified Centralized Content Social & External Links Manager */}
+      <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-base font-bold text-slate-950">
+            {ar
+              ? 'إدارة الروابط الخارجية والاجتماعية للمحتوى (موحّدة)'
+              : 'Centralized Content Social & External Links'}
+          </h2>
+          <p className="text-slate-500">
+            {ar
+              ? 'اربط أي مقال، منشور، مشروع، شريك، خدمة، عضو فريق أو Reel بروابطه الخارجية لتظهر للزوار كأيقونات فقط.'
+              : 'Attach external & social links to any article, post, project, partner, service, team member, or reel.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label className="space-y-1">
+            <span className="font-semibold text-slate-700">
+              {ar ? 'نوع المحتوى' : 'Content Type'}
+            </span>
+            <select
+              value={selectedEntityType}
+              onChange={(e) => setSelectedEntityType(e.target.value as ContentSocialEntityType)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs"
+            >
+              {CONTENT_SOCIAL_ENTITY_TYPES.map((et) => (
+                <option key={et} value={et}>
+                  {ar ? CONTENT_SOCIAL_ENTITY_LABELS[et].ar : CONTENT_SOCIAL_ENTITY_LABELS[et].en}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="font-semibold text-slate-700">
+              {ar ? 'اختر العنصر' : 'Select Item'}
+            </span>
+            <select
+              value={selectedEntityId}
+              onChange={(e) => setSelectedEntityId(e.target.value)}
+              disabled={availableEntities.length === 0}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs disabled:opacity-50"
+            >
+              {availableEntities.length === 0 ? (
+                <option value="">{ar ? 'لا توجد عناصر متاحة' : 'No items available'}</option>
+              ) : (
+                availableEntities.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))
+              )}
+            </select>
+          </label>
+        </div>
+
+        {selectedEntityId && (
+          <ContentSocialLinksEditor
+            token={token}
+            entityType={selectedEntityType}
+            entityId={selectedEntityId}
+            lang={lang}
+            onSaved={() => onContentLinksSaved?.()}
+            showToast={showToast}
+          />
+        )}
       </div>
     </div>
   );

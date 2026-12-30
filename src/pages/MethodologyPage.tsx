@@ -122,7 +122,7 @@ export const MethodologyPage: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={() => navigate('/request-service')}
+            onClick={() => navigate('/request-service?source_type=methodology&intent=service_inquiry')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F294A] hover:bg-[#0F4C81] text-white text-sm font-semibold shrink-0 transition-colors"
           >
             <span>{ar ? 'اطلب خدمة الآن' : 'Request Service'}</span>

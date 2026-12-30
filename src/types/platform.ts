@@ -1,4 +1,17 @@
 import type { CorporateExperienceConfig } from './corporateExperience';
+import type { ContentSocialLinkRecord } from '../utils/contentSocialLinks';
+import type {
+  ServiceRequestSourceType,
+  ServiceRequestIntent,
+} from '../utils/serviceRequestRouting';
+
+export type {
+  ContentSocialEntityType,
+  ContentSocialPlatform,
+  ContentSocialLinkKind,
+  ContentSocialLinkRecord,
+} from '../utils/contentSocialLinks';
+export type { ServiceRequestSourceType, ServiceRequestIntent } from '../utils/serviceRequestRouting';
 
 export type Language = 'ar' | 'en';
 export type Currency = 'IQD' | 'USD';
@@ -1240,19 +1253,21 @@ export type ServiceRequestStatus = 'new' | 'in_review' | 'quoted' | 'in_progress
 
 export interface ServiceRequestRecord {
   id: string;
+  requestNumber?: string;
   clientId?: string;
   customer: {
     fullName: string;
     companyName?: string;
     phone: string;
     whatsapp: string;
-    email: string;
+    email?: string;
     country: string;
     city: string;
     address?: string;
     gender?: ClientGender;
     dateOfBirth?: string;
     preferredContact: 'whatsapp' | 'email' | 'phone';
+    businessActivity?: string;
     websiteUrl?: string;
     instagramUrl?: string;
     xUrl?: string;
@@ -1263,6 +1278,19 @@ export interface ServiceRequestRecord {
   };
   serviceCategory: string;
   serviceId?: string;
+  serviceNameSnapshot?: string;
+  projectId?: string;
+  projectNameSnapshot?: string;
+  partnerId?: string;
+  partnerNameSnapshot?: string;
+  sourceType?: ServiceRequestSourceType;
+  sourceId?: string;
+  sourceLabelSnapshot?: string;
+  requestIntent?: ServiceRequestIntent;
+  businessActivity?: string;
+  expectedBudget?: string;
+  additionalNotes?: string;
+  idempotencyKey?: string;
   dynamicDetails: Record<string, string | string[] | boolean>;
   attachmentUrls: string[];
   voiceMessages?: VoiceMessageAttachment[];
@@ -1616,6 +1644,7 @@ export interface PlatformPublicBootstrap {
   testimonials: TestimonialItem[];
   paymentMethods: PaymentMethodConfig[]; // Enabled QR payment methods only
   socialPlatforms: SocialPlatformDefinition[]; // Expandable global social platform registry
+  contentSocialLinks?: ContentSocialLinkRecord[]; // Active-only centralized content social/external links
   dynamicForms: Partial<Record<DynamicFormId, DynamicFormConfig>>;
   cookieBannerConfig?: CookieBannerConfig;
   brandSettings?: BrandSettings;

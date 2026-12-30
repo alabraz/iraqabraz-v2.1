@@ -18,6 +18,8 @@ import { applyPageSeo } from '../utils/seo';
 import { MediaImage } from '../components/MediaImage';
 import { RevealSection } from '../components/MotionPrimitives';
 import type { MethodologyStage, PortfolioProject, ServiceItem } from '../types/platform';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
 
 interface ServiceDetailResponse {
   service: ServiceItem;
@@ -160,7 +162,17 @@ export const ServiceDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
   const handleRequest = () => {
     setPreselectedService(srv.category);
-    navigate(`/request-service?service=${encodeURIComponent(srv.slug)}`);
+    navigate(
+      createServiceRequestUrl({
+        sourceType: 'service',
+        sourceId: srv.id,
+        serviceId: srv.id,
+        serviceSlug: srv.slug,
+        serviceCategory: srv.category,
+        intent: 'service_inquiry',
+        label: ar ? srv.titleAr : srv.titleEn,
+      })
+    );
   };
 
   return (
@@ -214,6 +226,14 @@ export const ServiceDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   <span>{ar ? 'منهجية التنفيذ' : 'Execution Methodology'}</span>
                 </button>
               </div>
+
+              <ContentSocialIcons
+                links={data?.contentSocialLinks}
+                entityType="service"
+                entityId={srv.id}
+                lang={lang}
+                className="pt-1"
+              />
             </div>
 
             <aside className="lg:col-span-4 w-full rounded-2xl border border-slate-200 bg-[#F6F9FD] p-6 space-y-4">

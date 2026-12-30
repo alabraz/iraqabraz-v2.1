@@ -142,7 +142,7 @@ export const AboutPage: React.FC = () => {
         </div>
         <MagneticButton
           type="button"
-          onClick={() => navigate('/request-service')}
+          onClick={() => navigate('/request-service?source_type=about&intent=service_inquiry')}
           className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-sm font-semibold whitespace-nowrap"
         >
           <span>{t(UI_TEXT.actions.requestService, lang)}</span>

@@ -274,7 +274,7 @@ export const ContactPage: React.FC = () => {
             </p>
             <MagneticButton
               type="button"
-              onClick={() => navigate('/request-service')}
+              onClick={() => navigate('/request-service?source_type=contact&intent=service_inquiry')}
               className="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-xs font-semibold"
             >
               {t(UI_TEXT.actions.requestService, lang)}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BookOpen, Package, Plus, Save, Trash2, X } from 'lucide-react';
 import { adminFetch } from './adminTypes';
 import { GlassPillSelect } from '../ui/GlassPillSelect';
+import { ContentSocialLinksEditor } from './ContentSocialLinksEditor';
 import type { ArticleRecord, ContentCategoryRecord, DigitalProductRecord, PublicationStatus } from '../../types/platform';
 
 interface InsightsProductsAdminPanelProps {
@@ -340,6 +341,18 @@ export const InsightsProductsAdminPanel: React.FC<InsightsProductsAdminPanelProp
                 />
               </label>
             </div>
+            {editingArticle.id && (
+              <ContentSocialLinksEditor
+                token={token}
+                entityType="article"
+                entityId={editingArticle.id}
+                lang={lang}
+                showToast={showToast}
+                onSaved={() => {
+                  void onRefresh();
+                }}
+              />
+            )}
             <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
               <button type="button" onClick={() => setEditingArticle(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
                 {ar ? 'إلغاء' : 'Cancel'}

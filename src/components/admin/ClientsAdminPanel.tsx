@@ -184,7 +184,7 @@ export const ClientsAdminPanel: React.FC<ClientsAdminPanelProps> = ({
     if (!selected) return [];
     const emailLower = selected.email.toLowerCase();
     return serviceRequests.filter(
-      (r) => r.clientId === selected.id || r.customer.email.toLowerCase() === emailLower
+      (r) => r.clientId === selected.id || (r.customer.email || '').toLowerCase() === emailLower
     );
   }, [selected, serviceRequests]);
 

@@ -448,31 +448,35 @@ export function normalizeSubmissionData(
       { key: 'whatsappChannelUrl', label: ar ? 'قناة واتساب' : 'WhatsApp Channel', value: r.customer.whatsappChannelUrl || '', isLink: true },
     ].filter((row) => Boolean(row.value));
 
+    const customerRows: StructuredFieldRow[] = [
+      { key: 'fullName', label: ar ? 'الاسم الكامل' : 'Full Name', value: r.customer.fullName },
+      ...(r.customer.companyName
+        ? [{ key: 'companyName', label: ar ? 'الشركة / المؤسسة' : 'Company', value: r.customer.companyName }]
+        : []),
+      ...(r.customer.email
+        ? [{ key: 'email', label: ar ? 'البريد الإلكتروني' : 'Email', value: r.customer.email }]
+        : []),
+      { key: 'phone', label: ar ? 'الهاتف' : 'Phone', value: r.customer.phone },
+      ...(r.customer.whatsapp
+        ? [{ key: 'whatsapp', label: ar ? 'واتساب' : 'WhatsApp', value: r.customer.whatsapp }]
+        : []),
+      {
+        key: 'location',
+        label: ar ? 'المدينة والدولة' : 'City & Country',
+        value: [r.customer.city, r.customer.country].filter(Boolean).join(', '),
+      },
+      {
+        key: 'preferredContact',
+        label: ar ? 'قناة التواصل المفضلة' : 'Preferred Contact',
+        value: r.customer.preferredContact,
+      },
+    ];
+
     const sections: StructuredSection[] = [
       {
         id: 'customer',
         title: ar ? 'معلومات العميل' : 'Client Information',
-        rows: [
-          { key: 'fullName', label: ar ? 'الاسم الكامل' : 'Full Name', value: r.customer.fullName },
-          ...(r.customer.companyName
-            ? [{ key: 'companyName', label: ar ? 'الشركة / المؤسسة' : 'Company', value: r.customer.companyName }]
-            : []),
-          { key: 'email', label: ar ? 'البريد الإلكتروني' : 'Email', value: r.customer.email },
-          { key: 'phone', label: ar ? 'الهاتف' : 'Phone', value: r.customer.phone },
-          ...(r.customer.whatsapp
-            ? [{ key: 'whatsapp', label: ar ? 'واتساب' : 'WhatsApp', value: r.customer.whatsapp }]
-            : []),
-          {
-            key: 'location',
-            label: ar ? 'المدينة والدولة' : 'City & Country',
-            value: [r.customer.city, r.customer.country].filter(Boolean).join(', '),
-          },
-          {
-            key: 'preferredContact',
-            label: ar ? 'قناة التواصل المفضلة' : 'Preferred Contact',
-            value: r.customer.preferredContact,
-          },
-        ],
+        rows: customerRows,
       },
       ...(dynamicRows.length > 0
         ? [{ id: 'scope', title: ar ? 'تفاصيل الخدمة ونطاق العمل' : 'Service Scope & Requirements', rows: dynamicRows }]

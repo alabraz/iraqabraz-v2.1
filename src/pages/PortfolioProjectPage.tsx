@@ -35,6 +35,8 @@ import {
   PROJECT_LIFECYCLE_LABELS,
 } from '../utils/portfolioLabels';
 import type { PortfolioEntityType } from '../types/platform';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
 
 export const PortfolioProjectPage: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, data, navigate } = usePlatform();
@@ -246,7 +248,17 @@ export const PortfolioProjectPage: React.FC<{ slug: string }> = ({ slug }) => {
                   type="button"
                   onClick={() =>
                     navigate(
-                      `/request-service?service=${encodeURIComponent(inquiryServiceId)}&project=${encodeURIComponent(projectTitle)}`
+                      createServiceRequestUrl({
+                        sourceType: 'project',
+                        sourceId: project.id,
+                        projectId: project.id,
+                        projectName: projectTitle,
+                        serviceCategory: inquiryServiceId,
+                        partnerId: linkedPartner?.id,
+                        partnerName: linkedPartner ? (ar ? linkedPartner.nameAr : linkedPartner.nameEn || linkedPartner.nameAr) : undefined,
+                        intent: 'similar_project',
+                        label: projectTitle,
+                      })
                     )
                   }
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#0F4C81]/30 bg-[#F4F8FC] text-xs font-semibold text-[#0F4C81] hover:bg-[#0F4C81] hover:text-white transition-colors"
@@ -255,6 +267,13 @@ export const PortfolioProjectPage: React.FC<{ slug: string }> = ({ slug }) => {
                   <span>{ar ? 'اطلب خدمة مشابهة' : 'Request Similar Service'}</span>
                 </button>
               </div>
+              <ContentSocialIcons
+                links={data.contentSocialLinks}
+                entityType="project"
+                entityId={project.id}
+                lang={lang}
+                className="pt-1"
+              />
             </div>
 
             {(showClientName || showClientLogo) && (
@@ -466,7 +485,17 @@ export const PortfolioProjectPage: React.FC<{ slug: string }> = ({ slug }) => {
                 type="button"
                 onClick={() =>
                   navigate(
-                    `/request-service?service=${encodeURIComponent(inquiryServiceId)}&project=${encodeURIComponent(projectTitle)}`
+                    createServiceRequestUrl({
+                      sourceType: 'project',
+                      sourceId: project.id,
+                      projectId: project.id,
+                      projectName: projectTitle,
+                      serviceCategory: inquiryServiceId,
+                      partnerId: linkedPartner?.id,
+                      partnerName: linkedPartner ? (ar ? linkedPartner.nameAr : linkedPartner.nameEn || linkedPartner.nameAr) : undefined,
+                      intent: 'similar_project',
+                      label: projectTitle,
+                    })
                   )
                 }
                 className="w-full py-2.5 px-4 rounded-xl bg-[#0F294A] text-white text-xs font-semibold hover:bg-[#0F4C81] transition-colors flex items-center justify-center gap-2"

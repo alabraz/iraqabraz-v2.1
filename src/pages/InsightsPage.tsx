@@ -3,8 +3,11 @@ import { ArrowLeft, ArrowRight, BookOpen, Clock, Package, Search, Download } fro
 import { usePlatform } from '../context/PlatformContext';
 import { applyPageSeo } from '../utils/seo';
 import { MediaImage } from '../components/MediaImage';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
+import { ReelsShowcaseSection } from '../components/ReelsShowcaseSection';
 
-export const InsightsPage: React.FC = () => {
+export const InsightsPage: React.FC<{ initialSection?: 'articles' | 'reels' }> = ({ initialSection = 'articles' }) => {
   const { lang, currency, data, navigate } = usePlatform();
   const ar = lang === 'ar';
   const ArrowIcon = ar ? ArrowLeft : ArrowRight;
@@ -32,6 +35,15 @@ export const InsightsPage: React.FC = () => {
         : 'Specialist articles on digital transformation, data governance, and business architecture alongside ready-to-use digital products.',
     });
   }, [ar]);
+
+  useEffect(() => {
+    if (initialSection === 'reels') {
+      const timer = window.setTimeout(() => {
+        document.getElementById('reels')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+  }, [initialSection]);
 
   const filteredArticles = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -159,6 +171,14 @@ export const InsightsPage: React.FC = () => {
                         <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed">
                           {ar ? article.excerptAr : article.excerptEn}
                         </p>
+                        <ContentSocialIcons
+                          links={data?.contentSocialLinks}
+                          entityType="article"
+                          entityId={article.id}
+                          lang={lang}
+                          size="sm"
+                          className="pt-1"
+                        />
                       </div>
                     </div>
 
@@ -245,7 +265,16 @@ export const InsightsPage: React.FC = () => {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => navigate('/request-service')}
+                          onClick={() =>
+                            navigate(
+                              createServiceRequestUrl({
+                                sourceType: 'article',
+                                sourceId: prod.id,
+                                intent: 'service_inquiry',
+                                label: ar ? prod.titleAr : prod.titleEn,
+                              })
+                            )
+                          }
                           className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-[#0F294A] hover:bg-slate-50 text-xs font-semibold transition-colors"
                         >
                           <span>{ar ? 'اطلب المنتج الرقمي' : 'Request Product'}</span>
@@ -259,6 +288,8 @@ export const InsightsPage: React.FC = () => {
             </div>
           </section>
         )}
+
+        <ReelsShowcaseSection id="reels" />
       </div>
     </div>
   );

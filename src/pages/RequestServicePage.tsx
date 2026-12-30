@@ -1,11 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
-  Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
-  Globe,
+  ExternalLink,
+  MessageCircle,
+  Paperclip,
+  RotateCcw,
   Trash2,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
@@ -13,21 +18,24 @@ import { UI_TEXT, t } from '../i18n/translations';
 import { formatBytes, uploadFile } from '../utils/fileUpload';
 import type { FileAttachmentMeta, VoiceMessageAttachment } from '../types/platform';
 import { BrandMark } from '../components/BrandMark';
-import { MagneticButton, RevealSection } from '../components/MotionPrimitives';
+import { RevealSection } from '../components/MotionPrimitives';
 import { PushNotificationsOptIn } from '../components/PushNotificationsOptIn';
 import { PaymentCheckoutModal } from '../components/PaymentCheckoutModal';
 import { MultiFileDropzone } from '../components/intake/MultiFileDropzone';
-import { DynamicFieldsRenderer } from '../components/intake/DynamicFieldsRenderer';
 import { VoicePill, type VoiceRecordingResult } from '../components/ui/VoicePill';
-import { SlingButton } from '../components/ui/SlingButton';
-import { SlideCommit } from '../components/fx/ReactBitsEquivalents';
-import {
-  CUSTOMER_MESSAGES,
-  isValidEmailAddress,
-  sanitizeCustomerFacingError,
-} from '../utils/whatsapp';
-import { ContactChannelSelector } from '../components/intake/ContactChannelSelector';
 import { SmartAddressField, type StructuredAddress } from '../components/ui/SmartAddressField';
+import { isValidEmailAddress, sanitizeCustomerFacingError } from '../utils/whatsapp';
+import {
+  ABRAZ_WA_NUMBER,
+  buildServiceRequestWhatsAppMessage,
+  buildServiceRequestWhatsAppUrl,
+  getIntentLabel,
+  getSourceTypeLabel,
+  isValidIraqiPhone,
+  mapRawServiceHintToCategory,
+  normalizeIraqiPhone,
+  parseServiceRequestQuery,
+} from '../utils/serviceRequestRouting';
 
 const SERVICE_OPTIONS = [
   { id: 'websites', ar: 'موقع إلكتروني / منصة ويب', en: 'Website / Digital Platform' },
@@ -42,46 +50,77 @@ const SERVICE_OPTIONS = [
   { id: 'other', ar: 'خدمة مخصصة أخرى', en: 'Other Custom Service' },
 ];
 
-const DETAIL_LABELS: Record<string, string> = {
-  businessStage: 'Business Stage',
-  urgencyLevel: 'Priority & Urgency',
-  websiteType: 'Website Type',
-  estimatedPages: 'Estimated Pages',
-  languages: 'Required Languages',
-  hostingStatus: 'Domain & Hosting',
-  hasExistingContent: 'Brand Identity & Content Readiness',
-  industry: 'Business Industry',
-  usersAndBranches: 'Users & Branches',
-  requiredModules: 'Required Modules',
-  deploymentModel: 'Deployment Model',
-  integrationNeeds: 'Integration Requirements',
-  projectSector: 'Project Sector & Type',
-  projectStage: 'Project Stage',
-  estimatedCapital: 'Estimated Capital',
-  studyScope: 'Study Components',
-  financialObjective: 'Financial Deliverable Objective',
-  coreChallenge: 'Core Challenge / Objective',
-  teamSize: 'Team / Organization Size',
-  expectedOutcome: 'Expected Operational Impact',
-  designScope: 'Design Deliverables',
-  targetAudience: 'Target Audience',
-  brandDirection: 'Visual Direction & References',
-  primaryGoal: 'Primary Business Goal',
-  currentChallenges: 'Key Bottlenecks / Challenges',
-  targetMarket: 'Target Market / Audience Scope',
-  currentTools: 'Current Systems & Tools Used',
-  successMetrics: 'Success Criteria',
-  decisionTimeline: 'Decision Timeline',
-  referralSource: 'How They Found ABRAZ',
-  budgetRange: 'Estimated Budget',
-  timeline: 'Target Timeline',
-  projectNotes: 'Additional Scope & Notes',
-};
+const BUDGET_PRESETS = [
+  { value: '', ar: 'غير محددة / أرغب باستشارة', en: 'Not specified / Open to quote' },
+  { value: 'أقل من $500', ar: 'أقل من $500', en: 'Under $500' },
+  { value: '$500 - $1,500', ar: '$500 - $1,500', en: '$500 - $1,500' },
+  { value: '$1,500 - $3,500', ar: '$1,500 - $3,500', en: '$1,500 - $3,500' },
+  { value: '$3,500 - $8,000', ar: '$3,500 - $8,000', en: '$3,500 - $8,000' },
+  { value: 'أكثر من $8,000', ar: 'أكثر من $8,000', en: 'Over $8,000' },
+];
+
+const DRAFT_STORAGE_KEY = 'abraz_service_request_draft_v1';
+const PENDING_WA_KEY = 'abraz_pending_wa_request_v1';
+
+interface SavedConfirmationState {
+  id: string;
+  requestNumber: string;
+  proofUploadToken?: string;
+  serviceNameSnapshot: string;
+  relatedReference?: string;
+  whatsappMessage: string;
+  whatsappUrl: string;
+  redirecting: boolean;
+  savedAt: string;
+}
+
+function generateIdempotencyKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function loadDraft(): Partial<{
+  fullName: string;
+  companyName: string;
+  phone: string;
+  email: string;
+  businessActivity: string;
+  serviceCategory: string;
+  description: string;
+  additionalNotes: string;
+  expectedBudget: string;
+  city: string;
+  idempotencyKey: string;
+}> | null {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function loadPendingConfirmation(): SavedConfirmationState | null {
+  try {
+    const raw = sessionStorage.getItem(PENDING_WA_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SavedConfirmationState;
+    if (!parsed?.requestNumber || !parsed?.whatsappUrl) return null;
+    return { ...parsed, redirecting: false };
+  } catch {
+    return null;
+  }
+}
 
 export const RequestServicePage: React.FC = () => {
   const {
     lang,
+    routeSearch,
     data,
+    navigate,
     preselectedService,
     setPreselectedService,
     showToast,
@@ -90,138 +129,279 @@ export const RequestServicePage: React.FC = () => {
     trafficSource,
     approxLocation,
   } = usePlatform();
-  const [step, setStep] = useState(1);
-  const [submitting, setSubmitting] = useState(false);
-  const [savedRecordId, setSavedRecordId] = useState<string | null>(null);
-  const [savedOrderMeta, setSavedOrderMeta] = useState<{
-    requestNumber: string;
-    proofUploadToken?: string;
-  } | null>(null);
-  const [showQrModal, setShowQrModal] = useState(false);
-  const [uploadingVoice, setUploadingVoice] = useState(false);
+
+  const ar = lang === 'ar';
+  const BackIcon = ar ? ArrowRight : ArrowLeft;
+  const submittingRef = useRef(false);
+  const redirectTimerRef = useRef<number | null>(null);
   const formTopRef = useRef<HTMLDivElement | null>(null);
 
-  const [customer, setCustomer] = useState({
-    fullName: '',
-    companyName: '',
-    phone: '',
-    whatsapp: '',
-    email: '',
-    country: 'Iraq',
-    city: 'Baghdad',
-    address: '',
-    preferredContact: 'whatsapp' as 'whatsapp' | 'email' | 'phone',
-    websiteUrl: '',
-    instagramUrl: '',
-    xUrl: '',
-    facebookUrl: '',
-    whatsappChannelUrl: '',
-    tiktokUrl: '',
-    linkedinUrl: '',
-  });
+  const queryContext = useMemo(
+    () => parseServiceRequestQuery(routeSearch || (typeof window !== 'undefined' ? window.location.search : '')),
+    [routeSearch]
+  );
 
-  const [serviceCategory, setServiceCategory] = useState<string>(preselectedService || 'websites');
-  const [dynamicDetails, setDynamicDetails] = useState<Record<string, string | string[] | boolean>>({});
+  const matchedService = useMemo(() => {
+    if (!data?.services?.length) return undefined;
+    return data.services.find(
+      (s) =>
+        (queryContext.serviceId && s.id === queryContext.serviceId) ||
+        (queryContext.serviceSlug && s.slug === queryContext.serviceSlug) ||
+        (queryContext.serviceParam && (s.slug === queryContext.serviceParam || s.id === queryContext.serviceParam))
+    );
+  }, [data?.services, queryContext]);
+
+  const matchedProject = useMemo(() => {
+    if (!data?.portfolio?.length) return undefined;
+    return data.portfolio.find(
+      (p) =>
+        (queryContext.projectId && p.id === queryContext.projectId) ||
+        (queryContext.projectParam &&
+          (p.titleAr === queryContext.projectParam ||
+            p.titleEn === queryContext.projectParam ||
+            p.slug === queryContext.projectParam))
+    );
+  }, [data?.portfolio, queryContext]);
+
+  const matchedPartner = useMemo(() => {
+    if (!data?.portfolioClients?.length) return undefined;
+    return data.portfolioClients.find(
+      (c) =>
+        (queryContext.partnerId && c.id === queryContext.partnerId) ||
+        (queryContext.partnerParam &&
+          (c.nameAr === queryContext.partnerParam ||
+            c.nameEn === queryContext.partnerParam ||
+            c.slug === queryContext.partnerParam))
+    );
+  }, [data?.portfolioClients, queryContext]);
+
+  const matchedArticle = useMemo(() => {
+    if (!data?.articles?.length || !queryContext.articleId) return undefined;
+    return data.articles.find(
+      (a) => a.id === queryContext.articleId || a.slug === queryContext.articleId
+    );
+  }, [data?.articles, queryContext.articleId]);
+
+  const initialDraft = useMemo(() => loadDraft(), []);
+
+  const [fullName, setFullName] = useState(initialDraft?.fullName || '');
+  const [companyName, setCompanyName] = useState(initialDraft?.companyName || '');
+  const [phone, setPhone] = useState(initialDraft?.phone || '');
+  const [email, setEmail] = useState(initialDraft?.email || '');
+  const [businessActivity, setBusinessActivity] = useState(initialDraft?.businessActivity || '');
+  const [serviceCategory, setServiceCategory] = useState(
+    initialDraft?.serviceCategory || preselectedService || 'websites'
+  );
+  const [description, setDescription] = useState(initialDraft?.description || '');
+  const [additionalNotes, setAdditionalNotes] = useState(initialDraft?.additionalNotes || '');
+  const [expectedBudget, setExpectedBudget] = useState(initialDraft?.expectedBudget || '');
+  const [city, setCity] = useState(initialDraft?.city || 'Baghdad');
+  const [idempotencyKey, setIdempotencyKey] = useState(
+    initialDraft?.idempotencyKey || generateIdempotencyKey()
+  );
+
   const [uploadedFiles, setUploadedFiles] = useState<FileAttachmentMeta[]>([]);
   const [voiceMessages, setVoiceMessages] = useState<VoiceMessageAttachment[]>([]);
-  const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
-  const [customSummaryOverride, setCustomSummaryOverride] = useState('');
   const [structuredAddress, setStructuredAddress] = useState<StructuredAddress | null>(null);
+  const [addressText, setAddressText] = useState('');
+  const [showOptionalExtras, setShowOptionalExtras] = useState(false);
+  const [uploadingVoice, setUploadingVoice] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [savedConfirmation, setSavedConfirmation] = useState<SavedConfirmationState | null>(() =>
+    loadPendingConfirmation()
+  );
+  const [contextDismissed, setContextDismissed] = useState(false);
 
+  // Sync context from route query params whenever user navigates from a service/project/partner/article/reel
   useEffect(() => {
+    setContextDismissed(false);
+
+    const mappedCategory =
+      (matchedService ? mapRawServiceHintToCategory(matchedService.category) || matchedService.category : null) ||
+      mapRawServiceHintToCategory(queryContext.serviceSlug) ||
+      mapRawServiceHintToCategory(queryContext.serviceParam) ||
+      mapRawServiceHintToCategory(preselectedService);
+
+    if (mappedCategory && SERVICE_OPTIONS.some((o) => o.id === mappedCategory)) {
+      setServiceCategory(mappedCategory);
+    }
     if (preselectedService) {
-      setServiceCategory(preselectedService);
       setPreselectedService('');
     }
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const qService = params.get('service');
-      const qProject = params.get('project');
-      if (qService && SERVICE_OPTIONS.some((opt) => opt.id === qService)) {
-        setServiceCategory(qService);
-      }
-      if (qProject) {
-        setDynamicDetails((prev) => {
-          if (typeof prev.projectNotes === 'string' && prev.projectNotes.trim()) return prev;
-          return {
-            ...prev,
-            projectNotes:
-              lang === 'ar'
-                ? `طلب خدمة مشابهة للمرجع: ${qProject}`
-                : `Inquiry for a service similar to reference: ${qProject}`,
-          };
-        });
-      }
+
+    const refTitle =
+      (matchedProject ? (ar ? matchedProject.titleAr : matchedProject.titleEn) : queryContext.projectParam) ||
+      (matchedPartner ? (ar ? matchedPartner.nameAr : matchedPartner.nameEn || matchedPartner.nameAr) : queryContext.partnerParam) ||
+      (matchedArticle ? (ar ? matchedArticle.titleAr : matchedArticle.titleEn) : undefined) ||
+      queryContext.label;
+
+    if (refTitle && queryContext.sourceType !== 'direct' && queryContext.sourceType !== 'home') {
+      setDescription((prev) => {
+        if (prev.trim()) return prev;
+        return ar
+          ? `أرغب في طلب خدمة مشابهة أو مرتبطة بـ: ${refTitle}`
+          : `I would like to request a service similar or related to: ${refTitle}`;
+      });
     }
-  }, [preselectedService, setPreselectedService, lang]);
+  }, [
+    queryContext,
+    matchedService,
+    matchedProject,
+    matchedPartner,
+    matchedArticle,
+    preselectedService,
+    setPreselectedService,
+    ar,
+  ]);
 
-  const goToStep = (next: number) => {
-    setStep(next);
-    formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // Autosave draft to localStorage while composing
+  useEffect(() => {
+    if (savedConfirmation) return;
+    try {
+      const payload = {
+        fullName,
+        companyName,
+        phone,
+        email,
+        businessActivity,
+        serviceCategory,
+        description,
+        additionalNotes,
+        expectedBudget,
+        city,
+        idempotencyKey,
+      };
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [
+    fullName,
+    companyName,
+    phone,
+    email,
+    businessActivity,
+    serviceCategory,
+    description,
+    additionalNotes,
+    expectedBudget,
+    city,
+    idempotencyKey,
+    savedConfirmation,
+  ]);
 
-  const setField = (key: string, val: string | string[] | boolean) => {
-    setDynamicDetails((prev) => ({ ...prev, [key]: val }));
-  };
+  // Cleanup any redirect timer on unmount
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        window.clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
-  const strDetail = (key: string) => {
-    const val = dynamicDetails[key];
-    return typeof val === 'string' ? val : '';
-  };
+  const selectedServiceOption = useMemo(
+    () => SERVICE_OPTIONS.find((o) => o.id === serviceCategory) || SERVICE_OPTIONS[0],
+    [serviceCategory]
+  );
 
-  const selectedLabel = useMemo(() => {
-    const match = SERVICE_OPTIONS.find((o) => o.id === serviceCategory);
-    return match ? (lang === 'ar' ? match.ar : match.en) : serviceCategory;
-  }, [serviceCategory, lang]);
+  const resolvedServiceName = useMemo(() => {
+    if (matchedService && (matchedService.category === serviceCategory || mapRawServiceHintToCategory(matchedService.category) === serviceCategory)) {
+      return ar ? matchedService.titleAr : matchedService.titleEn;
+    }
+    return ar ? selectedServiceOption.ar : selectedServiceOption.en;
+  }, [matchedService, serviceCategory, selectedServiceOption, ar]);
 
-  const generatedMessage = useMemo(() => {
-    if (customSummaryOverride.trim()) return customSummaryOverride;
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const digitalLines = [
-      customer.websiteUrl ? `Website: ${customer.websiteUrl}` : '',
-      customer.instagramUrl ? `Instagram: ${customer.instagramUrl}` : '',
-      customer.xUrl ? `X (Twitter): ${customer.xUrl}` : '',
-      customer.facebookUrl ? `Facebook: ${customer.facebookUrl}` : '',
-      customer.whatsappChannelUrl ? `WhatsApp Channel/Page: ${customer.whatsappChannelUrl}` : '',
-      customer.tiktokUrl ? `TikTok: ${customer.tiktokUrl}` : '',
-      customer.linkedinUrl ? `LinkedIn: ${customer.linkedinUrl}` : '',
-    ].filter(Boolean);
+  const resolvedProjectName = matchedProject
+    ? ar
+      ? matchedProject.titleAr
+      : matchedProject.titleEn
+    : queryContext.projectParam || undefined;
 
-    const fileShareLines = uploadedFiles.map((f) =>
-      f.shareUrl ? `- ${f.name}: ${origin}${f.shareUrl}` : `- ${f.name}`
-    );
-    const voiceShareLines = voiceMessages.map((v) =>
-      v.shareUrl ? `- Voice Note (${v.durationSeconds}s): ${origin}${v.shareUrl}` : `- Voice Note (${v.durationSeconds}s)`
-    );
+  const resolvedPartnerName = matchedPartner
+    ? ar
+      ? matchedPartner.nameAr
+      : matchedPartner.nameEn || matchedPartner.nameAr
+    : queryContext.partnerParam || undefined;
 
-    const lines = [
-      `ABRAZ+ | Service Inquiry`,
-      `Service Category: ${selectedLabel}`,
-      `Client Name: ${customer.fullName}`,
-      customer.companyName ? `Company / Project: ${customer.companyName}` : '',
-      `Phone / WhatsApp: ${customer.phone} / ${customer.whatsapp || customer.phone}`,
-      `Email: ${customer.email}`,
-      `Location: ${customer.city}, ${customer.country}${customer.address ? ` · ${customer.address}` : ''}`,
-      `Preferred Contact: ${customer.preferredContact}`,
-      ...(digitalLines.length > 0 ? ['--- Company Website & Digital Channels ---', ...digitalLines] : []),
-      `--- Strategic Discovery & Project Scope ---`,
-      ...Object.entries(dynamicDetails)
-        .filter(([, v]) => (Array.isArray(v) ? v.length > 0 : Boolean(String(v || '').trim())))
-        .map(([k, v]) => `${DETAIL_LABELS[k] || k}: ${Array.isArray(v) ? v.join(', ') : String(v)}`),
-      ...(fileShareLines.length > 0 ? ['--- Attached Files ---', ...fileShareLines] : []),
-      ...(voiceShareLines.length > 0 ? ['--- Voice Briefs ---', ...voiceShareLines] : []),
-    ].filter(Boolean);
-    return lines.join('\n');
-  }, [customSummaryOverride, selectedLabel, customer, dynamicDetails, uploadedFiles, voiceMessages]);
+  const relatedReferenceLabel = useMemo(() => {
+    const parts = [resolvedProjectName, resolvedPartnerName].filter(Boolean);
+    if (parts.length > 0) return parts.join(' / ');
+    if (matchedArticle) return ar ? matchedArticle.titleAr : matchedArticle.titleEn;
+    if (queryContext.label) return queryContext.label;
+    return '';
+  }, [resolvedProjectName, resolvedPartnerName, matchedArticle, queryContext.label, ar]);
+
+  const hasContextBanner =
+    !contextDismissed &&
+    ((queryContext.sourceType &&
+      queryContext.sourceType !== 'direct' &&
+      queryContext.sourceType !== 'home') ||
+      Boolean(relatedReferenceLabel));
+
+  const previewWhatsAppMessage = useMemo(
+    () =>
+      buildServiceRequestWhatsAppMessage({
+        requestNumber: savedConfirmation?.requestNumber || (ar ? 'سيصدر تلقائياً عند الحفظ' : 'Assigned upon save'),
+        customerName: fullName,
+        companyName,
+        phone: normalizeIraqiPhone(phone) || phone,
+        email,
+        businessActivity,
+        serviceName: resolvedServiceName,
+        relatedReference: relatedReferenceLabel,
+        description,
+        budget: expectedBudget,
+        additionalNotes,
+      }),
+    [
+      savedConfirmation?.requestNumber,
+      fullName,
+      companyName,
+      phone,
+      email,
+      businessActivity,
+      resolvedServiceName,
+      relatedReferenceLabel,
+      description,
+      expectedBudget,
+      additionalNotes,
+      ar,
+    ]
+  );
 
   if (!data) return null;
 
-  const NextIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
-  const PrevIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
-
-  const extraAdminFields = (data.dynamicForms?.service_request?.fields || []).filter(
-    (f) => !['serviceScope', 'organizationSize', 'preferredReplyChannel'].includes(f.key) || !Object.prototype.hasOwnProperty.call(DETAIL_LABELS, f.key)
-  );
+  const validateForm = (): boolean => {
+    const errs: Record<string, string> = {};
+    if (!fullName.trim()) {
+      errs.fullName = ar ? 'يرجى إدخال الاسم الكامل.' : 'Full name is required.';
+    }
+    if (!phone.trim()) {
+      errs.phone = ar ? 'يرجى إدخال رقم الهاتف.' : 'Phone number is required.';
+    } else if (!isValidIraqiPhone(phone)) {
+      errs.phone = ar
+        ? 'يرجى إدخال رقم هاتف عراقي صحيح (مثال: 07809858673 أو ٠٧٨٠٩٨٥٨٦٧٣).'
+        : 'Please enter a valid Iraqi phone number (e.g. 07809858673).';
+    }
+    if (email.trim() && !isValidEmailAddress(email.trim())) {
+      errs.email = ar ? 'صيغة البريد الإلكتروني غير صحيحة.' : 'Please enter a valid email address.';
+    }
+    if (!businessActivity.trim()) {
+      errs.businessActivity = ar ? 'يرجى تحديد مجال أو نشاط العمل.' : 'Business activity is required.';
+    }
+    if (!serviceCategory.trim()) {
+      errs.serviceCategory = ar ? 'يرجى اختيار الخدمة المطلوبة.' : 'Please select a service.';
+    }
+    if (!description.trim() || description.trim().length < 6) {
+      errs.description = ar
+        ? 'يرجى كتابة وصف مختصر للطلب أو المشروع.'
+        : 'Please provide a brief description of your request.';
+    }
+    setFieldErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
 
   const handleVoiceRecorded = async (rec: VoiceRecordingResult) => {
     setUploadingVoice(true);
@@ -246,7 +426,7 @@ export const RequestServicePage: React.FC = () => {
       };
       setVoiceMessages((prev) => [...prev, entry]);
       showToast(
-        lang === 'ar' ? 'تم حفظ الرسالة الصوتية وتوليد رابط آمن.' : 'Voice note saved securely.',
+        ar ? 'تم حفظ التسجيل الصوتي بنجاح.' : 'Voice note saved securely.',
         'success'
       );
     } catch (err) {
@@ -256,1082 +436,736 @@ export const RequestServicePage: React.FC = () => {
     }
   };
 
-  const persistRequest = async (submittedVia: 'whatsapp' | 'email' | 'platform') => {
-    if (!customer.fullName || !customer.email || !customer.phone) {
-      showToast(CUSTOMER_MESSAGES[lang].validation, 'error');
-      return null;
-    }
-    if (!isValidEmailAddress(customer.email)) {
-      showToast(CUSTOMER_MESSAGES[lang].invalidEmail, 'error');
-      return null;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submittingRef.current) return;
+    if (!validateForm()) {
+      showToast(
+        ar ? 'يرجى مراجعة الحقول المميزة أدناه.' : 'Please review the highlighted fields.',
+        'error'
+      );
+      return;
     }
 
+    submittingRef.current = true;
     setSubmitting(true);
+    const normalizedPhone = normalizeIraqiPhone(phone) || phone.trim();
+
     try {
       const res = await fetch('/api/public/service-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           visitorId,
-          customer,
+          idempotencyKey,
+          customer: {
+            fullName: fullName.trim(),
+            companyName: companyName.trim(),
+            phone: normalizedPhone,
+            whatsapp: normalizedPhone,
+            email: email.trim(),
+            country: 'Iraq',
+            city: city.trim() || 'Baghdad',
+            address: structuredAddress?.displayName || undefined,
+            businessActivity: businessActivity.trim(),
+            preferredContact: 'whatsapp',
+          },
           serviceCategory,
-          dynamicDetails: structuredAddress
-            ? {
-                ...dynamicDetails,
-                verifiedAddress: structuredAddress.displayName,
-                addressCoordinates: `${structuredAddress.latitude},${structuredAddress.longitude}`,
-              }
-            : dynamicDetails,
-          structuredAddress: structuredAddress || undefined,
+          serviceId: matchedService?.id || queryContext.serviceId || undefined,
+          serviceNameSnapshot: resolvedServiceName,
+          projectId: matchedProject?.id || queryContext.projectId || undefined,
+          projectNameSnapshot: resolvedProjectName,
+          partnerId: matchedPartner?.id || queryContext.partnerId || undefined,
+          partnerNameSnapshot: resolvedPartnerName,
+          sourceType: queryContext.sourceType,
+          sourceId: queryContext.sourceId || matchedArticle?.id || undefined,
+          sourceLabelSnapshot: relatedReferenceLabel || undefined,
+          requestIntent: queryContext.intent,
+          businessActivity: businessActivity.trim(),
+          description: description.trim(),
+          expectedBudget: expectedBudget.trim(),
+          additionalNotes: additionalNotes.trim(),
+          dynamicDetails: {
+            projectDescription: description.trim(),
+            businessActivity: businessActivity.trim(),
+            ...(expectedBudget.trim() ? { budgetRange: expectedBudget.trim() } : {}),
+            ...(additionalNotes.trim() ? { additionalNotes: additionalNotes.trim() } : {}),
+            ...(structuredAddress
+              ? {
+                  verifiedAddress: structuredAddress.displayName,
+                  addressCoordinates: `${structuredAddress.latitude},${structuredAddress.longitude}`,
+                }
+              : {}),
+          },
           attachments: uploadedFiles,
           attachmentUrls: uploadedFiles.map((f) => f.url),
           voiceMessages,
-          submittedVia,
-          generatedMessage,
+          submittedVia: 'whatsapp',
           analyticsConsent: consentPrefs.analytics,
           trafficSource,
           approxLocation,
         }),
       });
+
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const safeMsg = sanitizeCustomerFacingError(payload?.error, lang, res.status);
-        showToast(safeMsg, 'error');
-        return null;
-      }
-      setSavedRecordId(payload.id);
-      if (payload.requestNumber) {
-        setSavedOrderMeta({
-          requestNumber: payload.requestNumber,
-          proofUploadToken: payload.proofUploadToken,
-        });
+        showToast(sanitizeCustomerFacingError(payload?.error, lang, res.status), 'error');
+        return;
       }
 
-      showToast(CUSTOMER_MESSAGES[lang].success, 'success');
-      return payload.id as string;
+      const requestNumber = String(payload.requestNumber || payload.id || '');
+      const waMessage =
+        typeof payload.whatsappMessage === 'string' && payload.whatsappMessage.trim()
+          ? payload.whatsappMessage
+          : buildServiceRequestWhatsAppMessage({
+              requestNumber,
+              customerName: fullName.trim(),
+              companyName: companyName.trim(),
+              phone: normalizedPhone,
+              email: email.trim(),
+              businessActivity: businessActivity.trim(),
+              serviceName: String(payload.serviceNameSnapshot || resolvedServiceName),
+              relatedReference: relatedReferenceLabel,
+              description: description.trim(),
+              budget: expectedBudget.trim(),
+              additionalNotes: additionalNotes.trim(),
+            });
+
+      const waUrl =
+        typeof payload.whatsappUrl === 'string' && payload.whatsappUrl.startsWith('https://wa.me/')
+          ? payload.whatsappUrl
+          : buildServiceRequestWhatsAppUrl(
+              {
+                requestNumber,
+                customerName: fullName.trim(),
+                companyName: companyName.trim(),
+                phone: normalizedPhone,
+                email: email.trim(),
+                businessActivity: businessActivity.trim(),
+                serviceName: String(payload.serviceNameSnapshot || resolvedServiceName),
+                relatedReference: relatedReferenceLabel,
+                description: description.trim(),
+                budget: expectedBudget.trim(),
+                additionalNotes: additionalNotes.trim(),
+              },
+              data.company?.whatsappIntl || ABRAZ_WA_NUMBER
+            );
+
+      const confirmation: SavedConfirmationState = {
+        id: String(payload.id || ''),
+        requestNumber,
+        proofUploadToken: payload.proofUploadToken,
+        serviceNameSnapshot: String(payload.serviceNameSnapshot || resolvedServiceName),
+        relatedReference: relatedReferenceLabel || undefined,
+        whatsappMessage: waMessage,
+        whatsappUrl: waUrl,
+        redirecting: true,
+        savedAt: new Date().toISOString(),
+      };
+
+      // Clear draft & store pending confirmation so returning from WhatsApp shows honest state
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        sessionStorage.setItem(PENDING_WA_KEY, JSON.stringify(confirmation));
+      } catch {
+        // ignore storage errors
+      }
+
+      setSavedConfirmation(confirmation);
+      formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Brief readable banner before direct same-tab click-to-chat redirect (NO popup)
+      redirectTimerRef.current = window.setTimeout(() => {
+        setSavedConfirmation((prev) => (prev ? { ...prev, redirecting: false } : prev));
+        window.location.assign(waUrl);
+      }, 750);
     } catch (err) {
       showToast(sanitizeCustomerFacingError(err, lang), 'error');
-      return null;
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
 
+  const handleStartNewRequest = () => {
+    try {
+      sessionStorage.removeItem(PENDING_WA_KEY);
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setSavedConfirmation(null);
+    setFullName('');
+    setCompanyName('');
+    setPhone('');
+    setEmail('');
+    setBusinessActivity('');
+    setDescription('');
+    setAdditionalNotes('');
+    setExpectedBudget('');
+    setUploadedFiles([]);
+    setVoiceMessages([]);
+    setFieldErrors({});
+    setIdempotencyKey(generateIdempotencyKey());
+  };
+
   return (
-    <div ref={formTopRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-      <RevealSection immediate className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-        <div className="space-y-2.5">
+    <div ref={formTopRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <RevealSection immediate className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <BrandMark size="md" framed />
             <span className="text-xs font-semibold uppercase tracking-wider text-[#0F4C81]">
               {t(UI_TEXT.nav.request, lang)}
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 text-balance">
-            {lang === 'ar' ? 'بوابة طلب الخدمة الذكية' : 'Adaptive Service Request'}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
-            {lang === 'ar'
-              ? 'تتكيف الحقول والاستفسارات تلقائياً حسب نوع الخدمة وطبيعة عملكم لتجهيز عرض فني ومالي دقيق.'
-              : 'Questions adapt dynamically based on your selected service discipline and company stage to prepare a precise technical & financial proposal.'}
-          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/services')}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F294A]"
+          >
+            <BackIcon className="w-3.5 h-3.5" />
+            <span>{ar ? 'استعراض الخدمات' : 'Browse Services'}</span>
+          </button>
         </div>
+
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F294A] text-balance">
+          {ar ? 'نموذج طلب الخدمة الذكي' : 'Smart Service Request'}
+        </h1>
+        <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+          {ar
+            ? 'أكمل البيانات الأساسية أدناه؛ سيتم تسجيل طلبك في نظام الأبرز برقم مرجعي موحد وتحويلك مباشرة إلى WhatsApp لإكمال إرسال التفاصيل.'
+            : 'Complete the details below. Your request is logged in ABRAZ with a unique reference number and redirected directly to WhatsApp to finish sending the details.'}
+        </p>
       </RevealSection>
 
-      {/* Step Indicator */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-        {[
-          { n: 1, ar: 'بيانات العميل والقنوات', en: 'Client & Channels' },
-          { n: 2, ar: 'أسئلة النطاق والاحتياج', en: 'Discovery & Scope' },
-          { n: 3, ar: 'المرفقات والتأكيد', en: 'Files & Consent' },
-          { n: 4, ar: 'المراجعة والإرسال', en: 'Review & Send' },
-        ].map((s) => (
-          <button
-            key={s.n}
-            type="button"
-            onClick={() => s.n < step && goToStep(s.n)}
-            className={`p-3 rounded-xl border text-start transition-colors ${
- step === s.n
- ? 'border-[#0F4C81] bg-[#0F4C81]/5 text-slate-950 font-semibold'
- : step > s.n
- ? 'border-emerald-300 text-emerald-700 cursor-pointer hover:bg-emerald-50/40 '
- : 'border-slate-200 text-slate-400 cursor-default'
- }`}
-          >
-            <div className="flex items-center justify-between font-mono text-[11px] tabular-nums mb-0.5">
-              <span>0{s.n}</span>
-              {step > s.n && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+      {/* Post-save / WhatsApp Redirect & Honest Return Confirmation */}
+      {savedConfirmation ? (
+        <RevealSection immediate className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-6 h-6 text-emerald-600" />
             </div>
-            <div className="truncate">{lang === 'ar' ? s.ar : s.en}</div>
-          </button>
-        ))}
-      </div>
-
-      <RevealSection immediate className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white space-y-6 shadow-xs">
-        {step === 1 && (
-          <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950">
-              {lang === 'ar' ? 'أولاً: معلومات التواصل الأساسية' : '1. Primary Client Details'}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الاسم الكامل *' : 'Full Name *'}</label>
-                <input
-                  required
-                  type="text"
-                  value={customer.fullName}
-                  onChange={(e) => setCustomer((p) => ({ ...p, fullName: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">
-                  {lang === 'ar' ? 'الشركة / المؤسسة (اختياري)' : 'Company / Organization'}
-                </label>
-                <input
-                  type="text"
-                  value={customer.companyName}
-                  onChange={(e) => setCustomer((p) => ({ ...p, companyName: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'رقم الهاتف *' : 'Phone Number *'}</label>
-                <input
-                  required
-                  type="tel"
-                  value={customer.phone}
-                  onChange={(e) => setCustomer((p) => ({ ...p, phone: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'رقم واتساب' : 'WhatsApp Number'}</label>
-                <input
-                  type="tel"
-                  value={customer.whatsapp}
-                  onChange={(e) => setCustomer((p) => ({ ...p, whatsapp: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'البريد الإلكتروني *' : 'Email *'}</label>
-                <input
-                  required
-                  type="email"
-                  value={customer.email}
-                  onChange={(e) => setCustomer((p) => ({ ...p, email: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">
-                  {lang === 'ar' ? 'الوسيلة المفضلة للتواصل' : 'Preferred Contact Channel'}
-                </label>
-                <select
-                  value={customer.preferredContact}
-                  onChange={(e) =>
-                    setCustomer((p) => ({ ...p, preferredContact: e.target.value as 'whatsapp' | 'email' | 'phone' }))
-                  }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                >
-                  <option value="whatsapp">WhatsApp</option>
-                  <option value="email">Email</option>
-                  <option value="phone">{lang === 'ar' ? 'اتصال هاتفي' : 'Phone Call'}</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الدولة' : 'Country'}</label>
-                <input
-                  type="text"
-                  value={customer.country}
-                  onChange={(e) => setCustomer((p) => ({ ...p, country: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'المدينة' : 'City'}</label>
-                <input
-                  type="text"
-                  value={customer.city}
-                  onChange={(e) => setCustomer((p) => ({ ...p, city: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <SmartAddressField
-                  value={customer.address}
-                  selectedAddress={structuredAddress}
-                  onChange={(nextText, nextAddr) => {
-                    setStructuredAddress(nextAddr);
-                    setCustomer((p) => ({
-                      ...p,
-                      address: nextText,
-                      ...(nextAddr
-                        ? {
-                            country: nextAddr.country || p.country,
-                            city: nextAddr.city || p.city,
-                          }
-                        : {}),
-                    }));
-                  }}
-                  lang={lang}
-                  label={lang === 'ar' ? 'العنوان الذكي (اختياري)' : 'Smart Street Address (Optional)'}
-                  placeholder={
-                    lang === 'ar'
-                      ? 'ابحث عن الشارع أو الحي أو المدينة (3 أحرف على الأقل)'
-                      : 'Search street, district, or city (min 3 characters)'
-                  }
-                  testId="request-smart-address"
-                />
-              </div>
-            </div>
-
-            {/* Company / Client Website & Social Channels */}
-            <div className="pt-5 border-t border-slate-100 space-y-4">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  {lang === 'ar'
-                    ? 'الموقع الإلكتروني وحسابات شركتكم أو مشروعكم (اختياري)'
-                    : 'Your Company Website & Digital Channels (Optional)'}
-                </h3>
-                <p className="text-xs text-slate-500">
-                  {lang === 'ar'
-                    ? 'تساعدنا هذه الروابط على دراسة موقعكم وحضوركم الرقمي قبل التواصل وتقديم المقترح.'
-                    : 'Sharing your official website and channels helps us review your current digital footprint before our consultation.'}
-                </p>
-              </div>
-
-              <div>
-                <label className="flex items-center gap-1.5 text-xs font-medium mb-1">
-                  <Globe className="w-3.5 h-3.5 text-[#0F4C81]" />
-                  <span>
-                    {lang === 'ar'
-                      ? 'الموقع الإلكتروني للشركة أو المشروع (إن وُجد)'
-                      : 'Company or Project Website (if available)'}
-                  </span>
-                </label>
-                <input
-                  type="url"
-                  dir="ltr"
-                  value={customer.websiteUrl}
-                  onChange={(e) => setCustomer((p) => ({ ...p, websiteUrl: e.target.value }))}
-                  placeholder="https://example.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? 'صفحة شركتكم أو الحساب الخاص بكم على الإنستغرام'
-                      : 'Company or Personal Instagram Page'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.instagramUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, instagramUrl: e.target.value }))}
-                    placeholder="https://instagram.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'صفحة منصة إكس (X)' : 'X (Twitter) Page'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.xUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, xUrl: e.target.value }))}
-                    placeholder="https://x.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'صفحة الفيسبوك' : 'Facebook Page'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.facebookUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, facebookUrl: e.target.value }))}
-                    placeholder="https://facebook.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'صفحة أو قناة الواتساب' : 'WhatsApp Page or Channel'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.whatsappChannelUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, whatsappChannelUrl: e.target.value }))}
-                    placeholder="https://whatsapp.com/channel/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'التيك توك (إن وُجدت)' : 'TikTok (if available)'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.tiktokUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, tiktokUrl: e.target.value }))}
-                    placeholder="https://tiktok.com/@..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'لينكدإن (إن وُجدت)' : 'LinkedIn (if available)'}
-                  </label>
-                  <input
-                    type="text"
-                    value={customer.linkedinUrl}
-                    onChange={(e) => setCustomer((p) => ({ ...p, linkedinUrl: e.target.value }))}
-                    placeholder="https://linkedin.com/company/..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="space-y-6">
-            <h2 className="text-lg font-bold text-slate-950">
-              {lang === 'ar' ? 'ثانياً: أسئلة نطاق الخدمة والتحليل المبدئي' : '2. Service Scope & Strategic Discovery'}
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="sm:col-span-1">
-                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                  {lang === 'ar' ? 'تصنيف الخدمة المطلوبة' : 'Service Category'}
-                </label>
-                <select
-                  value={serviceCategory}
-                  onChange={(e) => setServiceCategory(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold"
-                >
-                  {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id}>
-                      {lang === 'ar' ? opt.ar : opt.en}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1.5">
-                  {lang === 'ar' ? 'مرحلة المشروع أو الشركة' : 'Business / Project Stage'}
-                </label>
-                <select
-                  value={strDetail('businessStage')}
-                  onChange={(e) => setField('businessStage', e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                >
-                  <option value="">{lang === 'ar' ? 'اختر المرحلة...' : 'Select stage...'}</option>
-                  <option value="Startup / New Idea">{lang === 'ar' ? 'فكرة أو مشروع ناشئ' : 'Startup / New Idea'}</option>
-                  <option value="Growing SME">{lang === 'ar' ? 'شركة أو مشروع قائم في مرحلة نمو' : 'Operating SME / Growth Phase'}</option>
-                  <option value="Established Enterprise">{lang === 'ar' ? 'مؤسسة كبرى أو متعددة الفروع' : 'Established Enterprise / Multi-branch'}</option>
-                  <option value="Individual Initiative">{lang === 'ar' ? 'مبادرة أو عمل فردي' : 'Individual / Independent Project'}</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium mb-1.5">
-                  {lang === 'ar' ? 'درجة الأولوية والاستعجال' : 'Urgency & Priority'}
-                </label>
-                <select
-                  value={strDetail('urgencyLevel')}
-                  onChange={(e) => setField('urgencyLevel', e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-                >
-                  <option value="">{lang === 'ar' ? 'اختر الأولوية...' : 'Select priority...'}</option>
-                  <option value="Urgent (Immediate)">{lang === 'ar' ? 'عاجل — نحتاج البدء فوراً' : 'Urgent — Immediate Kickoff'}</option>
-                  <option value="Standard (2-4 Weeks)">{lang === 'ar' ? 'قياسي — خلال 2 إلى 4 أسابيع' : 'Standard — Within 2 to 4 Weeks'}</option>
-                  <option value="Exploratory / Planning">{lang === 'ar' ? 'استكشافي — مرحلة تخطيط وبحث' : 'Exploratory — Planning Phase'}</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Dynamic Adaptive Fields by Category */}
-            {serviceCategory === 'websites' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نوع الموقع المطلوب' : 'Website Type'}</label>
-                  <select
-                    value={strDetail('websiteType')}
-                    onChange={(e) => setField('websiteType', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  >
-                    <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
-                    <option value="Corporate">Corporate / Company</option>
-                    <option value="E-Commerce">E-Commerce</option>
-                    <option value="Portfolio">Portfolio / Personal</option>
-                    <option value="Web Portal">Web Application / Portal</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'عدد الصفحات التقديري' : 'Estimated Pages'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('estimatedPages')}
-                    onChange={(e) => setField('estimatedPages', e.target.value)}
-                    placeholder="e.g. 5 - 12 pages"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'اللغات المطلوبة' : 'Required Languages'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('languages')}
-                    onChange={(e) => setField('languages', e.target.value)}
-                    placeholder="Arabic + English"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الدومين والاستضافة' : 'Domain & Hosting Status'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('hostingStatus')}
-                    onChange={(e) => setField('hostingStatus', e.target.value)}
-                    placeholder={lang === 'ar' ? 'أمتلك استضافة هوستنجر / أحتاج استشارة' : 'Own Hostinger / Need setup'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'هل تتوفر لديكم الهوية البصرية والمحتوى والصور جاهزة أم تحتاجون إعدادها؟' : 'Do you already have brand assets, copy, and photography ready?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('hasExistingContent')}
-                    onChange={(e) => setField('hasExistingContent', e.target.value)}
-                    placeholder={lang === 'ar' ? 'نعم جاهزة / نحتاج إعداد المحتوى والهوية' : 'Ready / Need copywriting & visual identity'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
-            {(serviceCategory === 'erp_systems' || serviceCategory === 'digital') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'طبيعة النشاط التجاري' : 'Business Industry'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('industry')}
-                    onChange={(e) => setField('industry', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'عدد المستخدمين والفروع' : 'Users & Branches'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('usersAndBranches')}
-                    onChange={(e) => setField('usersAndBranches', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الوحدات المطلوبة (محاسبة/مخزون/مبيعات/HR)' : 'Required Modules'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('requiredModules')}
-                    onChange={(e) => setField('requiredModules', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'تفضيل النشر (سحابي / محلي)' : 'Deployment Model'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('deploymentModel')}
-                    onChange={(e) => setField('deploymentModel', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'هل يوجد ربط مطلوب مع أنظمة أخرى (نقاط بيع، واتساب، Excel، متجر إلكتروني)؟' : 'Do you need integrations with POS, WhatsApp, accounting, or Excel workflows?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('integrationNeeds')}
-                    onChange={(e) => setField('integrationNeeds', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
-            {(serviceCategory === 'feasibility_studies' || serviceCategory === 'financial') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نوع المشروع الاستثماري' : 'Project Sector & Type'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('projectSector')}
-                    onChange={(e) => setField('projectSector', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'مرحلة المشروع' : 'Project Stage'}</label>
-                  <select
-                    value={strDetail('projectStage')}
-                    onChange={(e) => setField('projectStage', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  >
-                    <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
-                    <option value="Idea">{lang === 'ar' ? 'فكرة جديدة' : 'Concept / Pre-seed'}</option>
-                    <option value="Existing">{lang === 'ar' ? 'مشروع قائم للتوسعة' : 'Existing Venture Expansion'}</option>
-                    <option value="Funding">{lang === 'ar' ? 'موجه للتمويل / المستثمرين' : 'Investor / Financing Ready'}</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'رأس المال المتوقع' : 'Estimated Capital'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('estimatedCapital')}
-                    onChange={(e) => setField('estimatedCapital', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نطاق الدراسة المطلوب' : 'Required Study Components'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('studyScope')}
-                    onChange={(e) => setField('studyScope', e.target.value)}
-                    placeholder="Market + Financial + Technical"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'هل الغرض من المخرج تقديمه لمستثمر/مصرف أم لاتخاذ قرار داخلي؟' : 'Is the deliverable intended for investors/banks or internal executive decision-making?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('financialObjective')}
-                    onChange={(e) => setField('financialObjective', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
-            {(serviceCategory === 'consulting' || serviceCategory === 'administrative' || serviceCategory === 'training') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'التحدي الرئيسي أو الهدف' : 'Core Challenge / Objective'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('coreChallenge')}
-                    onChange={(e) => setField('coreChallenge', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'حجم الفريق المستهدف' : 'Organization / Team Size'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('teamSize')}
-                    onChange={(e) => setField('teamSize', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'ما الأثر التشغيلي أو الإداري المرجو تحقيقه بعد التنفيذ أو التدريب؟' : 'What measurable operational or team outcome do you want to achieve?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('expectedOutcome')}
-                    onChange={(e) => setField('expectedOutcome', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
-            {serviceCategory === 'design_branding' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'نطاق التصميم المطلوب' : 'Design Deliverables Needed'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('designScope')}
-                    onChange={(e) => setField('designScope', e.target.value)}
-                    placeholder="Logo, Brand Guidelines, UI/UX"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الجمهور المستهدف' : 'Target Audience'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('targetAudience')}
-                    onChange={(e) => setField('targetAudience', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'هل هناك أمثلة أو توجه بصري تفضلونه؟' : 'Any visual style preferences or reference brands?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('brandDirection')}
-                    onChange={(e) => setField('brandDirection', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Strategic Discovery Questions for Every Service Requester */}
-            <div className="pt-5 border-t border-slate-100 space-y-4">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  {lang === 'ar' ? 'أسئلة التشخيص وفهم الاحتياج' : 'Strategic Project Discovery Questions'}
-                </h3>
-                <p className="text-xs text-slate-500">
-                  {lang === 'ar'
-                    ? 'إجاباتك تساعد فريق الأبرز على اقتراح الحل الأنسب زمنياً ومالياً دون إضاعة وقتك.'
-                    : 'Your answers allow ABRAZ specialists to recommend the right solution scope and investment structure.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? '1. ما الهدف الرئيسي الذي ترغب بتحقيقه من هذه الخدمة؟'
-                      : '1. What is the single most important outcome you want from this project?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('primaryGoal')}
-                    onChange={(e) => setField('primaryGoal', e.target.value)}
-                    placeholder={lang === 'ar' ? 'مثال: تنظيم الحسابات، زيادة المبيعات، أتمتة الطلبات، إطلاق منصة...' : 'e.g. streamline accounting, scale sales, automate workflows, launch platform'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? '2. ما أبرز التحديات أو المشاكل الحالية التي تواجهونها وتريدون معالجتها؟'
-                      : '2. What current operational or business bottlenecks are you trying to solve?'}
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={strDetail('currentChallenges')}
-                    onChange={(e) => setField('currentChallenges', e.target.value)}
-                    placeholder={lang === 'ar' ? 'اشرح لنا التحديات التي تعيق العمل حالياً...' : 'Describe the pain points slowing down your current operations...'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? '3. من هم عملاؤكم أو الفئة المستهدفة؟'
-                      : '3. Who is your target audience / market scope?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('targetMarket')}
-                    onChange={(e) => setField('targetMarket', e.target.value)}
-                    placeholder={lang === 'ar' ? 'شركات B2B / أفراد / بغداد / عموم العراق' : 'B2B, Retail consumers, Iraq, Regional'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? '4. ما الأنظمة أو الأدوات المستخدمة لديكم حالياً؟'
-                      : '4. What systems or tools are you currently using?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('currentTools')}
-                    onChange={(e) => setField('currentTools', e.target.value)}
-                    placeholder={lang === 'ar' ? 'Excel، نظام محاسبي، متجر إلكتروني، لا يوجد...' : 'Excel, QuickBooks, Shopify, manual tracking...'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar'
-                      ? '5. كيف ستقيسون نجاح هذا المشروع؟'
-                      : '5. How will you measure the success of this engagement?'}
-                  </label>
-                  <input
-                    type="text"
-                    value={strDetail('successMetrics')}
-                    onChange={(e) => setField('successMetrics', e.target.value)}
-                    placeholder={lang === 'ar' ? 'مثال: تقليل الوقت بنسبة 50%، تقارير دقيقة...' : 'e.g. Faster reporting, higher conversion, clear KPIs'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? '6. متى تتوقعون اتخاذ قرار التنفيذ؟' : '6. Expected Decision Timeline'}
-                  </label>
-                  <select
-                    value={strDetail('decisionTimeline')}
-                    onChange={(e) => setField('decisionTimeline', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  >
-                    <option value="">{lang === 'ar' ? 'اختر...' : 'Select...'}</option>
-                    <option value="Immediate">{lang === 'ar' ? 'فوراً خلال هذا الأسبوع' : 'Immediately this week'}</option>
-                    <option value="Within 2 Weeks">{lang === 'ar' ? 'خلال أسبوعين' : 'Within 2 weeks'}</option>
-                    <option value="Within 1 Month">{lang === 'ar' ? 'خلال شهر' : 'Within 1 month'}</option>
-                    <option value="Gathering Quotes">{lang === 'ar' ? 'جمع عروض ومقارنة حالياً' : 'Gathering quotes & benchmarking'}</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الميزانية التقديرية' : 'Estimated Budget Range'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('budgetRange')}
-                    onChange={(e) => setField('budgetRange', e.target.value)}
-                    placeholder={lang === 'ar' ? 'اختياري (بالدولار أو الدينار)' : 'Optional (USD or IQD)'}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">{lang === 'ar' ? 'الجدول الزمني المطلوب للتسليم' : 'Target Delivery Timeline'}</label>
-                  <input
-                    type="text"
-                    value={strDetail('timeline')}
-                    onChange={(e) => setField('timeline', e.target.value)}
-                    placeholder="e.g. 3 - 6 weeks"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium mb-1">
-                    {lang === 'ar' ? 'كيف تعرّفت على منصة الأبرز؟' : 'How did you hear about ABRAZ?'}
-                  </label>
-                  <select
-                    value={strDetail('referralSource')}
-                    onChange={(e) => setField('referralSource', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
-                  >
-                    <option value="">{lang === 'ar' ? 'اختر (اختياري)...' : 'Select (Optional)...'}</option>
-                    <option value="Instagram">Instagram (@iqabraz)</option>
-                    <option value="LinkedIn">LinkedIn</option>
-                    <option value="Client Referral">{lang === 'ar' ? 'توصية من عميل أو صديق' : 'Referral / Word of Mouth'}</option>
-                    <option value="Training Course / Library">{lang === 'ar' ? 'الدورات التدريبية أو المكتبة الرقمية' : 'Courses or Digital Library'}</option>
-                    <option value="Search Engine">{lang === 'ar' ? 'بحث Google' : 'Google Search'}</option>
-                    <option value="Other">{lang === 'ar' ? 'مصدر آخر' : 'Other'}</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium mb-1">
-                {lang === 'ar' ? 'تفاصيل وملاحظات إضافية حول المشروع' : 'Additional Project Scope & Notes'}
-              </label>
-              <textarea
-                rows={4}
-                value={strDetail('projectNotes')}
-                onChange={(e) => setField('projectNotes', e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm"
-              />
-            </div>
-
-            {extraAdminFields.length > 0 && (
-              <div className="pt-4 border-t border-slate-100 space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-600">
-                  {lang === 'ar' ? 'حقول إضافية مخصصة للطلب' : 'Additional Form Fields'}
-                </h3>
-                <DynamicFieldsRenderer
-                  lang={lang}
-                  fields={extraAdminFields}
-                  values={dynamicDetails}
-                  onChange={setField}
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {step === 3 && (
-          <div className="space-y-5">
-            <h2 className="text-lg font-bold text-slate-950">
-              {lang === 'ar' ? 'ثالثاً: المرفقات، الرسالة الصوتية، والموافقة' : '3. Reference Files, Voice Brief & Consent'}
-            </h2>
-
-            <MultiFileDropzone
-              lang={lang}
-              files={uploadedFiles}
-              onChange={setUploadedFiles}
-              purpose="service_attachment"
-              isPrivate={true}
-              generateShareToken={true}
-              showToast={showToast}
-              label={
-                lang === 'ar'
-                  ? 'ملفات المواصفات أو الهوية أو الجداول (حتى 25MB، متعدد)'
-                  : 'Supporting Briefs, Spreadsheets, PDFs or Archives (Max 25MB, multi-file)'
-              }
-            />
-
-            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-              <VoicePill
-                lang={lang}
-                reactive="mic"
-                disabled={uploadingVoice}
-                onRecorded={handleVoiceRecorded}
-              />
-              {uploadingVoice && (
-                <div className="text-xs text-cyan-600">
-                  {lang === 'ar' ? 'جاري رفع التسجيل الصوتي...' : 'Uploading voice brief...'}
-                </div>
-              )}
-              {voiceMessages.length > 0 && (
-                <div className="space-y-2">
-                  {voiceMessages.map((v, idx) => (
-                    <div
-                      key={v.id}
-                      className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-white"
-                    >
-                      <audio controls src={v.shareUrl || v.url} className="h-8 flex-1 min-w-[180px]" />
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
-                        <span>{v.durationSeconds}s</span>
-                        <span>{formatBytes(v.size)}</span>
-                        <button
-                          type="button"
-                          onClick={() => setVoiceMessages((prev) => prev.filter((_, i) => i !== idx))}
-                          className="p-1 rounded text-rose-500 hover:bg-rose-500/10"
-                          aria-label={lang === 'ar' ? 'حذف التسجيل' : 'Delete voice brief'}
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <SlideCommit
-              label={
-                lang === 'ar'
-                  ? 'اسحب أو اضغط لتأكيد الموافقة على معالجة البيانات'
-                  : 'Slide or tap to confirm privacy consent'
-              }
-              confirmedLabel={
-                lang === 'ar'
-                  ? 'تم تأكيد الموافقة على معالجة الطلب والخصوصية'
-                  : 'Privacy consent confirmed — ready for review'
-              }
-              confirmed={privacyConfirmed}
-              onConfirmChange={setPrivacyConfirmed}
-            />
-          </div>
-        )}
-
-        {step === 4 && (
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-slate-950">
-                {lang === 'ar' ? 'رابعاً: مراجعة ملخص الطلب والإرسال' : '4. Review Summary & Dispatch'}
+            <div className="space-y-1.5 min-w-0">
+              <h2 className="text-xl font-bold text-[#0F294A]">
+                {savedConfirmation.redirecting
+                  ? ar
+                    ? 'تم تسجيل طلبك بنجاح، جارٍ تحويلك إلى WhatsApp لإكمال إرسال التفاصيل'
+                    : 'Your request has been saved. Redirecting you to WhatsApp to complete sending the details.'
+                  : ar
+                  ? 'تم تسجيل طلبك في موقع الأبرز. لإكمال تقديم الطلب، تأكد من إرسال الرسالة داخل WhatsApp'
+                  : 'Your request is logged on ABRAZ. To finish submitting, please confirm sending the message inside WhatsApp.'}
               </h2>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(generatedMessage);
-                      showToast(lang === 'ar' ? 'تم نسخ التقرير الكامل.' : 'Report copied to clipboard.', 'success');
-                    } catch {
-                      showToast(lang === 'ar' ? 'تعذر النسخ.' : 'Copy failed.', 'error');
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50"
-                >
-                  <Copy className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>{lang === 'ar' ? 'نسخ الملخص' : 'Copy Summary'}</span>
-                </button>
-                {savedRecordId && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>{lang === 'ar' ? 'مسجل في النظام' : 'Saved'}</span>
-                  </span>
-                )}
-              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {ar
+                  ? 'نحن لا نرسل رسائل WhatsApp تلقائياً بالنيابة عنك؛ يرجى الضغط على زر الإرسال داخل محادثة WhatsApp بعد مراجعة نص الطلب.'
+                  : 'We do not automatically send WhatsApp messages on your behalf. Please press Send inside the WhatsApp chat after reviewing the message.'}
+              </p>
             </div>
+          </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAFBFD] border border-slate-200 text-xs">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">
-                {lang === 'ar' ? 'نص الطلب المنظم (يتضمن روابط المرفقات والصوتيات)' : 'Formatted Brief (includes secure links for files & voice notes)'}
-              </label>
-              <textarea
-                rows={11}
-                value={generatedMessage}
-                onChange={(e) => setCustomSummaryOverride(e.target.value)}
-                dir="auto"
-                className="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs leading-relaxed"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-cyan-500/25 bg-cyan-500/[0.04]">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => persistRequest('platform')}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-semibold transition-colors disabled:opacity-50"
-                >
-                  {savedRecordId
-                    ? lang === 'ar'
-                      ? 'تم حفظ الطلب بنجاح'
-                      : 'Request Saved'
-                    : submitting
-                    ? lang === 'ar'
-                      ? 'جاري الحفظ...'
-                      : 'Saving...'
-                    : lang === 'ar'
-                    ? 'حفظ الطلب في المنصة'
-                    : 'Submit to Platform'}
-                </button>
+              <div className="text-slate-500">{ar ? 'رقم الطلب المرجعي' : 'Reference Number'}</div>
+              <div className="font-mono font-bold text-sm text-[#0F4C81] mt-0.5 tabular-nums">
+                {savedConfirmation.requestNumber}
               </div>
-
-              <SlingButton
-                size={52}
-                disabled={submitting}
-                isSubmitting={submitting}
-                onSend={async () => {
-                  await persistRequest('platform');
-                }}
-                ariaLabel={lang === 'ar' ? 'إرسال طلب الخدمة' : 'Submit Service Request'}
-              />
             </div>
+            <div>
+              <div className="text-slate-500">{ar ? 'الخدمة المطلوبة' : 'Requested Service'}</div>
+              <div className="font-bold text-[#0F294A] mt-0.5">{savedConfirmation.serviceNameSnapshot}</div>
+            </div>
+            {savedConfirmation.relatedReference && (
+              <div>
+                <div className="text-slate-500">{ar ? 'المرجع المرتبط' : 'Linked Reference'}</div>
+                <div className="font-bold text-[#0F294A] mt-0.5">{savedConfirmation.relatedReference}</div>
+              </div>
+            )}
+          </div>
 
-            <ContactChannelSelector
-              request={{
-                lang,
-                whatsappNumber: data.company.whatsappIntl,
-                requestType: lang === 'ar' ? 'طلب خدمة' : 'Service Request',
-                referenceNumber: savedOrderMeta?.requestNumber,
-                savedOnPlatform: Boolean(savedOrderMeta?.requestNumber),
-                customerName: customer.fullName,
-                phone: customer.phone,
-                email: customer.email,
-                organization: customer.companyName,
-                city: `${customer.city}${customer.country ? `, ${customer.country}` : ''}`,
-                itemName: selectedLabel,
-                budget: strDetail('budgetRange'),
-                timeline: strDetail('timeline') || strDetail('decisionTimeline'),
-                additionalRequirements: strDetail('projectNotes'),
-                details: generatedMessage,
-                submissionDate: new Date().toISOString().slice(0, 10),
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={savedConfirmation.whatsappUrl}
+              onClick={() => {
+                // Reuses the exact saved order & message without creating a duplicate request
+                setSavedConfirmation((prev) => (prev ? { ...prev, redirecting: false } : prev));
               }}
-              onSelectChannel={(channel) => {
-                if (!savedRecordId) {
-                  void persistRequest(channel);
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{ar ? 'الانتقال إلى WhatsApp' : 'Open WhatsApp'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(savedConfirmation.whatsappMessage);
+                  showToast(ar ? 'تم نسخ نص الطلب بنجاح.' : 'Message copied to clipboard.', 'success');
+                } catch {
+                  showToast(ar ? 'تعذر النسخ التلقائي.' : 'Could not copy automatically.', 'error');
                 }
               }}
-            />
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0F294A]"
+            >
+              <Copy className="w-4 h-4 text-[#0F4C81]" />
+              <span>{ar ? 'نسخ نص الرسالة' : 'Copy Message'}</span>
+            </button>
 
-            <p className="text-xs text-slate-500 leading-relaxed">
-              {lang === 'ar'
-                ? 'ملاحظة: عند اختيار واتساب أو البريد الإلكتروني، يتم تضمين روابط آمنة للمرفقات والتسجيلات الصوتية وفتح تطبيق المراسلة بالملخص المنظم.'
-                : 'Note: WhatsApp and Email dispatches include secure tokenized links for uploaded documents and voice notes alongside your structured brief.'}
-            </p>
+            <button
+              type="button"
+              onClick={handleStartNewRequest}
+              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{ar ? 'تقديم طلب جديد' : 'New Request'}</span>
+            </button>
 
-            {savedOrderMeta && (
-              <div className="space-y-4 pt-2 border-t border-slate-100">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div>
-                    <div className="text-slate-400">{lang === 'ar' ? 'رقم الطلب الموحد:' : 'Order Reference:'}</div>
-                    <div className="font-mono font-bold text-sm text-[#0F4C81]">
-                      {savedOrderMeta.requestNumber}
-                    </div>
+            {savedConfirmation.proofUploadToken &&
+              (data.paymentMethods || []).some((m) => m.isEnabled) && (
+                <button
+                  type="button"
+                  onClick={() => setShowQrModal(true)}
+                  className="px-4 py-3 rounded-xl bg-[#0F294A] text-white text-xs font-semibold"
+                >
+                  {ar ? 'إرفاق إثبات دفع (ZainCash / SuperQi)' : 'Attach QR Payment Receipt'}
+                </button>
+              )}
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold text-slate-500">
+              {ar ? 'معاينة الرسالة المُجهزة لـ WhatsApp:' : 'Prepared WhatsApp Message Preview:'}
+            </div>
+            <pre
+              dir="auto"
+              className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-sans max-h-72 overflow-y-auto"
+            >
+              {savedConfirmation.whatsappMessage}
+            </pre>
+          </div>
+
+          <PushNotificationsOptIn email={email} showLocationOptIn />
+        </RevealSection>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 space-y-5">
+            {/* Context Banner */}
+            {hasContextBanner && (
+              <div className="rounded-2xl border border-[#0F4C81]/25 bg-[#F4F8FC] p-4 sm:p-5 flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1 min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0F4C81]">
+                    {getSourceTypeLabel(queryContext.sourceType, lang)} · {getIntentLabel(queryContext.intent, lang)}
                   </div>
-                  {savedOrderMeta.proofUploadToken && (data.paymentMethods || []).some((m) => m.isEnabled) && (
-                    <button
-                      type="button"
-                      onClick={() => setShowQrModal(true)}
-                      className="px-4 py-2 rounded-lg bg-[#0A0F1A] text-white font-semibold"
-                    >
-                      {lang === 'ar' ? 'إرفاق إثبات دفع (ZainCash / SuperQi)' : 'Attach QR Transfer Receipt'}
-                    </button>
+                  <div className="text-sm font-bold text-[#0F294A]">
+                    {relatedReferenceLabel || resolvedServiceName}
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    {ar
+                      ? 'تم ربط هذا المرجع تلقائياً بطلبك ليظهر لفريق الأبرز، ويمكنك تغيير نوع الخدمة بحرية أدناه.'
+                      : 'This reference is linked to your request automatically. You can still change the requested service below.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setContextDismissed(true)}
+                  className="text-xs font-semibold text-slate-500 hover:text-[#0F294A]"
+                >
+                  {ar ? 'إخفاء' : 'Hide'}
+                </button>
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
+              {/* 10 Core Fields */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="req-full-name" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '1. الاسم الكامل *' : '1. Full Name *'}
+                  </label>
+                  <input
+                    id="req-full-name"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => {
+                      setFullName(e.target.value);
+                      if (fieldErrors.fullName) setFieldErrors((p) => ({ ...p, fullName: '' }));
+                    }}
+                    placeholder={ar ? 'الاسم الثلاثي أو الكامل' : 'Your full name'}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20 ${
+                      fieldErrors.fullName ? 'border-rose-400' : 'border-slate-200'
+                    }`}
+                  />
+                  {fieldErrors.fullName && (
+                    <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {fieldErrors.fullName}
+                    </p>
                   )}
                 </div>
-                <PushNotificationsOptIn email={customer.email} showLocationOptIn />
+
+                <div>
+                  <label htmlFor="req-company" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '2. الشركة / المؤسسة (اختياري)' : '2. Company / Organization (Optional)'}
+                  </label>
+                  <input
+                    id="req-company"
+                    type="text"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder={ar ? 'اسم الشركة أو المكتب' : 'Company or office name'}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="req-phone" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '3. رقم الهاتف العراقي *' : '3. Iraqi Phone Number *'}
+                  </label>
+                  <input
+                    id="req-phone"
+                    type="tel"
+                    inputMode="tel"
+                    dir="ltr"
+                    required
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                    }}
+                    placeholder="07809858673"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white text-start focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20 ${
+                      fieldErrors.phone ? 'border-rose-400' : 'border-slate-200'
+                    }`}
+                  />
+                  {fieldErrors.phone ? (
+                    <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {fieldErrors.phone}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      {ar ? 'يدعم الأرقام العربية والإنجليزية (077 / 078 / 075 / +964).' : 'Supports Arabic & English digits (077 / 078 / 075 / +964).'}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="req-email" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '4. البريد الإلكتروني (اختياري)' : '4. Email Address (Optional)'}
+                  </label>
+                  <input
+                    id="req-email"
+                    type="email"
+                    dir="ltr"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                    }}
+                    placeholder="name@company.com"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white text-start focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20 ${
+                      fieldErrors.email ? 'border-rose-400' : 'border-slate-200'
+                    }`}
+                  />
+                  {fieldErrors.email && (
+                    <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="req-activity" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '5. مجال أو نشاط العمل *' : '5. Business Activity *'}
+                  </label>
+                  <input
+                    id="req-activity"
+                    type="text"
+                    required
+                    value={businessActivity}
+                    onChange={(e) => {
+                      setBusinessActivity(e.target.value);
+                      if (fieldErrors.businessActivity) {
+                        setFieldErrors((p) => ({ ...p, businessActivity: '' }));
+                      }
+                    }}
+                    placeholder={ar ? 'مثال: تجارة، مقاولات، عيادة، مكتب محاسبة...' : 'e.g. Retail, Construction, Clinic...'}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20 ${
+                      fieldErrors.businessActivity ? 'border-rose-400' : 'border-slate-200'
+                    }`}
+                  />
+                  {fieldErrors.businessActivity && (
+                    <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {fieldErrors.businessActivity}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="req-service" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '6. الخدمة المطلوبة *' : '6. Requested Service *'}
+                  </label>
+                  <select
+                    id="req-service"
+                    required
+                    value={serviceCategory}
+                    onChange={(e) => setServiceCategory(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20"
+                  >
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {ar ? opt.ar : opt.en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            )}
-          </div>
-        )}
 
-        {/* Navigation Footer */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-          <button
-            type="button"
-            disabled={step === 1}
-            onClick={() => goToStep(Math.max(1, step - 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40"
-          >
-            <PrevIcon className="w-3.5 h-3.5" />
-            <span>{t(UI_TEXT.actions.previous, lang)}</span>
-          </button>
-
-          {step < 4 && (
-            <MagneticButton
-              type="button"
-              onClick={() => {
-                if (step === 1) {
-                  if (!customer.fullName.trim() || !customer.email.trim() || !customer.phone.trim()) {
-                    showToast(
-                      lang === 'ar' ? 'يرجى إدخال الاسم والبريد ورقم الهاتف.' : 'Please enter name, email, and phone.',
-                      'error'
-                    );
-                    return;
+              <div>
+                <label htmlFor="req-description" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                  {ar ? '7. وصف الطلب وتفاصيل المشروع *' : '7. Request Description *'}
+                </label>
+                <textarea
+                  id="req-description"
+                  rows={4}
+                  required
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    if (fieldErrors.description) setFieldErrors((p) => ({ ...p, description: '' }));
+                  }}
+                  placeholder={
+                    ar
+                      ? 'اشرح بإيجاز ما الذي تحتاج تنفيذه، أو الهدف الرئيسي من المشروع...'
+                      : 'Briefly describe what you need built or achieved...'
                   }
-                }
-                if (step === 3 && !privacyConfirmed) {
-                  showToast(
-                    lang === 'ar' ? 'يرجى تأكيد الموافقة على الخصوصية للمتابعة.' : 'Please confirm privacy consent.',
-                    'error'
-                  );
-                  return;
-                }
-                goToStep(Math.min(4, step + 1));
-              }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0A0F1A] hover:bg-[#0F4C81] text-white text-xs font-semibold"
-            >
-              <span>{t(UI_TEXT.actions.next, lang)}</span>
-              <NextIcon className="w-3.5 h-3.5" />
-            </MagneticButton>
-          )}
-        </div>
-      </RevealSection>
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20 ${
+                    fieldErrors.description ? 'border-rose-400' : 'border-slate-200'
+                  }`}
+                />
+                {fieldErrors.description && (
+                  <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    {fieldErrors.description}
+                  </p>
+                )}
+              </div>
 
-      {showQrModal && savedOrderMeta?.proofUploadToken && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="req-notes" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '8. ملاحظات إضافية (اختياري)' : '8. Additional Notes (Optional)'}
+                  </label>
+                  <textarea
+                    id="req-notes"
+                    rows={2}
+                    value={additionalNotes}
+                    onChange={(e) => setAdditionalNotes(e.target.value)}
+                    placeholder={ar ? 'أي توقيت مفضل أو ملاحظة مهمة...' : 'Preferred timeline or extra context...'}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="req-budget" className="block text-xs font-semibold text-[#0F294A] mb-1.5">
+                    {ar ? '9. الميزانية المتوقعة (اختياري)' : '9. Expected Budget (Optional)'}
+                  </label>
+                  <select
+                    id="req-budget"
+                    value={expectedBudget}
+                    onChange={(e) => setExpectedBudget(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/20"
+                  >
+                    {BUDGET_PRESETS.map((b) => (
+                      <option key={b.value} value={b.value}>
+                        {ar ? b.ar : b.en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* 10. Optional Attachments / Voice / Address */}
+              <div className="rounded-xl border border-slate-200 bg-[#FAFBFD] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowOptionalExtras((v) => !v)}
+                  className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-[#0F294A]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Paperclip className="w-4 h-4 text-[#0F4C81]" />
+                    <span>
+                      {ar
+                        ? '10. المرفقات والملفات والتسجيل الصوتي والعنوان (اختياري)'
+                        : '10. Attachments, Voice Brief & Location (Optional)'}
+                    </span>
+                    {(uploadedFiles.length > 0 || voiceMessages.length > 0) && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] tabular-nums">
+                        {uploadedFiles.length + voiceMessages.length}
+                      </span>
+                    )}
+                  </span>
+                  {showOptionalExtras ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
+
+                {showOptionalExtras && (
+                  <div className="p-4 pt-2 border-t border-slate-200 space-y-5 bg-white">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-medium text-slate-600 mb-1">
+                          {ar ? 'المدينة / المحافظة' : 'City / Governorate'}
+                        </label>
+                        <input
+                          type="text"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"
+                        />
+                      </div>
+                      <SmartAddressField
+                        lang={lang}
+                        value={addressText}
+                        selectedAddress={structuredAddress}
+                        onChange={(nextText, nextAddr) => {
+                          setAddressText(nextText);
+                          setStructuredAddress(nextAddr);
+                          if (nextAddr?.city) setCity(nextAddr.city);
+                        }}
+                      />
+                    </div>
+
+                    <MultiFileDropzone
+                      lang={lang}
+                      files={uploadedFiles}
+                      onChange={setUploadedFiles}
+                    />
+
+                    <div className="space-y-2">
+                      <div className="text-xs font-semibold text-slate-700">
+                        {ar ? 'رسالة صوتية مختصرة (اختياري)' : 'Short Voice Note (Optional)'}
+                      </div>
+                      <VoicePill
+                        lang={lang}
+                        disabled={uploadingVoice}
+                        onRecorded={handleVoiceRecorded}
+                      />
+                      {voiceMessages.length > 0 && (
+                        <div className="space-y-1.5 pt-1">
+                          {voiceMessages.map((v, idx) => (
+                            <div
+                              key={v.id}
+                              className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs"
+                            >
+                              <span className="truncate">
+                                {v.name} ({v.durationSeconds}s · {formatBytes(v.size)})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setVoiceMessages((prev) => prev.filter((_, i) => i !== idx))}
+                                className="p-1 text-rose-500 hover:bg-rose-50 rounded"
+                                aria-label={ar ? 'حذف التسجيل' : 'Remove voice note'}
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting || uploadingVoice}
+                className="w-full py-3.5 px-6 rounded-xl bg-[#0F294A] hover:bg-[#0F4C81] text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>
+                  {submitting
+                    ? ar
+                      ? 'جارٍ تسجيل الطلب...'
+                      : 'Saving request...'
+                    : ar
+                    ? 'تسجيل الطلب والانتقال إلى WhatsApp'
+                    : 'Submit Request & Continue to WhatsApp'}
+                </span>
+              </button>
+
+              <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                {ar
+                  ? 'يُحفظ طلبك تلقائياً في سجل الأبرز أولاً، ثم يتم فتح محادثة WhatsApp برسالة جاهزة لتؤكد إرسالها بنفسك.'
+                  : 'Your request is saved in ABRAZ first, then WhatsApp opens with a pre-filled message for you to review and send.'}
+              </p>
+            </div>
+          </div>
+
+          {/* Live Summary Sidebar */}
+          <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
+              <div className="space-y-0.5">
+                <h2 className="text-sm font-bold text-[#0F294A]">
+                  {ar ? 'ملخص الطلب قبل الإرسال' : 'Pre-Submit Summary'}
+                </h2>
+                <p className="text-[11px] font-medium text-emerald-700">
+                  {ar ? 'مسودة محفوظة تلقائياً' : 'Autosaved draft'}
+                </p>
+              </div>
+
+              <dl className="space-y-2.5 text-xs border-t border-slate-100 pt-3">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">{ar ? 'الخدمة:' : 'Service:'}</dt>
+                  <dd className="font-semibold text-[#0F294A] text-end">{resolvedServiceName}</dd>
+                </div>
+                {relatedReferenceLabel && (
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-slate-500">{ar ? 'المرجع:' : 'Reference:'}</dt>
+                    <dd className="font-semibold text-[#0F4C81] text-end">{relatedReferenceLabel}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">{ar ? 'الاسم:' : 'Name:'}</dt>
+                  <dd className="font-medium text-[#0F294A] text-end">{fullName.trim() || '—'}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">{ar ? 'الهاتف:' : 'Phone:'}</dt>
+                  <dd dir="ltr" className="font-mono font-medium text-[#0F294A] text-end">
+                    {normalizeIraqiPhone(phone) || '—'}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">{ar ? 'الميزانية:' : 'Budget:'}</dt>
+                  <dd className="font-medium text-[#0F294A] text-end">{expectedBudget || '—'}</dd>
+                </div>
+              </dl>
+
+              <div className="pt-3 border-t border-slate-100 space-y-1.5">
+                <div className="text-[11px] font-semibold text-slate-500">
+                  {ar ? 'معاينة رسالة WhatsApp:' : 'WhatsApp Message Preview:'}
+                </div>
+                <pre
+                  dir="auto"
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 whitespace-pre-wrap leading-[1.45] font-sans max-h-72 overflow-y-auto"
+                >
+                  {previewWhatsAppMessage}
+                </pre>
+              </div>
+            </div>
+          </aside>
+        </form>
+      )}
+
+      {showQrModal && savedConfirmation?.proofUploadToken && (
         <PaymentCheckoutModal
-          requestNumber={savedOrderMeta.requestNumber}
-          proofUploadToken={savedOrderMeta.proofUploadToken}
-          title={selectedLabel}
+          requestNumber={savedConfirmation.requestNumber}
+          proofUploadToken={savedConfirmation.proofUploadToken}
+          title={savedConfirmation.serviceNameSnapshot}
           onClose={() => setShowQrModal(false)}
         />
       )}

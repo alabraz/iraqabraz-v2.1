@@ -10,6 +10,7 @@ import {
   StaggerGrid,
 } from '../components/MotionPrimitives';
 import type { ServiceCategoryId, ServiceItem } from '../types/platform';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
 
 const LEGACY_CATEGORY_LABELS: Record<ServiceCategoryId, { ar: string; en: string }> = {
   administrative: { ar: 'الخدمات الإدارية', en: 'Administrative' },
@@ -72,7 +73,17 @@ export const ServicesPage: React.FC = () => {
 
   const requestThisService = (srv: ServiceItem) => {
     setPreselectedService(srv.category);
-    navigate(`/request-service?service=${encodeURIComponent(srv.slug)}`);
+    navigate(
+      createServiceRequestUrl({
+        sourceType: 'service',
+        sourceId: srv.id,
+        serviceId: srv.id,
+        serviceSlug: srv.slug,
+        serviceCategory: srv.category,
+        intent: 'service_inquiry',
+        label: ar ? srv.titleAr : srv.titleEn,
+      })
+    );
   };
 
   return (

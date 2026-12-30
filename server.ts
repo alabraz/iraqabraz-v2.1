@@ -68,6 +68,16 @@ import {
 import { runSupabaseMigration } from './server/migrateJsonToSupabase.ts';
 import { registerBrandingAndDocumentRoutes } from './server/brandingDocumentsRoutes.ts';
 import { registerPortfolioSystemRoutes } from './server/portfolioSystemRoutes.ts';
+import { registerContentSocialLinksRoutes } from './server/contentSocialLinksRoutes.ts';
+import {
+  ABRAZ_WA_NUMBER,
+  buildServiceRequestWhatsAppMessage,
+  buildServiceRequestWhatsAppUrl,
+  isValidIraqiPhone,
+  normalizeIraqiPhone,
+  type ServiceRequestIntent,
+  type ServiceRequestSourceType,
+} from './src/utils/serviceRequestRouting.ts';
 import { registerArchitectureRoutes } from './server/architectureRoutes.ts';
 import { normalizeCorporateExperience } from './src/utils/corporateExperience.ts';
 import type {
@@ -1131,23 +1141,127 @@ async function startServer() {
     }
   });
 
-  // Public Service Request Submission (links signed-in client or registers new client)
+  // Public Service Request Submission (supports optional email, Iraqi phone validation, idempotency, and historical snapshots)
   app.post('/api/public/service-requests', safeAsyncRoute('service-requests', async (req, res) => {
     const body = req.body || {};
     const customer = body.customer || {};
     const fullName = sanitizeShortText(customer.fullName, 120);
-    const email = sanitizeShortText(customer.email, 160).toLowerCase();
-    const phone = sanitizeShortText(customer.phone, 50);
+    const rawEmail = sanitizeShortText(customer.email, 160).toLowerCase();
+    const rawPhone = sanitizeShortText(customer.phone, 50);
+    const normalizedPhone = normalizeIraqiPhone(rawPhone);
+    const businessActivity = sanitizeShortText(body.businessActivity || customer.businessActivity, 160);
     const serviceCategory = sanitizeShortText(body.serviceCategory, 80);
+    const description = sanitizeShortText(
+      body.description || body.dynamicDetails?.projectDescription || '',
+      3000
+    );
+    const expectedBudget = sanitizeShortText(body.expectedBudget || body.dynamicDetails?.budgetRange || '', 120);
+    const additionalNotes = sanitizeShortText(body.additionalNotes || '', 1500);
+    const idempotencyKey = sanitizeShortText(body.idempotencyKey, 120) || undefined;
 
-    if (!fullName || !isValidEmail(email) || !phone || !serviceCategory) {
+    if (!fullName || !serviceCategory) {
       return res.status(400).json({
         code: 'VALIDATION_ERROR',
-        error: 'يرجى التأكد من إكمال جميع الحقول المطلوبة.',
+        error: 'يرجى التأكد من إدخال الاسم الكامل واختيار الخدمة المطلوبة.',
+      });
+    }
+    if (!rawPhone || !isValidIraqiPhone(rawPhone)) {
+      return res.status(400).json({
+        code: 'INVALID_PHONE',
+        error: 'يرجى إدخال رقم هاتف عراقي صحيح (مثال: 07809858673).',
+      });
+    }
+    if (rawEmail && !isValidEmail(rawEmail)) {
+      return res.status(400).json({
+        code: 'INVALID_EMAIL',
+        error: 'صيغة البريد الإلكتروني غير صحيحة.',
       });
     }
 
     const db = loadDatabase();
+
+    // Idempotency guard against duplicate submissions / double-clicks
+    if (idempotencyKey) {
+      const existingReq = db.serviceRequests.find((r) => r.idempotencyKey === idempotencyKey);
+      if (existingReq) {
+        const existingSiteReq = db.siteRequests.find((sr) => sr.linkedEntityId === existingReq.id);
+        const existingNumber = existingReq.requestNumber || existingSiteReq?.requestNumber || existingReq.id;
+        const relatedReference =
+          existingReq.projectNameSnapshot ||
+          existingReq.partnerNameSnapshot ||
+          existingReq.sourceLabelSnapshot ||
+          '';
+        const waUrl = buildServiceRequestWhatsAppUrl(
+          {
+            requestNumber: existingNumber,
+            customerName: existingReq.customer.fullName,
+            companyName: existingReq.customer.companyName,
+            phone: existingReq.customer.phone,
+            email: existingReq.customer.email,
+            businessActivity: existingReq.businessActivity,
+            serviceName: existingReq.serviceNameSnapshot || existingReq.serviceCategory,
+            relatedReference,
+            description: String(existingReq.dynamicDetails?.projectDescription || ''),
+            budget: existingReq.expectedBudget,
+            additionalNotes: existingReq.additionalNotes,
+          },
+          db.company?.whatsappIntl || ABRAZ_WA_NUMBER
+        );
+        return res.status(200).json({
+          id: existingReq.id,
+          requestId: existingSiteReq?.id || existingReq.id,
+          requestNumber: existingNumber,
+          clientId: existingReq.clientId || null,
+          serviceNameSnapshot: existingReq.serviceNameSnapshot || existingReq.serviceCategory,
+          projectNameSnapshot: existingReq.projectNameSnapshot || null,
+          partnerNameSnapshot: existingReq.partnerNameSnapshot || null,
+          sourceLabelSnapshot: existingReq.sourceLabelSnapshot || null,
+          whatsappUrl: waUrl,
+          duplicatePrevented: true,
+          createdAt: existingReq.createdAt,
+        });
+      }
+    }
+
+    const phone = normalizedPhone || rawPhone;
+    const whatsapp = normalizeIraqiPhone(sanitizeShortText(customer.whatsapp, 50) || rawPhone) || phone;
+    const email = rawEmail;
+
+    // Resolve historical snapshots from real DB records so future deletions never erase context
+    const serviceIdParam = sanitizeShortText(body.serviceId, 100) || undefined;
+    const projectIdParam = sanitizeShortText(body.projectId, 100) || undefined;
+    const partnerIdParam = sanitizeShortText(body.partnerId, 100) || undefined;
+    const sourceType = (sanitizeShortText(body.sourceType, 40) || 'direct') as ServiceRequestSourceType;
+    const sourceId = sanitizeShortText(body.sourceId, 120) || undefined;
+    const requestIntent = (sanitizeShortText(body.requestIntent, 40) || 'service_inquiry') as ServiceRequestIntent;
+
+    const matchedService = db.services.find(
+      (s) => s.id === serviceIdParam || s.slug === serviceIdParam || s.category === serviceCategory
+    );
+    const matchedProject = projectIdParam
+      ? db.portfolio.find((p) => p.id === projectIdParam || p.slug === projectIdParam)
+      : undefined;
+    const matchedPartner = partnerIdParam
+      ? (db.portfolioClients || []).find((c) => c.id === partnerIdParam || c.slug === partnerIdParam)
+      : undefined;
+
+    const serviceNameSnapshot =
+      sanitizeShortText(body.serviceNameSnapshot, 180) ||
+      (matchedService ? matchedService.titleAr || matchedService.titleEn : serviceCategory);
+    const projectNameSnapshot =
+      (matchedProject ? matchedProject.titleAr || matchedProject.titleEn : undefined) ||
+      sanitizeShortText(body.projectNameSnapshot, 180) ||
+      undefined;
+    const partnerNameSnapshot =
+      (matchedPartner ? matchedPartner.nameAr || matchedPartner.nameEn : undefined) ||
+      sanitizeShortText(body.partnerNameSnapshot, 180) ||
+      undefined;
+    const sourceLabelSnapshot =
+      sanitizeShortText(body.sourceLabelSnapshot, 180) ||
+      projectNameSnapshot ||
+      partnerNameSnapshot ||
+      undefined;
+
     const reqType: SiteRequestType =
       body.requestType === 'quote_request'
         ? 'quote_request'
@@ -1155,28 +1269,45 @@ async function startServer() {
         ? 'paid_service'
         : 'service_request';
 
-    const { client: linkedClient, isNew: isNewCrm } = upsertCrmClientFromSubmission(db, {
-      email,
-      fullName,
-      companyName: sanitizeShortText(customer.companyName, 120),
-      phone,
-      country: sanitizeShortText(customer.country, 80),
-      city: sanitizeShortText(customer.city, 80),
-      address: sanitizeShortText(customer.address, 300),
-      requestType: reqType,
-      source: 'service_request',
-      analyticsConsent: Boolean(body.analyticsConsent),
-      trafficSource: sanitizeShortText(body.trafficSource, 120),
-      userAgent: req.headers['user-agent'] || '',
-      approxLocation: body.approxLocation,
-    });
-    const linkedVisitor = linkVisitorToCustomerOnSubmission(db, {
-      visitorId: body.visitorId,
-      clientId: linkedClient.id,
-      email,
-      country: sanitizeShortText(customer.country, 80),
-      city: sanitizeShortText(customer.city, 80),
-    });
+    const crmEmail = email || `${phone}@phone.abraz.local`;
+    let linkedClientId: string | undefined;
+    let isNewCrm = false;
+    let linkedClientObj: StoredClientAccount | null = null;
+
+    if (email) {
+      const upserted = upsertCrmClientFromSubmission(db, {
+        email,
+        fullName,
+        companyName: sanitizeShortText(customer.companyName, 120),
+        phone,
+        country: sanitizeShortText(customer.country, 80) || 'Iraq',
+        city: sanitizeShortText(customer.city, 80),
+        address: sanitizeShortText(customer.address, 300),
+        requestType: reqType,
+        source: 'service_request',
+        analyticsConsent: Boolean(body.analyticsConsent),
+        trafficSource: sanitizeShortText(body.trafficSource, 120),
+        userAgent: req.headers['user-agent'] || '',
+        approxLocation: body.approxLocation,
+      });
+      linkedClientObj = upserted.client;
+      linkedClientId = upserted.client.id;
+      isNewCrm = upserted.isNew;
+      if (typeof body.ageRange === 'string' && body.ageRange.trim()) {
+        linkedClientObj.ageRange = sanitizeShortText(body.ageRange, 40);
+      }
+    }
+
+    const linkedVisitor =
+      linkedClientId && email
+        ? linkVisitorToCustomerOnSubmission(db, {
+            visitorId: body.visitorId,
+            clientId: linkedClientId,
+            email,
+            country: sanitizeShortText(customer.country, 80),
+            city: sanitizeShortText(customer.city, 80),
+          })
+        : { consentRecord: undefined, visitorProfile: undefined };
 
     const voiceMessages = sanitizeVoiceMessagesInput(body.voiceMessages);
     const structuredAttachments = sanitizeAttachmentsInput(body.attachments);
@@ -1185,28 +1316,127 @@ async function startServer() {
       : [];
     const combinedAttachments = structuredAttachments.length > 0 ? structuredAttachments : fallbackAttachments;
 
-    if (typeof body.ageRange === 'string' && body.ageRange.trim()) {
-      linkedClient.ageRange = sanitizeShortText(body.ageRange, 40);
+    const recordId = `req-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    const paymentAmount = typeof body.paymentAmount === 'number' && body.paymentAmount > 0 ? body.paymentAmount : null;
+    const paymentCurrency = body.paymentCurrency === 'IQD' ? 'IQD' : 'USD';
+    const uaInfo = parseUserAgentInfo(req.headers['user-agent'] || '');
+
+    const dynamicDetailsObj: Record<string, string | string[] | boolean> =
+      typeof body.dynamicDetails === 'object' && body.dynamicDetails ? { ...body.dynamicDetails } : {};
+    if (description && !dynamicDetailsObj.projectDescription) {
+      dynamicDetailsObj.projectDescription = description;
     }
+    if (businessActivity) dynamicDetailsObj.businessActivity = businessActivity;
+    if (expectedBudget) dynamicDetailsObj.budgetRange = expectedBudget;
+    if (additionalNotes) dynamicDetailsObj.additionalNotes = additionalNotes;
+
+    const siteReq = createSiteRequestRecord(db, {
+      clientId: linkedClientId,
+      requestType: reqType,
+      requesterName: fullName,
+      contactInfo: {
+        email: email || undefined,
+        phone,
+        whatsapp,
+        city: sanitizeShortText(customer.city, 80),
+        country: sanitizeShortText(customer.country, 80) || 'Iraq',
+        companyName: sanitizeShortText(customer.companyName, 120),
+      },
+      title: `${serviceNameSnapshot}${customer.companyName ? ` — ${sanitizeShortText(customer.companyName, 120)}` : ''}`,
+      details: {
+        serviceCategory,
+        serviceId: serviceIdParam,
+        serviceNameSnapshot,
+        projectId: projectIdParam,
+        projectNameSnapshot,
+        partnerId: partnerIdParam,
+        partnerNameSnapshot,
+        sourceType,
+        sourceId,
+        sourceLabelSnapshot,
+        requestIntent,
+        businessActivity,
+        expectedBudget,
+        additionalNotes,
+        dynamicDetails: dynamicDetailsObj,
+      },
+      attachments: combinedAttachments,
+      paymentRequired: Boolean(body.paymentRequired || (paymentAmount && paymentAmount > 0)),
+      paymentAmount,
+      paymentCurrency,
+      paymentMethod: typeof body.paymentMethod === 'string' ? sanitizeShortText(body.paymentMethod, 40) : undefined,
+      linkedEntityType: 'service_request',
+      linkedEntityId: recordId,
+      actorUsername: email || crmEmail,
+      approxLocation: sanitizeApproxLocation(body.approxLocation),
+      deviceInfo: {
+        ...uaInfo,
+        trafficSource: body.analyticsConsent ? sanitizeShortText(body.trafficSource, 120) : undefined,
+      },
+    });
+
+    const relatedReference = [projectNameSnapshot, partnerNameSnapshot]
+      .filter(Boolean)
+      .join(' / ') || sourceLabelSnapshot || '';
+
+    const exactWhatsAppMessage = buildServiceRequestWhatsAppMessage({
+      requestNumber: siteReq.requestNumber,
+      customerName: fullName,
+      companyName: sanitizeShortText(customer.companyName, 120),
+      phone,
+      email,
+      businessActivity,
+      serviceName: serviceNameSnapshot,
+      relatedReference,
+      description,
+      budget: expectedBudget,
+      additionalNotes,
+    });
+    const whatsappUrl = buildServiceRequestWhatsAppUrl(
+      {
+        requestNumber: siteReq.requestNumber,
+        customerName: fullName,
+        companyName: sanitizeShortText(customer.companyName, 120),
+        phone,
+        email,
+        businessActivity,
+        serviceName: serviceNameSnapshot,
+        relatedReference,
+        description,
+        budget: expectedBudget,
+        additionalNotes,
+      },
+      db.company?.whatsappIntl || ABRAZ_WA_NUMBER
+    );
+
+    siteReq.details = {
+      ...siteReq.details,
+      generatedMessage: exactWhatsAppMessage,
+    };
+    siteReq.voiceMessages = voiceMessages;
+    siteReq.schemaVersion = db.dynamicForms?.service_request?.schemaVersion;
+    siteReq.formSchemaSnapshot = db.dynamicForms?.service_request?.fields;
 
     const record: ServiceRequestRecord = {
-      id: `req-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-      clientId: linkedClient.id,
+      id: recordId,
+      requestNumber: siteReq.requestNumber,
+      clientId: linkedClientId,
       customer: {
         fullName,
         companyName: sanitizeShortText(customer.companyName, 120),
         phone,
-        whatsapp: sanitizeShortText(customer.whatsapp, 50) || phone,
-        email,
-        country: sanitizeShortText(customer.country, 80),
+        whatsapp,
+        email: email || undefined,
+        country: sanitizeShortText(customer.country, 80) || 'Iraq',
         city: sanitizeShortText(customer.city, 80),
-        address: sanitizeShortText(customer.address, 300) || linkedClient?.address || undefined,
-        gender: linkedClient?.gender,
-        dateOfBirth: linkedClient?.dateOfBirth,
+        address: sanitizeShortText(customer.address, 300) || linkedClientObj?.address || undefined,
+        gender: linkedClientObj?.gender,
+        dateOfBirth: linkedClientObj?.dateOfBirth,
         preferredContact:
           customer.preferredContact === 'email' || customer.preferredContact === 'phone'
             ? customer.preferredContact
             : 'whatsapp',
+        businessActivity: businessActivity || undefined,
         websiteUrl: sanitizeShortText(customer.websiteUrl, 240) || undefined,
         instagramUrl: sanitizeShortText(customer.instagramUrl, 240) || undefined,
         xUrl: sanitizeShortText(customer.xUrl, 240) || undefined,
@@ -1216,15 +1446,28 @@ async function startServer() {
         linkedinUrl: sanitizeShortText(customer.linkedinUrl, 240) || undefined,
       },
       serviceCategory,
-      serviceId: sanitizeShortText(body.serviceId, 80) || undefined,
-      dynamicDetails: typeof body.dynamicDetails === 'object' && body.dynamicDetails ? body.dynamicDetails : {},
+      serviceId: serviceIdParam,
+      serviceNameSnapshot,
+      projectId: projectIdParam,
+      projectNameSnapshot,
+      partnerId: partnerIdParam,
+      partnerNameSnapshot,
+      sourceType,
+      sourceId,
+      sourceLabelSnapshot,
+      requestIntent,
+      businessActivity: businessActivity || undefined,
+      expectedBudget: expectedBudget || undefined,
+      additionalNotes: additionalNotes || undefined,
+      idempotencyKey,
+      dynamicDetails: dynamicDetailsObj,
       attachmentUrls: combinedAttachments.map((a) => a.url),
       voiceMessages,
       submittedVia:
         body.submittedVia === 'whatsapp' || body.submittedVia === 'email'
           ? body.submittedVia
-          : 'platform',
-      generatedMessage: sanitizeShortText(body.generatedMessage, 4000),
+          : 'whatsapp',
+      generatedMessage: exactWhatsAppMessage,
       status: 'new',
       internalNotes: '',
       createdAt: new Date().toISOString(),
@@ -1236,59 +1479,21 @@ async function startServer() {
         (db.analytics.serviceRequestCountByCategory[serviceCategory] || 0) + 1;
     }
 
-    const paymentAmount = typeof body.paymentAmount === 'number' && body.paymentAmount > 0 ? body.paymentAmount : null;
-    const paymentCurrency = body.paymentCurrency === 'IQD' ? 'IQD' : 'USD';
-    const uaInfo = parseUserAgentInfo(req.headers['user-agent'] || '');
-    const siteReq = createSiteRequestRecord(db, {
-      clientId: linkedClient.id,
-      requestType: reqType,
-      requesterName: fullName,
-      contactInfo: {
-        email,
-        phone,
-        whatsapp: record.customer.whatsapp,
-        city: record.customer.city,
-        country: record.customer.country,
-        companyName: record.customer.companyName,
-      },
-      title: `${serviceCategory}${record.customer.companyName ? ` — ${record.customer.companyName}` : ''}`,
-      details: {
-        serviceCategory,
-        serviceId: record.serviceId,
-        dynamicDetails: record.dynamicDetails,
-        generatedMessage: record.generatedMessage,
-      },
-      attachments: combinedAttachments,
-      paymentRequired: Boolean(body.paymentRequired || (paymentAmount && paymentAmount > 0)),
-      paymentAmount,
-      paymentCurrency,
-      paymentMethod: typeof body.paymentMethod === 'string' ? sanitizeShortText(body.paymentMethod, 40) : undefined,
-      linkedEntityType: 'service_request',
-      linkedEntityId: record.id,
-      actorUsername: email,
-      approxLocation: sanitizeApproxLocation(body.approxLocation),
-      deviceInfo: {
-        ...uaInfo,
-        trafficSource: body.analyticsConsent ? sanitizeShortText(body.trafficSource, 120) : undefined,
-      },
-    });
-    siteReq.voiceMessages = voiceMessages;
-    siteReq.schemaVersion = db.dynamicForms?.service_request?.schemaVersion;
-    siteReq.formSchemaSnapshot = db.dynamicForms?.service_request?.fields;
+    if (linkedClientObj && email) {
+      appendClientNotification(db, {
+        clientId: linkedClientObj.id,
+        clientEmail: email,
+        requestId: siteReq.id,
+        requestNumber: siteReq.requestNumber,
+        kind: 'booking_confirmation',
+        titleAr: `تم استلام طلبك بنجاح (${siteReq.requestNumber})`,
+        titleEn: `Request Received (${siteReq.requestNumber})`,
+        messageAr: `نشكرك لتواصلك مع الأبرز. طلبك الخاص بـ ${serviceNameSnapshot} قيد المراجعة الآن.`,
+        messageEn: `Thank you for contacting ABRAZ. Your ${serviceNameSnapshot} request is now queued for review.`,
+      });
+    }
 
-    appendClientNotification(db, {
-      clientId: linkedClient.id,
-      clientEmail: email,
-      requestId: siteReq.id,
-      requestNumber: siteReq.requestNumber,
-      kind: 'booking_confirmation',
-      titleAr: `تم استلام طلبك بنجاح (${siteReq.requestNumber})`,
-      titleEn: `Request Received (${siteReq.requestNumber})`,
-      messageAr: `نشكرك لتواصلك مع أبراز. طلبك الخاص بـ ${serviceCategory} قيد المراجعة الآن.`,
-      messageEn: `Thank you for contacting ABRAZ. Your ${serviceCategory} request is now queued for review.`,
-    });
-
-    if (isNewCrm) {
+    if (isNewCrm && email) {
       appendNotification(db, {
         type: 'crm_client',
         titleAr: `عميل CRM جديد تلقائياً: ${fullName}`,
@@ -1301,17 +1506,26 @@ async function startServer() {
 
     appendNotification(db, {
       type: 'service_request',
-      titleAr: `طلب جديد (${siteReq.requestNumber}): ${serviceCategory}`,
-      titleEn: `New Request (${siteReq.requestNumber}): ${serviceCategory}`,
-      bodyAr: `من ${fullName} (${record.customer.companyName || email})`,
-      bodyEn: `Submitted by ${fullName} (${record.customer.companyName || email})`,
+      titleAr: `طلب جديد (${siteReq.requestNumber}): ${serviceNameSnapshot}`,
+      titleEn: `New Request (${siteReq.requestNumber}): ${serviceNameSnapshot}`,
+      bodyAr: `من ${fullName} (${record.customer.companyName || phone})`,
+      bodyEn: `Submitted by ${fullName} (${record.customer.companyName || phone})`,
       targetTab: 'unified_requests',
     });
-    appendActivityLog(db, email, 'system', 'SERVICE_REQUEST_CREATED', 'site_request', `${siteReq.requestNumber} · ${fullName} · ${serviceCategory}`, siteReq.id, email);
+    appendActivityLog(
+      db,
+      email || phone,
+      'system',
+      'SERVICE_REQUEST_CREATED',
+      'site_request',
+      `${siteReq.requestNumber} · ${fullName} · ${serviceNameSnapshot}${relatedReference ? ` · Ref: ${relatedReference}` : ''}`,
+      siteReq.id,
+      email || phone
+    );
     saveDatabase(db);
     await runSafeExternalSync('service-requests', [
-      syncClientToSupabaseCustomer(stripClientSecrets(linkedClient)),
-      syncServiceRequestToSupabase(record, stripClientSecrets(linkedClient)),
+      linkedClientObj ? syncClientToSupabaseCustomer(stripClientSecrets(linkedClientObj)) : Promise.resolve(false),
+      syncServiceRequestToSupabase(record, linkedClientObj ? stripClientSecrets(linkedClientObj) : undefined),
       syncSiteRequestToSupabase(stripSiteRequestSecrets(siteReq)),
       linkedVisitor.consentRecord ? syncConsentRecordToSupabase(linkedVisitor.consentRecord) : Promise.resolve(false),
       linkedVisitor.visitorProfile ? syncVisitorLogAndProfileToSupabase(null, linkedVisitor.visitorProfile) : Promise.resolve(false),
@@ -1321,11 +1535,17 @@ async function startServer() {
       id: record.id,
       requestId: siteReq.id,
       requestNumber: siteReq.requestNumber,
-      clientId: linkedClient.id,
+      clientId: linkedClientId || null,
       proofUploadToken: siteReq.proofUploadToken,
       paymentRequired: siteReq.paymentRequired,
       paymentAmount: siteReq.paymentAmount,
       paymentCurrency: siteReq.paymentCurrency,
+      serviceNameSnapshot,
+      projectNameSnapshot: projectNameSnapshot || null,
+      partnerNameSnapshot: partnerNameSnapshot || null,
+      sourceLabelSnapshot: sourceLabelSnapshot || null,
+      whatsappMessage: exactWhatsAppMessage,
+      whatsappUrl,
       createdAt: record.createdAt,
     });
   }));
@@ -2516,6 +2736,7 @@ async function startServer() {
       consentHistory: (db.consentHistory || []).slice(0, 500),
       privacyRequests: db.privacyRequests || [],
       socialPlatforms: db.socialPlatforms || [],
+      contentSocialLinks: db.contentSocialLinks || [],
       dynamicForms: db.dynamicForms || {},
       documentTemplate: db.documentTemplate,
       brandSettings: db.brandSettings,
@@ -2553,6 +2774,9 @@ async function startServer() {
 
   // Register Business Data Architecture, Methodology, Rich Services, Insights & Governance routes
   registerArchitectureRoutes(app);
+
+  // Register Centralized Content Social & External Links routes
+  registerContentSocialLinksRoutes(app);
 
   // Protected private file download/view (with HTTP Range audio/video support)
   app.get('/api/files/private/:filename', requireAuth(), (req: AuthenticatedRequest, res) => {

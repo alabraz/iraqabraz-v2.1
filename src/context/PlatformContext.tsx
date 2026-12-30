@@ -10,6 +10,7 @@ import type {
   PushNotificationPreferences,
   PushSubscriptionRecord,
 } from '../types/platform';
+import { splitRouteAndSearch } from '../utils/serviceRequestRouting';
 
 export interface AdminUserSession {
   id: string;
@@ -212,6 +213,7 @@ interface PlatformContextValue {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   route: string;
+  routeSearch: string;
   navigate: (to: string) => void;
   data: PlatformPublicBootstrap | null;
   loading: boolean;
@@ -326,7 +328,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return null;
   });
 
-  const [route, setRoute] = useState<string>(() => window.location.pathname || '/');
+  const [route, setRoute] = useState<string>(() => splitRouteAndSearch(window.location.pathname || '/').pathname);
+  const [routeSearch, setRouteSearch] = useState<string>(() => window.location.search || '');
   const [data, setData] = useState<PlatformPublicBootstrap | null>(() => {
     try {
       const cached = localStorage.getItem(BOOTSTRAP_CACHE_KEY);
@@ -596,24 +599,30 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // SPA navigation & consent-gated analytics
   const navigate = useCallback(
     (to: string) => {
-      if (to === route) {
+      const { pathname, search } = splitRouteAndSearch(to);
+      const nextFullUrl = `${pathname}${search}`;
+      const currentFullUrl = `${route}${routeSearch}`;
+      if (nextFullUrl === currentFullUrl) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      window.history.pushState({}, '', to);
-      setRoute(to);
+      window.history.pushState({}, '', nextFullUrl);
+      setRoute(pathname);
+      setRouteSearch(search);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 
       if (consentPrefs.analytics) {
-        recordConsentVisit(to, true);
+        recordConsentVisit(pathname, true);
       }
     },
-    [route, consentPrefs.analytics, recordConsentVisit]
+    [route, routeSearch, consentPrefs.analytics, recordConsentVisit]
   );
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(window.location.pathname || '/');
+      const nextPathname = splitRouteAndSearch(window.location.pathname || '/').pathname;
+      setRoute(nextPathname);
+      setRouteSearch(window.location.search || '');
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -1079,6 +1088,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         currency,
         setCurrency,
         route,
+        routeSearch,
         navigate,
         data,
         loading,

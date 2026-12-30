@@ -11,7 +11,8 @@ import {
   StaggerCard,
   StaggerGrid,
 } from '../components/MotionPrimitives';
-import type { SystemStatus } from '../types/platform';
+import type { SystemProduct, SystemStatus } from '../types/platform';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
 
 const STATUS_LABELS: Record<SystemStatus, { ar: string; en: string }> = {
   available: { ar: 'متاح للتشغيل والتخصيص', en: 'Available for Deployment' },
@@ -30,9 +31,17 @@ export const SystemsPage: React.FC = () => {
   const readyMade = data.systems.filter((s) => s.kind === 'ready_made');
   const custom = data.systems.filter((s) => s.kind === 'custom');
 
-  const requestSystem = (kind: string) => {
-    setPreselectedService(kind === 'custom' ? 'erp' : 'business_system');
-    navigate('/request-service');
+  const requestSystem = (sys: SystemProduct) => {
+    setPreselectedService('erp_systems');
+    navigate(
+      createServiceRequestUrl({
+        sourceType: 'system',
+        sourceId: sys.id,
+        serviceCategory: 'erp_systems',
+        intent: 'similar_system',
+        label: lang === 'ar' ? sys.nameAr : sys.nameEn,
+      })
+    );
   };
 
   return (
@@ -135,7 +144,7 @@ export const SystemsPage: React.FC = () => {
                 <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3">
                   <MagneticButton
                     type="button"
-                    onClick={() => requestSystem(sys.kind)}
+                    onClick={() => requestSystem(sys)}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold hover:bg-[#0F4C81] transition-colors"
                   >
                     <span>{lang === 'ar' ? sys.ctaLabelAr : sys.ctaLabelEn}</span>
@@ -204,7 +213,7 @@ export const SystemsPage: React.FC = () => {
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                   <MagneticButton
                     type="button"
-                    onClick={() => requestSystem(sys.kind)}
+                    onClick={() => requestSystem(sys)}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A0F1A] text-white text-xs font-semibold hover:bg-[#0F4C81] transition-colors"
                   >
                     <span>{lang === 'ar' ? sys.ctaLabelAr : sys.ctaLabelEn}</span>

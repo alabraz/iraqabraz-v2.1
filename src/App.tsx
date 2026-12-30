@@ -4,6 +4,7 @@ import { PlatformProvider, usePlatform } from './context/PlatformContext';
 import { Layout } from './components/Layout';
 import { UI_TEXT, t } from './i18n/translations';
 import { HomePage } from './pages/HomePage';
+import { splitRouteAndSearch } from './utils/serviceRequestRouting';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const TeamDirectoryPage = lazy(() =>
@@ -114,7 +115,7 @@ const AppRouter: React.FC = () => {
     );
   }
 
-  const normalizedRoute = route === '/' ? '/' : route.replace(/\/+$/, '');
+  const normalizedRoute = splitRouteAndSearch(route || '/').pathname;
   const isAdminRoute =
     normalizedRoute === '/admin' ||
     normalizedRoute === '/admin/login' ||
@@ -146,6 +147,9 @@ const AppRouter: React.FC = () => {
     }
     if (normalizedRoute === '/methodology') return <MethodologyPage />;
     if (normalizedRoute === '/insights') return <InsightsPage />;
+    if (normalizedRoute === '/reels' || normalizedRoute.startsWith('/reels/')) {
+      return <InsightsPage initialSection="reels" />;
+    }
     if (normalizedRoute.startsWith('/insights/')) {
       const slug = normalizedRoute.slice('/insights/'.length);
       return <ArticleDetailPage slug={slug} />;
@@ -177,8 +181,16 @@ const AppRouter: React.FC = () => {
       return <LibraryItemPage slug={slug} />;
     }
     if (normalizedRoute === '/pricing') return <PricingPage />;
-    if (normalizedRoute === '/request-service') return <RequestServicePage />;
-    if (normalizedRoute === '/contact') return <ContactPage />;
+    if (
+      normalizedRoute === '/request-service' ||
+      normalizedRoute.startsWith('/request-service/') ||
+      normalizedRoute === '/service-request' ||
+      normalizedRoute === '/request' ||
+      normalizedRoute === '/order'
+    ) {
+      return <RequestServicePage />;
+    }
+    if (normalizedRoute === '/contact' || normalizedRoute === '/contact-us') return <ContactPage />;
     if (normalizedRoute === '/privacy') return <PrivacyPage />;
     if (normalizedRoute === '/cookies') return <PrivacyPage focusCookies />;
 

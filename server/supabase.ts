@@ -1259,45 +1259,48 @@ export async function syncServiceRequestToSupabase(
   if (!cfg.hasUrl || !cfg.hasSecretKey) return false;
   try {
     const admin = getSupabaseAdminClient();
-    const normalizedEmail = reqRecord.customer.email.trim().toLowerCase();
+    const normalizedEmail = (reqRecord.customer.email || '').trim().toLowerCase();
 
-    if (linkedClient) {
+    if (linkedClient && normalizedEmail) {
       await syncClientToSupabaseCustomer(linkedClient);
     }
 
-    const { data: custRows } = await admin
-      .from('customers')
-      .select('id')
-      .ilike('email', normalizedEmail)
-      .limit(1);
-
-    let customerId: string | null = custRows?.[0]?.id || null;
-    if (!customerId) {
-      const { data: insertedCust } = await admin
+    let customerId: string | null = null;
+    if (normalizedEmail) {
+      const { data: custRows } = await admin
         .from('customers')
-        .insert({
-          full_name: reqRecord.customer.fullName,
-          company_name: reqRecord.customer.companyName || null,
-          customer_type: reqRecord.customer.companyName ? 'Company' : 'Individual',
-          email: normalizedEmail,
-          phone: reqRecord.customer.phone,
-          whatsapp: reqRecord.customer.whatsapp || reqRecord.customer.phone,
-          country: reqRecord.customer.country || 'Iraq',
-          city: reqRecord.customer.city || null,
-          address: reqRecord.customer.address || null,
-          source: reqRecord.submittedVia || 'platform',
-          status: 'lead',
-        })
         .select('id')
-        .single();
-      customerId = insertedCust?.id ? String(insertedCust.id) : null;
+        .ilike('email', normalizedEmail)
+        .limit(1);
+
+      customerId = custRows?.[0]?.id || null;
+      if (!customerId) {
+        const { data: insertedCust } = await admin
+          .from('customers')
+          .insert({
+            full_name: reqRecord.customer.fullName,
+            company_name: reqRecord.customer.companyName || null,
+            customer_type: reqRecord.customer.companyName ? 'Company' : 'Individual',
+            email: normalizedEmail,
+            phone: reqRecord.customer.phone,
+            whatsapp: reqRecord.customer.whatsapp || reqRecord.customer.phone,
+            country: reqRecord.customer.country || 'Iraq',
+            city: reqRecord.customer.city || null,
+            address: reqRecord.customer.address || null,
+            source: reqRecord.submittedVia || 'platform',
+            status: 'lead',
+          })
+          .select('id')
+          .single();
+        customerId = insertedCust?.id ? String(insertedCust.id) : null;
+      }
     }
 
-    const { error } = await admin.from('service_requests').insert({
+    const basePayload = {
       customer_id: customerId,
       requester_name: reqRecord.customer.fullName,
       requester_company: reqRecord.customer.companyName || null,
-      requester_email: normalizedEmail,
+      requester_email: normalizedEmail || null,
       requester_phone: reqRecord.customer.phone,
       requester_whatsapp: reqRecord.customer.whatsapp || reqRecord.customer.phone,
       requester_country: reqRecord.customer.country || null,
@@ -1311,7 +1314,7 @@ export async function syncServiceRequestToSupabase(
         linkedin: reqRecord.customer.linkedinUrl || '',
       },
       service_category: reqRecord.serviceCategory || 'general',
-      project_title: `${reqRecord.serviceCategory || 'Service'} — ${
+      project_title: `${reqRecord.serviceNameSnapshot || reqRecord.serviceCategory || 'Service'} — ${
         reqRecord.customer.companyName || reqRecord.customer.fullName
       }`,
       project_description: reqRecord.generatedMessage || '',
@@ -1319,14 +1322,53 @@ export async function syncServiceRequestToSupabase(
       dynamic_details: {
         ...(reqRecord.dynamicDetails || {}),
         legacy_id: reqRecord.id,
+        request_number: reqRecord.requestNumber || null,
+        business_activity: reqRecord.businessActivity || null,
+        service_name_snapshot: reqRecord.serviceNameSnapshot || null,
+        project_id: reqRecord.projectId || null,
+        project_name_snapshot: reqRecord.projectNameSnapshot || null,
+        partner_id: reqRecord.partnerId || null,
+        partner_name_snapshot: reqRecord.partnerNameSnapshot || null,
+        source_type: reqRecord.sourceType || null,
+        source_id: reqRecord.sourceId || null,
+        source_label_snapshot: reqRecord.sourceLabelSnapshot || null,
+        request_intent: reqRecord.requestIntent || null,
+        expected_budget: reqRecord.expectedBudget || null,
+        additional_notes: reqRecord.additionalNotes || null,
       },
       attachments: reqRecord.attachmentUrls || [],
       source: reqRecord.submittedVia || 'platform',
       status: 'New',
       internal_notes: reqRecord.internalNotes || '',
       created_at: reqRecord.createdAt,
+    };
+
+    const extendedPayload = {
+      ...basePayload,
+      request_number: reqRecord.requestNumber || null,
+      business_activity: reqRecord.businessActivity || null,
+      service_name_snapshot: reqRecord.serviceNameSnapshot || null,
+      project_id: reqRecord.projectId || null,
+      project_name_snapshot: reqRecord.projectNameSnapshot || null,
+      partner_id: reqRecord.partnerId || null,
+      partner_name_snapshot: reqRecord.partnerNameSnapshot || null,
+      source_type: reqRecord.sourceType || null,
+      source_id: reqRecord.sourceId || null,
+      source_label_snapshot: reqRecord.sourceLabelSnapshot || null,
+      request_intent: reqRecord.requestIntent || null,
+      additional_notes: reqRecord.additionalNotes || null,
+      idempotency_key: reqRecord.idempotencyKey || null,
+    };
+
+    const { error } = await admin.from('service_requests').insert(extendedPayload);
+    if (!error) return true;
+
+    // Fallback to legacy columns if migration 017 hasn't been executed on remote Supabase yet
+    const { error: fallbackError } = await admin.from('service_requests').insert({
+      ...basePayload,
+      requester_email: normalizedEmail || '',
     });
-    return !error;
+    return !fallbackError;
   } catch {
     return false;
   }
@@ -1735,5 +1777,45 @@ export async function fetchSupabaseVisitorsConsentAndPush(): Promise<{
     return { visitorProfiles, consentRecords, visitorLogs, pushSubscriptions };
   } catch {
     return empty;
+  }
+}
+
+export async function syncContentSocialLinksToSupabase(
+  entityType: string,
+  entityId: string,
+  links: Array<{
+    platform: string;
+    url: string;
+    label?: string;
+    linkKind: string;
+    displayOrder: number;
+    isActive: boolean;
+  }>
+): Promise<boolean> {
+  const cfg = getSupabaseConfigStatus();
+  if (!cfg.hasUrl || !cfg.hasSecretKey) return false;
+  try {
+    const admin = getSupabaseAdminClient();
+    await admin
+      .from('content_social_links')
+      .delete()
+      .eq('entity_type', entityType)
+      .eq('entity_id', entityId);
+
+    if (links.length === 0) return true;
+    const rows = links.map((lnk, idx) => ({
+      entity_type: entityType,
+      entity_id: entityId,
+      platform: lnk.platform,
+      url: lnk.url,
+      label: lnk.label || null,
+      link_kind: lnk.linkKind || 'social',
+      display_order: Number.isFinite(lnk.displayOrder) ? lnk.displayOrder : idx,
+      is_active: lnk.isActive !== false,
+    }));
+    const { error } = await admin.from('content_social_links').insert(rows);
+    return !error;
+  } catch {
+    return false;
   }
 }

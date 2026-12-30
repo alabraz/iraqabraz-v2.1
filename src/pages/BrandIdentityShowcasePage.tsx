@@ -19,6 +19,7 @@ import { RevealSection } from '../components/MotionPrimitives';
 import { applyPageSeo } from '../utils/seo';
 import { filterPublicPortfolioAssets } from '../utils/portfolioMath';
 import { formatBytes } from '../utils/fileUpload';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
 
 export const BrandIdentityShowcasePage: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, data, navigate, showToast } = usePlatform();
@@ -178,6 +179,28 @@ export const BrandIdentityShowcasePage: React.FC<{ slug: string }> = ({ slug }) 
                   <ForwardArrow className="w-3.5 h-3.5" />
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(
+                    createServiceRequestUrl({
+                      sourceType: 'brand_identity',
+                      sourceId: brand.id,
+                      projectId: linkedProject?.id,
+                      projectName: ar ? brand.brandNameAr : brand.brandNameEn,
+                      partnerId: linkedClient?.id,
+                      partnerName: linkedClient ? (ar ? linkedClient.nameAr : linkedClient.nameEn) : undefined,
+                      serviceCategory: 'design_branding',
+                      intent: 'similar_branding',
+                      label: ar ? brand.brandNameAr : brand.brandNameEn,
+                    })
+                  )
+                }
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#0F4C81]/30 bg-[#F4F8FC] text-xs font-semibold text-[#0F4C81] hover:bg-[#0F4C81] hover:text-white transition-colors"
+              >
+                <Palette className="w-4 h-4" />
+                <span>{ar ? 'أريد هوية بصرية مشابهة' : 'Request Similar Brand Identity'}</span>
+              </button>
             </div>
           </div>
 

@@ -4,6 +4,8 @@ import { usePlatform } from '../context/PlatformContext';
 import { applyPageSeo } from '../utils/seo';
 import { MediaImage } from '../components/MediaImage';
 import type { ArticleRecord } from '../types/platform';
+import { createServiceRequestUrl } from '../utils/serviceRequestRouting';
+import { ContentSocialIcons } from '../components/ContentSocialIcons';
 
 export const ArticleDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, data, navigate } = usePlatform();
@@ -174,6 +176,17 @@ export const ArticleDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
         )}
 
+        <ContentSocialIcons
+          links={data?.contentSocialLinks}
+          entityType="article"
+          entityId={article.id}
+          lang={lang}
+          showSectionHeading
+          headingAr="روابط المقال ومنصات النشر"
+          headingEn="Article Links & Channels"
+          className="pt-2"
+        />
+
         <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
@@ -185,7 +198,18 @@ export const ArticleDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/request-service')}
+            onClick={() =>
+              navigate(
+                createServiceRequestUrl({
+                  sourceType: 'article',
+                  sourceId: article.id,
+                  articleId: article.id,
+                  serviceCategory: article.categorySlug,
+                  intent: 'service_inquiry',
+                  label: ar ? article.titleAr : article.titleEn,
+                })
+              )
+            }
             className="px-5 py-2.5 rounded-xl bg-[#0F294A] hover:bg-[#0F4C81] text-white text-xs font-semibold transition-colors"
           >
             {ar ? 'ناقش مشروعك معنا' : 'Discuss your project'}

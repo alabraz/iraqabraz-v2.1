@@ -50,6 +50,7 @@ import type {
   ArticleRecord,
   DigitalProductRecord,
   DataAuditLogRecord,
+  ContentSocialLinkRecord,
 } from '../../types/platform';
 import type { CorporateExperienceConfig } from '../../types/corporateExperience';
 
@@ -144,6 +145,7 @@ export interface AdminOverviewPayload {
   consentHistory?: ConsentHistoryItem[];
   privacyRequests?: PrivacyDataRequest[];
   socialPlatforms?: SocialPlatformDefinition[];
+  contentSocialLinks?: ContentSocialLinkRecord[];
   dynamicForms?: Partial<Record<DynamicFormId, DynamicFormConfig>>;
   documentTemplate?: DocumentPrintTemplateConfig;
   brandSettings?: BrandSettings;
